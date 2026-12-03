@@ -1,0 +1,175 @@
+export type ApiStatus = "idle" | "loading" | "success" | "empty" | "error" | "unconfigured";
+
+export interface ApiEnvelope<T> {
+  success?: boolean;
+  statusCode?: number;
+  message?: string;
+  data: T;
+  meta?: {
+    total?: number;
+    page?: number;
+    limit?: number;
+    totalPages?: number;
+  };
+}
+
+export interface HeroCTA {
+  label: string;
+  href: string;
+}
+
+export interface HeroContent {
+  id?: string;
+  headline: string;
+  description: string;
+  imageUrl?: string | null;
+  imageAlt?: string | null;
+  primaryCta?: HeroCTA | null;
+  secondaryCta?: HeroCTA | null;
+  badgeText?: string | null;
+}
+
+export interface DonationFund {
+  id: string;
+  slug: string;
+  title: string;
+  shortDescription?: string | null;
+  description?: string | null;
+  imageUrl?: string | null;
+  targetAmount?: number | null;
+  raisedAmount?: number | null;
+  minAmount?: number | null;
+  suggestedAmounts?: number[] | null;
+  isActive: boolean;
+  isPublished: boolean;
+  isDonationEnabled: boolean;
+  displayOrder?: number;
+}
+
+export interface ImpactStatistic {
+  id: string;
+  label: string;
+  value: string | number;
+  suffix?: string | null;
+  icon?: string | null;
+  description?: string | null;
+}
+
+export interface ImpactStatisticsResponse {
+  title?: string | null;
+  subtitle?: string | null;
+  ctaLabel?: string | null;
+  ctaHref?: string | null;
+  items: ImpactStatistic[];
+}
+
+export interface BeneficiaryStory {
+  id: string;
+  slug: string;
+  title: string;
+  shortDescription: string;
+  fullStory?: string | null;
+  imageUrl?: string | null;
+  beneficiaryName?: string | null;
+  beneficiaryAvatarUrl?: string | null;
+  assistanceAmount?: number | null;
+  assistanceLabel?: string | null;
+  category?: string | null;
+  location?: string | null;
+  completedAt?: string | null;
+  isFeatured?: boolean;
+  fundTitle?: string | null;
+}
+
+export type ActivityStatus = "ongoing" | "upcoming" | "completed" | string;
+
+export interface Activity {
+  id: string;
+  slug: string;
+  title: string;
+  shortDescription: string;
+  description?: string | null;
+  coverImageUrl?: string | null;
+  galleryImages?: string[] | null;
+  status: ActivityStatus;
+  category?: string | null;
+  location?: string | null;
+  startDate?: string | null;
+  beneficiaryCount?: number | null;
+  fundId?: string | null;
+}
+
+export interface Advisor {
+  id: string;
+  slug: string;
+  fullName: string;
+  designation: string;
+  shortBio: string;
+  fullBio?: string | null;
+  profileImageUrl?: string | null;
+  organization?: string | null;
+  expertise?: string[] | null;
+  isFeatured?: boolean;
+}
+
+export interface PartnerOrganization {
+  id: string;
+  name: string;
+  logoUrl?: string | null;
+  websiteUrl?: string | null;
+  description?: string | null;
+}
+
+export type PaymentMethodType = "bkash" | "nagad" | "rocket" | "bank_transfer" | string;
+
+export interface PaymentMethod {
+  id: string;
+  code: PaymentMethodType;
+  name: string;
+  displayNameBn?: string | null;
+  accountNumber: string;
+  accountHolder: string;
+  accountType?: string | null;
+  bankName?: string | null;
+  branchName?: string | null;
+  routingNumber?: string | null;
+  instructions: string[];
+  logoUrl?: string | null;
+  isActive: boolean;
+}
+
+export interface CreateDonationPayload {
+  donationFundId: string;
+  donorName?: string;
+  mobileNumber: string;
+  amount: number;
+  paymentMethodId: string;
+  paymentMethodCode: PaymentMethodType;
+  senderNumber: string;
+  transactionId: string;
+  note?: string;
+  screenshotUrl?: string;
+}
+
+export interface DonationSubmissionResponse {
+  id: string;
+  referenceCode?: string | null;
+  status: "PENDING" | "PENDING_VERIFICATION" | string;
+  donationFundTitle?: string | null;
+  amount: number;
+  paymentMethodName?: string | null;
+  submittedAt: string;
+  message?: string | null;
+}
+
+export interface ContactInquiryPayload {
+  name: string;
+  mobileOrEmail: string;
+  subject: string;
+  message: string;
+}
+
+export interface ContactInquiryResponse {
+  id?: string;
+  message: string;
+}
