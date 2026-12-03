@@ -11,12 +11,14 @@ interface CommitteeMembersSectionProps {
 }
 
 export function CommitteeMembersSection({ members }: CommitteeMembersSectionProps) {
+  const visibleMembers = members.slice(0, 4);
+
   return (
     <section
       aria-label="কার্যনির্বাহী কমিটি ও নেতৃত্ব"
       className="bg-[#F8FAF8] py-14 sm:py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-2.5 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="সাংগঠনিক নেতৃত্ব"
           title="কার্যনির্বাহী কমিটি"
@@ -24,39 +26,41 @@ export function CommitteeMembersSection({ members }: CommitteeMembersSectionProp
         />
 
         <MotionReveal>
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {members.map((member) => (
+          <div className="mt-8 grid grid-cols-4 gap-1.5 sm:mt-10 sm:gap-4 lg:gap-6">
+            {visibleMembers.map((member) => (
               <article
                 key={member.id}
-                className="flex h-full flex-col rounded-xl border border-[#DCE5DF] bg-white p-5 shadow-xs transition-shadow hover:shadow-md"
+                className="flex h-full flex-col items-center rounded-lg border border-[#DCE5DF] bg-white p-1.5 text-center shadow-xs transition-shadow hover:shadow-md sm:rounded-xl sm:p-3.5 lg:items-stretch lg:p-5 lg:text-left"
               >
-                <div className="flex items-center gap-4">
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-[#064B36]/30 bg-[#F8FAF8]">
+                <div className="flex flex-col items-center gap-1.5 sm:gap-2.5 lg:flex-row lg:items-center lg:gap-4">
+                  <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[#078747]/30 bg-[#F8FAF8] sm:h-14 sm:w-14 lg:h-16 lg:w-16 lg:border-2">
                     <SafeImage
                       src={member.imageUrl}
                       alt={member.fullName}
                       fill
-                      sizes="64px"
-                      className="object-cover"
+                      sizes="(max-width: 640px) 44px, 64px"
+                      className="object-cover object-top"
                     />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-base font-bold leading-snug text-[#032D23]">
+                    <h3 className="line-clamp-2 text-[10px] font-bold leading-tight text-[#202923] sm:text-sm lg:line-clamp-none lg:text-base lg:leading-snug">
                       {member.fullName}
                     </h3>
-                    <p className="mt-0.5 text-xs font-bold text-[#064B36]">
+                    <p className="mt-0.5 line-clamp-2 text-[9px] font-bold leading-tight text-[#078747] sm:text-xs">
                       {member.role}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#790208]">{member.department}</p>
+                    <p className="mt-0.5 hidden text-xs text-[#790208] lg:block">
+                      {member.department}
+                    </p>
                   </div>
                 </div>
 
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-[#68746C]">
+                <p className="mt-4 hidden flex-1 text-sm leading-relaxed text-[#68746C] lg:block">
                   {member.bio}
                 </p>
 
                 {member.tenure ? (
-                  <p className="mt-4 border-t border-[#DCE5DF] pt-3 text-xs font-medium text-[#68746C]">
+                  <p className="mt-4 hidden border-t border-[#DCE5DF] pt-3 text-xs font-medium text-[#68746C] lg:block">
                     মেয়াদ: {member.tenure}
                   </p>
                 ) : null}
