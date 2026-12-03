@@ -1,30 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --rjf-primary-green: #078747;
-  --rjf-dark-green: #064b36;
-  --rjf-deep-green: #032d23;
-  --rjf-red: #c62832;
-  --rjf-gold: #e6b85c;
-  --rjf-white: #ffffff;
-  --rjf-background: #f8faf8;
-  --rjf-text: #202923;
-  --rjf-muted: #68746c;
-  --rjf-border: #dce5df;
+  --brand-burgundy: #790208;
+  --brand-burgundy-dark: #58030b;
+  --brand-green: #038d48;
+  --brand-warm-bg: #f8f5f2;
+  --brand-white: #ffffff;
+  --brand-text: #1f1718;
+  --brand-muted: #665b5c;
+  --brand-border: #e5ded9;
 }
 
 @theme inline {
-  --color-background: var(--rjf-background);
-  --color-foreground: var(--rjf-text);
-  --color-primary: var(--rjf-primary-green);
-  --color-primary-dark: var(--rjf-dark-green);
-  --color-primary-deep: var(--rjf-deep-green);
-  --color-accent-red: var(--rjf-red);
-  --color-accent-gold: var(--rjf-gold);
-  --color-muted-text: var(--rjf-muted);
-  --color-surface-border: var(--rjf-border);
-  --font-sans: var(--font-bengali), var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-bengali), var(--font-inter), system-ui, sans-serif;
+  --color-background: var(--brand-warm-bg);
+  --color-foreground: var(--brand-text);
+  --color-primary: var(--brand-burgundy);
+  --color-primary-dark: var(--brand-burgundy-dark);
+  --color-secondary: var(--brand-green);
+  --color-muted-text: var(--brand-muted);
+  --color-surface-border: var(--brand-border);
+  --font-sans: var(--font-inter), var(--font-bengali), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-inter), var(--font-bengali), system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -39,15 +35,18 @@ html {
 }
 
 body {
-  background-color: var(--rjf-background);
-  color: var(--rjf-text);
-  font-family: var(--font-bengali), var(--font-inter), system-ui, sans-serif;
-  line-height: 1.65;
+  background-color: var(--brand-warm-bg);
+  color: var(--brand-text);
+  font-family: var(--font-inter), var(--font-bengali), system-ui, sans-serif;
+  line-height: 1.7;
   overflow-x: clip;
   text-rendering: optimizeLegibility;
 }
 
-/* Accessible skip link & screen-reader-only utility */
+.font-en {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -60,14 +59,12 @@ body {
   white-space: nowrap !important;
 }
 
-/* Clear visible focus indicator for WCAG 2.2 AA */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid #078747;
+  outline: 2px solid #790208;
   outline-offset: 2px;
 }
 
-/* Subtle Islamic/Bangladeshi geometric background pattern */
-.rjf-pattern-bg {
+.editorial-pattern-bg {
   background-image: url("/images/pattern-geometric.svg");
   background-repeat: repeat;
   background-size: 96px 96px;

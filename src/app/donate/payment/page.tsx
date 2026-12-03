@@ -15,14 +15,14 @@ export default function DonatePaymentPage() {
 
   return (
     <>
-      <section className="bg-[#032D23] py-9 text-white sm:py-12">
+      <section className="bg-[#58030B] py-9 text-white sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <PageBreadcrumb
             items={[
               { label: "অনুদান", href: "/donate" },
               { label: "পেমেন্ট নির্দেশনা" },
             ]}
-            className="[&_a]:text-[#E6B85C] [&_span]:text-white/90 [&_svg]:text-white/60"
+            className="[&_a]:text-[#038D48] [&_span]:text-white/90 [&_svg]:text-white/60"
           />
           <h1 className="mt-4 text-2xl font-extrabold sm:text-3xl">
             পেমেন্ট নির্দেশনা ও অনুদান নিশ্চিতকরণ

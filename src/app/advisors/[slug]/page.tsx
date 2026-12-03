@@ -48,19 +48,19 @@ export default async function AdvisorDetailPage({ params }: AdvisorDetailPagePro
 
   return (
     <>
-      <section className="bg-[#032D23] py-10 text-white sm:py-14">
+      <section className="bg-[#58030B] py-10 text-white sm:py-14">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <PageBreadcrumb
             items={[
               { label: "উপদেষ্টামণ্ডলী", href: "/advisors" },
               { label: advisor.fullName },
             ]}
-            className="[&_a]:text-[#E6B85C] [&_span]:text-white/90 [&_svg]:text-white/60"
+            className="[&_a]:text-[#038D48] [&_span]:text-white/90 [&_svg]:text-white/60"
           />
           <h1 className="mt-4 text-2xl font-extrabold sm:text-4xl">
             {advisor.fullName}
           </h1>
-          <p className="mt-2 text-base font-semibold text-[#E6B85C]">
+          <p className="mt-2 text-base font-semibold text-[#038D48]">
             {advisor.designation}
           </p>
         </div>
@@ -68,9 +68,9 @@ export default async function AdvisorDetailPage({ params }: AdvisorDetailPagePro
 
       <section className="py-10 sm:py-14">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-[#dce5df] bg-white p-6 shadow-sm sm:p-10">
+          <div className="rounded-2xl border border-[#E5DED9] bg-white p-6 shadow-sm sm:p-10">
             <div className="flex flex-col gap-8 md:flex-row md:items-start">
-              <div className="relative h-44 w-44 shrink-0 overflow-hidden rounded-2xl border-2 border-[#078747]/25 bg-[#F8FAF8]">
+              <div className="relative h-44 w-44 shrink-0 overflow-hidden rounded-2xl border-2 border-[#038D48]/25 bg-[#F8F5F2]">
                 <SafeImage
                   src={advisor.profileImageUrl}
                   alt={advisor.fullName}
@@ -82,17 +82,17 @@ export default async function AdvisorDetailPage({ params }: AdvisorDetailPagePro
 
               <div className="flex-1 space-y-5">
                 {advisor.organization ? (
-                  <p className="inline-flex items-center gap-2 rounded-lg bg-[#F8FAF8] px-3.5 py-2 text-sm font-semibold text-[#064B36]">
-                    <Building2 className="h-4 w-4 text-[#078747]" aria-hidden="true" />
+                  <p className="inline-flex items-center gap-2 rounded-lg bg-[#F8F5F2] px-3.5 py-2 text-sm font-semibold text-[#790208]">
+                    <Building2 className="h-4 w-4 text-[#038D48]" aria-hidden="true" />
                     <span>{advisor.organization}</span>
                   </p>
                 ) : null}
 
-                <p className="text-base font-semibold leading-relaxed text-[#032D23]">
+                <p className="text-base font-semibold leading-relaxed text-[#58030B]">
                   {advisor.shortBio}
                 </p>
 
-                <div className="space-y-3 text-sm leading-relaxed text-[#202923] sm:text-base">
+                <div className="space-y-3 text-sm leading-relaxed text-[#1F1718] sm:text-base">
                   {paragraphs.map((para, idx) => (
                     <p key={idx}>{para}</p>
                   ))}
@@ -100,15 +100,15 @@ export default async function AdvisorDetailPage({ params }: AdvisorDetailPagePro
 
                 {advisor.expertise && advisor.expertise.length > 0 ? (
                   <div className="pt-2">
-                    <h2 className="flex items-center gap-1.5 text-sm font-bold text-[#032D23]">
-                      <Award className="h-4 w-4 text-[#E6B85C]" aria-hidden="true" />
+                    <h2 className="flex items-center gap-1.5 text-sm font-bold text-[#58030B]">
+                      <Award className="h-4 w-4 text-[#038D48]" aria-hidden="true" />
                       <span>বিশেষজ্ঞতার ক্ষেত্র</span>
                     </h2>
                     <div className="mt-2.5 flex flex-wrap gap-2">
                       {advisor.expertise.map((skill) => (
                         <span
                           key={skill}
-                          className="rounded-full border border-[#078747]/20 bg-[#078747]/10 px-3 py-1 text-xs font-semibold text-[#064B36]"
+                          className="rounded-full border border-[#038D48]/20 bg-[#038D48]/10 px-3 py-1 text-xs font-semibold text-[#790208]"
                         >
                           {skill}
                         </span>
@@ -119,7 +119,7 @@ export default async function AdvisorDetailPage({ params }: AdvisorDetailPagePro
               </div>
             </div>
 
-            <div className="mt-8 border-t border-[#dce5df] pt-6">
+            <div className="mt-8 border-t border-[#E5DED9] pt-6">
               <Button asChild variant="outline" size="md">
                 <Link href="/advisors">
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />

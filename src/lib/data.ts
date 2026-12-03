@@ -2,19 +2,31 @@ import {
   SHOWCASE_ACTIVITIES,
   SHOWCASE_ADVISORS,
   SHOWCASE_BENEFICIARY_STORIES,
+  SHOWCASE_CAMPAIGNS,
+  SHOWCASE_COMMITTEE,
   SHOWCASE_DONATION_FUNDS,
+  SHOWCASE_DONORS,
+  SHOWCASE_GALLERY,
   SHOWCASE_HERO,
   SHOWCASE_IMPACT_STATS,
+  SHOWCASE_NEWS,
   SHOWCASE_PARTNERS,
   SHOWCASE_PAYMENT_METHODS,
+  SHOWCASE_TESTIMONIALS,
 } from "@/constants/showcase-data";
 import type {
   Activity,
+  ActivityGalleryItem,
   Advisor,
   BeneficiaryStory,
+  CommitteeMember,
+  CommunityTestimonial,
   DonationFund,
+  DonorContributor,
+  FundraisingCampaign,
   HeroContent,
   ImpactStatisticsResponse,
+  NewsUpdateItem,
   PartnerOrganization,
   PaymentMethod,
 } from "@/types/api";
@@ -27,6 +39,14 @@ export function getDonationFunds(): DonationFund[] {
   return SHOWCASE_DONATION_FUNDS.filter(
     (fund) => fund.isActive && fund.isPublished && fund.isDonationEnabled,
   ).sort((a, b) => (a.displayOrder ?? 999) - (b.displayOrder ?? 999));
+}
+
+export function getFundraisingCampaigns(): FundraisingCampaign[] {
+  return SHOWCASE_CAMPAIGNS;
+}
+
+export function getActivityGallery(): ActivityGalleryItem[] {
+  return SHOWCASE_GALLERY;
 }
 
 export function getImpactStatistics(): ImpactStatisticsResponse {
@@ -57,6 +77,14 @@ export function getActivityBySlug(slug: string): Activity | null {
   return SHOWCASE_ACTIVITIES.find((item) => item.slug === slug) ?? null;
 }
 
+export function getDonorContributors(): DonorContributor[] {
+  return SHOWCASE_DONORS;
+}
+
+export function getCommitteeMembers(): CommitteeMember[] {
+  return SHOWCASE_COMMITTEE;
+}
+
 export function getFeaturedAdvisors(limit = 4): Advisor[] {
   return SHOWCASE_ADVISORS.slice(0, limit);
 }
@@ -67,6 +95,14 @@ export function getAllAdvisors(): Advisor[] {
 
 export function getAdvisorBySlug(slug: string): Advisor | null {
   return SHOWCASE_ADVISORS.find((item) => item.slug === slug) ?? null;
+}
+
+export function getTestimonials(): CommunityTestimonial[] {
+  return SHOWCASE_TESTIMONIALS;
+}
+
+export function getLatestNews(): NewsUpdateItem[] {
+  return SHOWCASE_NEWS;
 }
 
 export function getPartners(): PartnerOrganization[] {

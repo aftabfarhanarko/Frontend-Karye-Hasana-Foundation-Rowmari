@@ -14,14 +14,14 @@ interface OngoingActivitiesSectionProps {
 export function OngoingActivitiesSection({ activities }: OngoingActivitiesSectionProps) {
   return (
     <section
-      aria-label="চলমান কার্যক্রম"
-      className="bg-white py-14 sm:py-20"
+      aria-label="আমাদের কার্যক্রম"
+      className="bg-[#F8F5F2] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="মাঠ পর্যায়ের উদ্যোগ"
-          title="চলমান কার্যক্রম"
-          subtitle="শিক্ষা, পরিবেশ সুরক্ষা, স্বাস্থ্যসেবা এবং জরুরি ত্রাণ নিয়ে রৌমারী ও চরাঞ্চলে পরিচালিত চলমান মানবিক কার্যক্রম।"
+          eyebrow="মানবিক উদ্যোগ"
+          title="আমাদের চলমান কার্যক্রম"
+          subtitle="সুদমুক্ত কর্জে হাসানা, শিক্ষা বৃত্তি, স্বাস্থ্যসেবা এবং জরুরি ত্রাণ নিয়ে রৌমারী ও চরাঞ্চলে পরিচালিত সামাজিক কল্যাণমূলক কর্মসূচি।"
         />
 
         <div className="mt-10">

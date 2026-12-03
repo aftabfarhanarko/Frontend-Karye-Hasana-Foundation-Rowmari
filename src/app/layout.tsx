@@ -8,7 +8,7 @@ import { BackToTop } from "@/components/ui/BackToTop";
 import { SITE_BRAND, SITE_URL } from "@/constants/site";
 
 const notoSansBengali = Noto_Sans_Bengali({
-  subsets: ["bengali", "latin"],
+  subsets: ["bengali"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-bengali",
   display: "swap",
@@ -24,7 +24,7 @@ const inter = Inter({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#064B36",
+  themeColor: "#58030B",
 };
 
 export const metadata: Metadata = {
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
   },
   description: SITE_BRAND.descriptionBn,
   keywords: [
-    "রৌমারী জনকল্যাণ ওয়েলফেয়ার ফাউন্ডেশন",
-    "RJF",
-    "Roumari Janakalyan Welfare Foundation",
+    "কর্যে হাসানা ফাউন্ডেশন রৌমারী",
+    "Karje Hasana Foundation Roumari",
+    "KJFR",
     "অনুদান",
     "বাংলাদেশ দাতব্য সংস্থা",
     "শিক্ষা বৃত্তি",
@@ -77,10 +77,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="bn"
       className={`${notoSansBengali.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F8FAF8] text-[#202923]">
+      <body className="min-h-full flex flex-col bg-[#F8F5F2] text-[#1F1718]">
         <a
           href="#main-content"
-          className="visually-hidden focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-[#064B36] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+          className="visually-hidden focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-[#790208] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
         >
           মূল বিষয়বস্তুতে যান
         </a>

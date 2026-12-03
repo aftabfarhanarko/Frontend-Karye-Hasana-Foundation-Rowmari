@@ -8,7 +8,7 @@ import { CTASection } from "@/components/sections/CTASection";
 export const metadata: Metadata = {
   title: "চলমান কার্যক্রম",
   description:
-    "রৌমারী জনকল্যাণ ওয়েলফেয়ার ফাউন্ডেশনের চলমান ও বাস্তবায়িত শিক্ষা, ত্রাণ, চিকিৎসা ও জীবিকায়ন প্রকল্পসমূহ।",
+    "কর্যে হাসানা ফাউন্ডেশন রৌমারীর চলমান ও বাস্তবায়িত শিক্ষা, ত্রাণ, চিকিৎসা ও জীবিকায়ন প্রকল্পসমূহ।",
   alternates: { canonical: "/activities" },
 };
 
@@ -17,11 +17,11 @@ export default function ActivitiesPage() {
 
   return (
     <>
-      <section className="bg-[#032D23] py-12 text-white sm:py-16">
+      <section className="bg-[#58030B] py-12 text-white sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <PageBreadcrumb
             items={[{ label: "চলমান কার্যক্রম" }]}
-            className="[&_a]:text-[#E6B85C] [&_span]:text-white/90 [&_svg]:text-white/60"
+            className="[&_a]:text-[#038D48] [&_span]:text-white/90 [&_svg]:text-white/60"
           />
           <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">
             আমাদের চলমান কার্যক্রম

@@ -17,7 +17,7 @@ export function DonationFundStoriesSection({ stories }: DonationFundStoriesSecti
   return (
     <section
       aria-label="অনুদান তহবিলসমূহ ও প্রভাব"
-      className="rjf-pattern-bg bg-[#F8FAF8] py-14 sm:py-20"
+      className="rjf-pattern-bg bg-[#F8F5F2] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading

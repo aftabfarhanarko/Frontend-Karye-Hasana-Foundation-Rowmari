@@ -1,26 +1,21 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { CheckCircle2, Clock, HeartHandshake, Home, ShieldAlert } from "lucide-react";
-import { readDonationReceipt } from "@/lib/donation-store";
+import { useHasMounted } from "@/hooks/use-has-mounted";
+import { useDonationStore } from "@/store/use-donation-store";
 import { formatBdt, formatBengaliDate } from "@/lib/utils/format";
 import { Button } from "@/components/ui/Button";
 
-const emptySubscribe = () => () => {};
-
 export function DonationSuccessClient() {
-  const isClient = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false,
-  );
-  const receipt = isClient ? readDonationReceipt() : null;
+  const hasMounted = useHasMounted();
+  const storedReceipt = useDonationStore((s) => s.receipt);
+  const receipt = hasMounted ? storedReceipt : null;
 
-  if (!isClient) {
+  if (!hasMounted) {
     return (
-      <div className="mx-auto max-w-2xl rounded-2xl border border-[#dce5df] bg-white p-8 text-center">
-        <p className="text-sm text-[#68746C]">তথ্য লোড হচ্ছে...</p>
+      <div className="mx-auto max-w-2xl rounded-xl border border-[#E5DED9] bg-white p-8 text-center">
+        <p className="text-sm text-[#665B5C]">তথ্য লোড হচ্ছে...</p>
       </div>
     );
   }
@@ -28,12 +23,12 @@ export function DonationSuccessClient() {
   const submittedDate = formatBengaliDate(receipt?.submittedAt);
 
   return (
-    <div className="mx-auto max-w-2xl overflow-hidden rounded-3xl border border-[#dce5df] bg-white shadow-sm">
-      <div className="bg-[#064B36] px-6 py-8 text-center text-white sm:px-10">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#E6B85C] text-[#032D23] shadow-md">
+    <div className="mx-auto max-w-2xl overflow-hidden rounded-xl border border-[#E5DED9] bg-white shadow-sm">
+      <div className="bg-[#58030B] px-6 py-8 text-center text-white sm:px-10">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#038D48] text-white shadow-md">
           <Clock className="h-8 w-8" aria-hidden="true" />
         </div>
-        <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold text-[#E6B85C]">
+        <span className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-white/15 px-3.5 py-1 text-xs font-bold text-white">
           প্রশাসনিক যাচাইয়ের জন্য অপেক্ষমাণ (Pending Verification)
         </span>
         <h1 className="mt-3 text-2xl font-extrabold sm:text-3xl">
@@ -47,68 +42,68 @@ export function DonationSuccessClient() {
 
       <div className="p-6 sm:p-8">
         {receipt ? (
-          <dl className="divide-y divide-[#dce5df] rounded-2xl border border-[#dce5df] bg-[#F8FAF8] px-5">
+          <dl className="divide-y divide-[#E5DED9] rounded-xl border border-[#E5DED9] bg-[#F8F5F2] px-5">
             {receipt.referenceCode ? (
               <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
-                <dt className="font-medium text-[#68746C]">রেফারেন্স নম্বর</dt>
-                <dd className="font-mono font-extrabold text-[#032D23]">
+                <dt className="font-medium text-[#665B5C]">রেফারেন্স নম্বর</dt>
+                <dd className="font-mono font-extrabold text-[#58030B]">
                   {receipt.referenceCode}
                 </dd>
               </div>
             ) : null}
             <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
-              <dt className="font-medium text-[#68746C]">তহবিল</dt>
-              <dd className="text-right font-bold text-[#032D23]">
+              <dt className="font-medium text-[#665B5C]">তহবিল</dt>
+              <dd className="text-right font-bold text-[#58030B]">
                 {receipt.donationFundTitle ?? "সাধারণ অনুদান তহবিল"}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
-              <dt className="font-medium text-[#68746C]">অনুদানের পরিমাণ</dt>
-              <dd className="text-lg font-extrabold text-[#078747]">
+              <dt className="font-medium text-[#665B5C]">অনুদানের পরিমাণ</dt>
+              <dd className="text-lg font-extrabold text-[#038D48]">
                 {formatBdt(receipt.amount)}
               </dd>
             </div>
             {receipt.paymentMethodName ? (
               <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
-                <dt className="font-medium text-[#68746C]">পেমেন্ট মাধ্যম</dt>
-                <dd className="font-semibold text-[#202923]">
+                <dt className="font-medium text-[#665B5C]">পেমেন্ট মাধ্যম</dt>
+                <dd className="font-semibold text-[#1F1718]">
                   {receipt.paymentMethodName}
                 </dd>
               </div>
             ) : null}
             {receipt.mobileNumberMasked ? (
               <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
-                <dt className="font-medium text-[#68746C]">মোবাইল নম্বর</dt>
-                <dd className="font-mono font-semibold text-[#202923]">
+                <dt className="font-medium text-[#665B5C]">মোবাইল নম্বর</dt>
+                <dd className="font-mono font-semibold text-[#1F1718]">
                   {receipt.mobileNumberMasked}
                 </dd>
               </div>
             ) : null}
             <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
-              <dt className="font-medium text-[#68746C]">বর্তমান অবস্থা</dt>
-              <dd className="inline-flex items-center gap-1.5 rounded-full bg-[#E6B85C]/30 px-3 py-1 text-xs font-bold text-[#202923]">
-                <Clock className="h-3.5 w-3.5 text-[#064B36]" aria-hidden="true" />
+              <dt className="font-medium text-[#665B5C]">বর্তমান অবস্থা</dt>
+              <dd className="inline-flex items-center gap-1.5 rounded-md bg-[#790208]/10 px-3 py-1 text-xs font-bold text-[#790208]">
+                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>যাচাই অপেক্ষমাণ</span>
               </dd>
             </div>
             {submittedDate ? (
               <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
-                <dt className="font-medium text-[#68746C]">জমাদানের তারিখ</dt>
-                <dd className="font-medium text-[#202923]">{submittedDate}</dd>
+                <dt className="font-medium text-[#665B5C]">জমাদানের তারিখ</dt>
+                <dd className="font-medium text-[#1F1718]">{submittedDate}</dd>
               </div>
             ) : null}
           </dl>
         ) : (
-          <div className="flex items-start gap-3 rounded-2xl border border-[#E6B85C]/40 bg-[#E6B85C]/15 p-4 text-sm text-[#202923]">
-            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#064B36]" aria-hidden="true" />
+          <div className="flex items-start gap-3 rounded-xl border border-[#790208]/25 bg-[#790208]/6 p-4 text-sm text-[#1F1718]">
+            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#790208]" aria-hidden="true" />
             <p>
               সাম্প্রতিক কোনো অনুদান রসিদ পাওয়া যায়নি। নতুন অনুদান প্রদান করতে চাইলে নিচের বাটনে ক্লিক করুন।
             </p>
           </div>
         )}
 
-        <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-[#078747]/[0.06] p-4 text-xs leading-relaxed text-[#032D23] sm:text-sm">
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#078747]" aria-hidden="true" />
+        <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-[#038D48]/8 p-4 text-xs leading-relaxed text-[#1F1718] sm:text-sm">
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#038D48]" aria-hidden="true" />
           <p>
             নিরাপত্তা ও স্বচ্ছতার স্বার্থে প্রশাসনিক যাচাই সম্পন্ন না হওয়া পর্যন্ত কোনো অনুদান চূড়ান্তভাবে অনুমোদিত হিসেবে প্রদর্শিত হয় না।
           </p>
@@ -121,7 +116,7 @@ export function DonationSuccessClient() {
               <span>হোমপেজে ফিরুন</span>
             </Link>
           </Button>
-          <Button asChild variant="outline" size="md" className="flex-1">
+          <Button asChild variant="green" size="md" className="flex-1">
             <Link href="/donate">
               <HeartHandshake className="h-4 w-4" aria-hidden="true" />
               <span>আরেকটি অনুদান দিন</span>

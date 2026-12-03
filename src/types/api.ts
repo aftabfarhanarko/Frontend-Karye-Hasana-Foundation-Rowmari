@@ -1,18 +1,5 @@
 export type ApiStatus = "idle" | "loading" | "success" | "empty" | "error" | "unconfigured";
 
-export interface ApiEnvelope<T> {
-  success?: boolean;
-  statusCode?: number;
-  message?: string;
-  data: T;
-  meta?: {
-    total?: number;
-    page?: number;
-    limit?: number;
-    totalPages?: number;
-  };
-}
-
 export interface HeroCTA {
   label: string;
   href: string;
@@ -44,6 +31,29 @@ export interface DonationFund {
   isPublished: boolean;
   isDonationEnabled: boolean;
   displayOrder?: number;
+}
+
+export interface FundraisingCampaign {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  summary: string;
+  imageUrl: string;
+  targetAmount: number;
+  raisedAmount: number;
+  supporterCount: number;
+  fundId: string;
+  deadlineLabel?: string;
+}
+
+export interface ActivityGalleryItem {
+  id: string;
+  title: string;
+  caption: string;
+  location: string;
+  imageUrl: string;
+  category: string;
 }
 
 export interface ImpactStatistic {
@@ -110,6 +120,42 @@ export interface Advisor {
   organization?: string | null;
   expertise?: string[] | null;
   isFeatured?: boolean;
+}
+
+export interface CommitteeMember {
+  id: string;
+  fullName: string;
+  role: string;
+  department: string;
+  bio: string;
+  imageUrl?: string | null;
+  tenure?: string;
+}
+
+export interface DonorContributor {
+  id: string;
+  name: string;
+  tier: string;
+  contributionType: string;
+  location: string;
+  sinceYear: string;
+}
+
+export interface CommunityTestimonial {
+  id: string;
+  quote: string;
+  authorName: string;
+  authorRole: string;
+  location: string;
+}
+
+export interface NewsUpdateItem {
+  id: string;
+  title: string;
+  summary: string;
+  category: string;
+  publishedAt: string;
+  href: string;
 }
 
 export interface PartnerOrganization {

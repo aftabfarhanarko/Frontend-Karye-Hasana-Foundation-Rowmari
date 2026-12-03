@@ -92,8 +92,8 @@ export function useSubmitDonation() {
       const fund = getDonationFunds().find((f) => f.id === payload.donationFundId);
       const method = getPaymentMethodById(payload.paymentMethodId);
       return {
-        id: `rjf-${Date.now()}`,
-        referenceCode: `RJF-${String(Date.now()).slice(-6)}`,
+        id: `khfr-${Date.now()}`,
+        referenceCode: `KHFR-${String(Date.now()).slice(-6)}`,
         status: "PENDING_VERIFICATION",
         donationFundTitle: fund?.title ?? "সাধারণ অনুদান তহবিল",
         amount: payload.amount,

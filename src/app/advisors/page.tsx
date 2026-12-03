@@ -8,7 +8,7 @@ import { CTASection } from "@/components/sections/CTASection";
 export const metadata: Metadata = {
   title: "উপদেষ্টামণ্ডলী",
   description:
-    "রৌমারী জনকল্যাণ ওয়েলফেয়ার ফাউন্ডেশনের অভিজ্ঞ শিক্ষাবিদ, চিকিৎসক, আইনজীবী ও সমাজসেবক উপদেষ্টামণ্ডলী।",
+    "কর্যে হাসানা ফাউন্ডেশন রৌমারীর অভিজ্ঞ শিক্ষাবিদ, চিকিৎসক, আইনজীবী ও সমাজসেবক উপদেষ্টামণ্ডলী।",
   alternates: { canonical: "/advisors" },
 };
 
@@ -17,11 +17,11 @@ export default function AdvisorsPage() {
 
   return (
     <>
-      <section className="bg-[#032D23] py-12 text-white sm:py-16">
+      <section className="bg-[#58030B] py-12 text-white sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <PageBreadcrumb
             items={[{ label: "উপদেষ্টামণ্ডলী" }]}
-            className="[&_a]:text-[#E6B85C] [&_span]:text-white/90 [&_svg]:text-white/60"
+            className="[&_a]:text-[#038D48] [&_span]:text-white/90 [&_svg]:text-white/60"
           />
           <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">
             সম্মানিত উপদেষ্টামণ্ডলী

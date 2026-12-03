@@ -12,11 +12,10 @@ export function HeroSection({ hero }: HeroSectionProps) {
   return (
     <section
       aria-label="প্রধান পরিচিতি"
-      className="relative overflow-hidden bg-[#032D23] text-white"
+      className="relative overflow-hidden bg-[#58030B] text-white"
     >
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
-        <div className="relative overflow-hidden rounded-2xl bg-[#032D23] shadow-xl ring-1 ring-white/10">
-          {/* Background Image Layer — High-priority LCP image */}
+        <div className="relative overflow-hidden rounded-xl bg-[#58030B] shadow-xl ring-1 ring-white/15">
           <div className="relative min-h-[430px] sm:min-h-[480px] lg:min-h-[520px]">
             <SafeImage
               src={hero.imageUrl}
@@ -30,17 +29,16 @@ export function HeroSection({ hero }: HeroSectionProps) {
               className="object-cover object-[72%_20%] sm:object-right"
             />
 
-            {/* Readable dark-green gradient scrim preserving right-side portrait */}
+            {/* Editorial Burgundy Scrim preserving right portrait */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#032D23] via-[#032D23]/75 to-[#032D23]/30 lg:bg-gradient-to-r lg:from-[#032D23] lg:via-[#032D23]/88 lg:to-transparent"
+              className="absolute inset-0 bg-gradient-to-t from-[#58030B] via-[#58030B]/80 to-[#58030B]/25 lg:bg-gradient-to-r lg:from-[#58030B] lg:via-[#58030B]/90 lg:to-transparent"
             />
 
-            {/* Foreground Text & Actions */}
             <div className="relative z-10 flex min-h-[430px] flex-col justify-end p-6 sm:min-h-[480px] sm:p-10 lg:min-h-[520px] lg:max-w-2xl lg:justify-center lg:p-14">
               {hero.badgeText ? (
-                <div className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-[#E6B85C]/40 bg-[#064B36]/80 px-3.5 py-1.5 text-xs font-semibold text-[#E6B85C] backdrop-blur-xs">
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <div className="mb-4 inline-flex w-fit items-center gap-2 rounded-md border border-white/25 bg-[#790208]/90 px-3.5 py-1.5 text-xs font-semibold text-white">
+                  <Sparkles className="h-3.5 w-3.5 text-[#038D48]" aria-hidden="true" />
                   <span>{hero.badgeText}</span>
                 </div>
               ) : null}
@@ -57,7 +55,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
                 {hero.primaryCta ? (
                   <Button
                     asChild
-                    variant="primary"
+                    variant="green"
                     size="lg"
                     className="w-full sm:w-auto"
                   >
@@ -73,7 +71,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
                     asChild
                     variant="white"
                     size="lg"
-                    className="w-full border border-white/25 bg-white/10 text-white hover:bg-white hover:text-[#032D23] sm:w-auto"
+                    className="w-full border border-white/30 bg-white/10 text-white hover:bg-white hover:text-[#58030B] sm:w-auto"
                   >
                     <Link href={hero.secondaryCta.href}>
                       <span>{hero.secondaryCta.label}</span>

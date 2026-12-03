@@ -33,7 +33,7 @@ export function MissionVisionSection() {
         <SectionHeading
           eyebrow="লক্ষ্য ও আদর্শ"
           title="আমাদের লক্ষ্য, আমাদের স্বপ্ন"
-          subtitle="মানবকল্যাণ, শিক্ষা বিস্তার ও টেকসই সামাজিক উন্নয়নে রৌমারী জনকল্যাণ ওয়েলফেয়ার ফাউন্ডেশনের মূল স্তম্ভসমূহ।"
+          subtitle="মানবকল্যাণ, শিক্ষা বিস্তার ও টেকসই সামাজিক উন্নয়নে কর্যে হাসানা ফাউন্ডেশন রৌমারীর মূল স্তম্ভসমূহ।"
         />
 
         <MotionReveal>
@@ -43,15 +43,15 @@ export function MissionVisionSection() {
               return (
                 <div
                   key={pillar.title}
-                  className="flex flex-col items-center rounded-2xl border border-[#dce5df] bg-[#F8FAF8] p-7 text-center shadow-xs transition-colors hover:border-[#078747]/35"
+                  className="flex flex-col items-center rounded-2xl border border-[#E5DED9] bg-[#F8F5F2] p-7 text-center shadow-xs transition-colors hover:border-[#038D48]/35"
                 >
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E6B85C]/25 text-[#064B36]">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#038D48]/25 text-[#790208]">
                     <Icon className="h-7 w-7 text-[#c58f24]" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-5 text-lg font-extrabold text-[#032D23]">
+                  <h3 className="mt-5 text-lg font-extrabold text-[#58030B]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#68746C]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#665B5C]">
                     {pillar.description}
                   </p>
                 </div>

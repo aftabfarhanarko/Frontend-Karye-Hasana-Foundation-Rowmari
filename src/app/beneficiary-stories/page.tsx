@@ -8,7 +8,7 @@ import { CTASection } from "@/components/sections/CTASection";
 export const metadata: Metadata = {
   title: "উপকারভোগী ও পরিবর্তনের গল্প",
   description:
-    "আপনাদের অনুদান কীভাবে মানুষের জীবনে বাস্তব পরিবর্তন এনেছে — রৌমারী জনকল্যাণ ওয়েলফেয়ার ফাউন্ডেশনের উপকারভোগীদের গল্প।",
+    "আপনাদের অনুদান কীভাবে মানুষের জীবনে বাস্তব পরিবর্তন এনেছে — কর্যে হাসানা ফাউন্ডেশন রৌমারীর উপকারভোগীদের গল্প।",
   alternates: { canonical: "/beneficiary-stories" },
 };
 
@@ -17,11 +17,11 @@ export default function BeneficiaryStoriesPage() {
 
   return (
     <>
-      <section className="bg-[#032D23] py-12 text-white sm:py-16">
+      <section className="bg-[#58030B] py-12 text-white sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <PageBreadcrumb
             items={[{ label: "উপকারভোগী গল্প" }]}
-            className="[&_a]:text-[#E6B85C] [&_span]:text-white/90 [&_svg]:text-white/60"
+            className="[&_a]:text-[#038D48] [&_span]:text-white/90 [&_svg]:text-white/60"
           />
           <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">
             আমাদের কার্যক্রমের মাধ্যমে পরিবর্তন

@@ -43,12 +43,11 @@ export function ImpactStatistics({ stats }: ImpactStatisticsProps) {
   return (
     <section
       aria-label="সংস্থার অর্জন ও পরিসংখ্যান"
-      className="bg-[#FDF6F6] py-12 sm:py-16"
+      className="bg-[#F8F5F2] py-12 sm:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <MotionReveal>
-          {/* Red Banner Header matching screenshot */}
-          <div className="overflow-hidden rounded-2xl bg-[#C62832] px-6 py-8 text-white shadow-md sm:px-10 sm:py-10">
+          <div className="overflow-hidden rounded-xl bg-[#790208] px-6 py-8 text-white shadow-sm sm:px-10 sm:py-10">
             <div className="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
                 <h2 className="text-2xl font-extrabold leading-snug sm:text-3xl">
@@ -65,7 +64,7 @@ export function ImpactStatistics({ stats }: ImpactStatisticsProps) {
                 asChild
                 variant="white"
                 size="md"
-                className="shrink-0 rounded-full text-[#C62832] hover:bg-[#F8FAF8]"
+                className="shrink-0 text-[#58030B] hover:bg-[#F8F5F2]"
               >
                 <Link href={stats.ctaHref ?? "/beneficiary-stories"}>
                   <span>{stats.ctaLabel ?? "বিস্তারিত দেখুন"}</span>
@@ -75,25 +74,24 @@ export function ImpactStatistics({ stats }: ImpactStatisticsProps) {
             </div>
           </div>
 
-          {/* 4-Card Grid overlapping banner bottom cleanly */}
           <div className="-mt-5 grid grid-cols-2 gap-3.5 px-2 sm:gap-5 sm:px-6 lg:grid-cols-4">
             {stats.items.map((item) => (
               <div
                 key={item.id}
-                className="flex flex-col items-center rounded-2xl border border-[#C62832]/12 bg-white p-5 text-center shadow-sm transition-shadow hover:shadow-md"
+                className="flex flex-col items-center rounded-xl border border-[#E5DED9] bg-white p-5 text-center shadow-xs transition-shadow hover:shadow-md"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#C62832]/10 text-[#C62832]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#790208]/10 text-[#790208]">
                   {renderStatIcon(item.icon)}
                 </div>
-                <p className="mt-3 text-2xl font-extrabold tracking-tight text-[#032D23] sm:text-3xl">
+                <p className="mt-3 text-2xl font-extrabold tracking-tight text-[#58030B] sm:text-3xl">
                   {item.value}
                   {item.suffix ?? ""}
                 </p>
-                <p className="mt-1 text-xs font-bold text-[#202923] sm:text-sm">
+                <p className="mt-1 text-xs font-bold text-[#1F1718] sm:text-sm">
                   {item.label}
                 </p>
                 {item.description ? (
-                  <p className="mt-1 hidden text-xs text-[#68746C] sm:block">
+                  <p className="mt-1 hidden text-xs text-[#665B5C] sm:block">
                     {item.description}
                   </p>
                 ) : null}

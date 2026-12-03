@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { ArrowUp } from "lucide-react";
+import { useUiStore } from "@/store/use-ui-store";
 import { cn } from "@/lib/utils/cn";
 
 export function BackToTop() {
-  const [visible, setVisible] = useState(false);
+  const visible = useUiStore((s) => s.showBackToTop);
+  const setVisible = useUiStore((s) => s.setShowBackToTop);
 
   useEffect(() => {
     const onScroll = () => {
@@ -14,7 +16,7 @@ export function BackToTop() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [setVisible]);
 
   const scrollToTop = () => {
     const prefersReduced =
@@ -32,7 +34,7 @@ export function BackToTop() {
       onClick={scrollToTop}
       aria-label="পৃষ্ঠার উপরে ফিরে যান"
       className={cn(
-        "fixed right-5 bottom-5 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#078747] text-white shadow-lg transition-all duration-200 hover:bg-[#064B36] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6B85C] cursor-pointer",
+        "fixed right-5 bottom-5 z-40 flex h-11 w-11 items-center justify-center rounded-lg bg-[#790208] text-white shadow-lg transition-all duration-200 hover:bg-[#58030B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#038D48] cursor-pointer",
         visible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-3 opacity-0",

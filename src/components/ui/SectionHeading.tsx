@@ -5,7 +5,7 @@ interface SectionHeadingProps {
   title: string;
   subtitle?: string;
   align?: "left" | "center";
-  tone?: "default" | "light" | "red";
+  tone?: "default" | "light" | "green";
   className?: string;
   headingAs?: "h1" | "h2" | "h3";
 }
@@ -24,19 +24,18 @@ export function SectionHeading({
   const titleColor =
     tone === "light"
       ? "text-white"
-      : tone === "red"
-        ? "text-[#C62832]"
-        : "text-[#032D23]";
+      : tone === "green"
+        ? "text-[#038D48]"
+        : "text-[#58030B]";
 
-  const subtitleColor =
-    tone === "light" ? "text-white/85" : "text-[#68746C]";
+  const subtitleColor = tone === "light" ? "text-white/85" : "text-[#665B5C]";
 
   const eyebrowBg =
     tone === "light"
-      ? "bg-white/15 text-[#E6B85C] border-white/20"
-      : tone === "red"
-        ? "bg-[#C62832]/10 text-[#C62832] border-[#C62832]/20"
-        : "bg-[#078747]/10 text-[#064B36] border-[#078747]/20";
+      ? "bg-white/15 text-white border-white/25"
+      : tone === "green"
+        ? "bg-[#038D48]/10 text-[#038D48] border-[#038D48]/25"
+        : "bg-[#790208]/8 text-[#790208] border-[#790208]/20";
 
   return (
     <div
@@ -49,7 +48,7 @@ export function SectionHeading({
       {eyebrow ? (
         <span
           className={cn(
-            "inline-flex items-center rounded-full border px-3.5 py-1 text-xs font-semibold tracking-wide",
+            "inline-flex items-center rounded-md border px-3 py-1 text-xs font-semibold tracking-wide",
             eyebrowBg,
           )}
         >
@@ -58,7 +57,7 @@ export function SectionHeading({
       ) : null}
       <Heading
         className={cn(
-          "text-2xl font-bold leading-snug tracking-tight sm:text-3xl lg:text-[2.125rem]",
+          "text-2xl font-extrabold leading-snug tracking-tight sm:text-3xl lg:text-[2.125rem]",
           titleColor,
         )}
       >

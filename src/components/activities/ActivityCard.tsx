@@ -12,28 +12,28 @@ interface ActivityCardProps {
 const STATUS_LABELS: Record<string, { label: string; className: string }> = {
   ongoing: {
     label: "চলমান কার্যক্রম",
-    className: "bg-[#078747]/12 text-[#064B36] border-[#078747]/25",
+    className: "bg-[#038D48]/12 text-[#038D48] border-[#038D48]/25",
   },
   upcoming: {
     label: "আসন্ন কার্যক্রম",
-    className: "bg-[#E6B85C]/25 text-[#202923] border-[#E6B85C]/50",
+    className: "bg-[#790208]/10 text-[#790208] border-[#790208]/25",
   },
   completed: {
     label: "সম্পন্ন",
-    className: "bg-[#68746C]/15 text-[#202923] border-[#68746C]/30",
+    className: "bg-[#665B5C]/15 text-[#1F1718] border-[#665B5C]/30",
   },
 };
 
 export function ActivityCard({ activity }: ActivityCardProps) {
   const statusInfo = STATUS_LABELS[activity.status] ?? {
     label: activity.status || "চলমান",
-    className: "bg-[#078747]/12 text-[#064B36] border-[#078747]/25",
+    className: "bg-[#038D48]/12 text-[#038D48] border-[#038D48]/25",
   };
   const formattedDate = formatBengaliDate(activity.startDate);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#dce5df] bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#078747]/40 hover:shadow-md">
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8FAF8]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E5DED9] bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#790208]/35 hover:shadow-md">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8F5F2]">
         <SafeImage
           src={activity.coverImageUrl}
           alt={activity.title}
@@ -43,7 +43,7 @@ export function ActivityCard({ activity }: ActivityCardProps) {
         />
         <div className="absolute top-3 left-3 flex flex-wrap gap-2">
           <span
-            className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold backdrop-blur-xs bg-white/90 ${statusInfo.className}`}
+            className={`inline-flex items-center rounded-md border bg-white/95 px-3 py-1 text-xs font-semibold backdrop-blur-xs ${statusInfo.className}`}
           >
             {statusInfo.label}
           </span>
@@ -52,42 +52,42 @@ export function ActivityCard({ activity }: ActivityCardProps) {
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         {activity.category ? (
-          <p className="text-xs font-semibold text-[#C62832]">{activity.category}</p>
+          <p className="text-xs font-bold text-[#790208]">{activity.category}</p>
         ) : null}
 
-        <h3 className="mt-1.5 text-lg font-bold leading-snug text-[#032D23] transition-colors group-hover:text-[#078747]">
+        <h3 className="mt-1.5 text-lg font-bold leading-snug text-[#58030B] transition-colors group-hover:text-[#790208]">
           <Link href={`/activities/${activity.slug}`} className="focus:outline-none">
             {activity.title}
           </Link>
         </h3>
 
-        <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-[#68746C]">
+        <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-[#665B5C]">
           {activity.shortDescription}
         </p>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-[#dce5df]/70 pt-3.5 text-xs text-[#68746C]">
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-[#E5DED9] pt-3.5 text-xs text-[#665B5C]">
           {activity.location ? (
             <span className="inline-flex items-center gap-1">
-              <MapPin className="h-3.5 w-3.5 text-[#078747]" aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 text-[#790208]" aria-hidden="true" />
               {activity.location}
             </span>
           ) : null}
           {activity.beneficiaryCount ? (
             <span className="inline-flex items-center gap-1">
-              <Users className="h-3.5 w-3.5 text-[#078747]" aria-hidden="true" />
+              <Users className="h-3.5 w-3.5 text-[#038D48]" aria-hidden="true" />
               {toBengaliDigits(activity.beneficiaryCount)}+ উপকারভোগী
             </span>
           ) : null}
           {formattedDate ? (
             <span className="inline-flex items-center gap-1">
-              <Calendar className="h-3.5 w-3.5 text-[#078747]" aria-hidden="true" />
+              <Calendar className="h-3.5 w-3.5 text-[#790208]" aria-hidden="true" />
               {formattedDate}
             </span>
           ) : null}
         </div>
 
         <div className="mt-5">
-          <Button asChild variant="softGreen" size="sm" className="w-full justify-between">
+          <Button asChild variant="softBurgundy" size="sm" className="w-full justify-between">
             <Link href={`/activities/${activity.slug}`}>
               <span>বিস্তারিত দেখুন</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
