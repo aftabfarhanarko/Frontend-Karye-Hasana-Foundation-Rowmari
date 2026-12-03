@@ -2,9 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
-import { MainHeader } from "@/components/layout/MainHeader";
-import { MainFooter } from "@/components/layout/MainFooter";
-import { BackToTop } from "@/components/ui/BackToTop";
+import { SiteShellWrapper } from "@/components/layout/SiteShellWrapper";
 import { SITE_BRAND, SITE_URL } from "@/constants/site";
 
 const notoSansBengali = Noto_Sans_Bengali({
@@ -85,12 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           মূল বিষয়বস্তুতে যান
         </a>
         <AppProviders>
-          <MainHeader />
-          <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
-            {children}
-          </main>
-          <MainFooter />
-          <BackToTop />
+          <SiteShellWrapper>{children}</SiteShellWrapper>
         </AppProviders>
       </body>
     </html>
