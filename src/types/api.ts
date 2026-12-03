@@ -222,3 +222,47 @@ export interface ContactInquiryResponse {
   id?: string;
   message: string;
 }
+
+export interface FinancialLedgerItem {
+  id: string;
+  date: string;
+  type: "income" | "expense";
+  category: string;
+  title: string;
+  amount: number;
+  fundName: string;
+  reference: string;
+}
+
+export interface FinancialAuditSummary {
+  period: string;
+  totalIncome: number;
+  totalDisbursed: number;
+  qardRecoveryRate: string;
+  adminExpenseRatio: string;
+  closingBalance: number;
+  auditorNote: string;
+}
+
+export interface NoticeItem {
+  id: string;
+  title: string;
+  summary: string;
+  details: string;
+  category: "জরুরি বিজ্ঞপ্তি" | "কার্যনির্বাহী সভা" | "বৃত্তি ও ত্রাণ" | "আর্থিক স্বচ্ছতা" | string;
+  publishedAt: string;
+  isPinned?: boolean;
+  actionLabel?: string;
+  actionHref?: string;
+}
+
+export interface QardApplicationRecord {
+  referenceCode: string;
+  applicantName: string;
+  mobileNumber: string;
+  purposeCategory: string;
+  requestedAmount: number;
+  address: string;
+  status: "যাচাইয়ের অপেক্ষায়" | "অনুমোদিত" | string;
+  submittedAt: string;
+}

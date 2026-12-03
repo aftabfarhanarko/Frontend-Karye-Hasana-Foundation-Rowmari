@@ -8,6 +8,27 @@ export interface NavItem {
   href: string;
 }
 
+export type SidebarIconKey =
+  | "home"
+  | "users"
+  | "layers"
+  | "hand-coins"
+  | "bar-chart"
+  | "donor-users"
+  | "committee"
+  | "megaphone"
+  | "image"
+  | "map-pin";
+
+export interface SidebarNavItem {
+  labelBn: string;
+  subLabelBn?: string;
+  labelEn: string;
+  subLabelEn?: string;
+  href: string;
+  icon: SidebarIconKey;
+}
+
 export const SITE_BRAND = {
   shortName: "কর্জে হাসানা ফাউন্ডেশন",
   fullNameEn: "Karye Hasana Foundation Rowmari",
@@ -25,23 +46,59 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { label: "হোম", href: "/" },
   { label: "আমাদের সম্পর্কে", href: "/about" },
   { label: "কার্যক্রম", href: "/activities" },
-  { label: "দাতা সদস্য", href: "/donors" },
+  { label: "দানকারী সদস্য", href: "/donors" },
   { label: "কমিটি", href: "/committee" },
   { label: "যোগাযোগ", href: "/contact" },
+];
+
+export const MOBILE_SIDEBAR_ITEMS: SidebarNavItem[] = [
+  { labelBn: "হোম", labelEn: "Home", href: "/", icon: "home" },
+  { labelBn: "আমাদের সম্পর্কে", labelEn: "About Us", href: "/about", icon: "users" },
+  { labelBn: "আমাদের কার্যক্রম", labelEn: "Our Activities", href: "/activities", icon: "layers" },
+  {
+    labelBn: "কর্জে হাসানার জন্য আবেদন",
+    labelEn: "Apply for Qard Hasana",
+    href: "/qard-hasana",
+    icon: "hand-coins",
+  },
+  {
+    labelBn: "আর্থিক প্রতিবেদন",
+    subLabelBn: "আয়-ব্যয়ের হিসাব",
+    labelEn: "Financial Report",
+    subLabelEn: "Income & Expense Account",
+    href: "/financial-reports",
+    icon: "bar-chart",
+  },
+  { labelBn: "দানকারী সদস্য", labelEn: "Donor Members", href: "/donors", icon: "donor-users" },
+  {
+    labelBn: "কার্যকরী কমিটি ও উপদেষ্টা",
+    labelEn: "Executive Committee & Advisors",
+    href: "/committee",
+    icon: "committee",
+  },
+  { labelBn: "নোটিশ", labelEn: "Notices", href: "/notices", icon: "megaphone" },
+  { labelBn: "কার্যক্রমের ছবি", labelEn: "Activity Gallery", href: "/gallery", icon: "image" },
+  {
+    labelBn: "যোগাযোগ ও ঠিকানা",
+    labelEn: "Contact & Address",
+    href: "/contact",
+    icon: "map-pin",
+  },
 ];
 
 export const FOOTER_QUICK_LINKS: NavItem[] = [
   { label: "আমাদের সম্পর্কে", href: "/about" },
   { label: "চলমান কার্যক্রম", href: "/activities" },
-  { label: "উপকারভোগী গল্প", href: "/beneficiary-stories" },
+  { label: "কর্জে হাসানার আবেদন", href: "/qard-hasana" },
+  { label: "আর্থিক প্রতিবেদন", href: "/financial-reports" },
   { label: "কার্যনির্বাহী কমিটি", href: "/committee" },
-  { label: "উপদেষ্টামণ্ডলী", href: "/advisors" },
 ];
 
 export const FOOTER_SUPPORT_LINKS: NavItem[] = [
   { label: "অনুদান প্রদান করুন", href: "/donate" },
   { label: "দাতা সদস্য ও স্বীকৃতি", href: "/donors" },
-  { label: "পেমেন্ট নির্দেশনা", href: "/donate/payment" },
+  { label: "নোটিশ ও বিজ্ঞপ্তি", href: "/notices" },
+  { label: "কার্যক্রমের ছবি", href: "/gallery" },
   { label: "যোগাযোগ ও সহায়তা", href: "/contact" },
 ];
 

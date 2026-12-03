@@ -6,10 +6,13 @@ import {
   SHOWCASE_COMMITTEE,
   SHOWCASE_DONATION_FUNDS,
   SHOWCASE_DONORS,
+  SHOWCASE_FINANCIAL_LEDGER,
+  SHOWCASE_FINANCIAL_SUMMARY,
   SHOWCASE_GALLERY,
   SHOWCASE_HERO,
   SHOWCASE_IMPACT_STATS,
   SHOWCASE_NEWS,
+  SHOWCASE_NOTICES,
   SHOWCASE_PARTNERS,
   SHOWCASE_PAYMENT_METHODS,
   SHOWCASE_TESTIMONIALS,
@@ -23,10 +26,13 @@ import type {
   CommunityTestimonial,
   DonationFund,
   DonorContributor,
+  FinancialAuditSummary,
+  FinancialLedgerItem,
   FundraisingCampaign,
   HeroContent,
   ImpactStatisticsResponse,
   NewsUpdateItem,
+  NoticeItem,
   PartnerOrganization,
   PaymentMethod,
 } from "@/types/api";
@@ -115,4 +121,16 @@ export function getPaymentMethods(): PaymentMethod[] {
 
 export function getPaymentMethodById(id: string): PaymentMethod | null {
   return SHOWCASE_PAYMENT_METHODS.find((method) => method.id === id) ?? null;
+}
+
+export function getFinancialSummary(): FinancialAuditSummary {
+  return SHOWCASE_FINANCIAL_SUMMARY;
+}
+
+export function getFinancialLedger(): FinancialLedgerItem[] {
+  return SHOWCASE_FINANCIAL_LEDGER;
+}
+
+export function getNotices(): NoticeItem[] {
+  return SHOWCASE_NOTICES;
 }
