@@ -1,26 +1,25 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Edit3, Eye, LayoutGrid, List, Plus, Trash2 } from "lucide-react";
-import {
-  adminAdvisorSchema,
-  type AdminAdvisorFormValues,
-} from "@/app/dashboard/_validations/dashboard";
-import { adminAdvisorService } from "@/app/dashboard/_services/advisor.service";
-import { useDashboardDataStore } from "@/app/dashboard/_stores/dashboard-data.store";
-import { useDashboardUiStore } from "@/app/dashboard/_stores/dashboard-ui.store";
-import type { AdminAdvisor } from "@/app/dashboard/_types/advisor.types";
+import { LayoutGrid, List, Plus } from "lucide-react";
+import type { AdminAdvisorFormValues } from "@/app/dashboard/_validations/dashboard";
+import { adminAdvisorService } from "@/app/dashboard/_services";
+import { useDashboardDataStore, useDashboardUiStore } from "@/app/dashboard/_stores";
+import type { AdminAdvisor } from "@/app/dashboard/_types";
 import { toBengaliDigits } from "@/lib/utils/format";
-import { PageHeader } from "@/app/dashboard/_components/shared/PageHeader";
-import { StatusBadge } from "@/app/dashboard/_components/shared/StatusBadge";
-import { SearchInput } from "@/app/dashboard/_components/shared/SearchInput";
-import { FilterDropdown } from "@/app/dashboard/_components/shared/FilterDropdown";
-import { FormDrawer } from "@/app/dashboard/_components/shared/FormDrawer";
-import { ConfirmDialog } from "@/app/dashboard/_components/shared/ConfirmDialog";
-import { ImageUploader } from "@/app/dashboard/_components/shared/ImageUploader";
+import {
+  ConfirmDialog,
+  FilterDropdown,
+  PageHeader,
+  RowActions,
+  SearchInput,
+  StatusBadge,
+} from "@/app/dashboard/_components/shared";
 import { DataTable, type DataTableColumn } from "@/app/dashboard/_components/tables/DataTable";
+import {
+  AdvisorFormDrawer,
+  AdvisorPreviewDrawer,
+} from "@/app/dashboard/_components/features/advisors/AdvisorDrawers";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils/cn";
@@ -41,69 +40,8 @@ export default function DashboardAdvisorsPage() {
 
   const featuredCount = advisors.filter((a) => a.isFeatured).length;
 
-  const {
-    register,
-    control,
-    setValue,
-    reset,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<AdminAdvisorFormValues>({
-    resolver: zodResolver(adminAdvisorSchema),
-    mode: "onTouched",
-    defaultValues: {
-      fullName: "",
-      designation: "",
-      profileImageUrl: "/images/hero-foundation.jpg",
-      shortBiography: "",
-      detailedBiography: "",
-      contactInfo: "",
-      isActive: true,
-      isPublished: true,
-      isFeatured: false,
-      displayOrder: advisors.length + 1,
-    },
-  });
-
-  const profileImageValue = useWatch({ control, name: "profileImageUrl" });
-
-  const openCreate = () => {
-    setEditingAdvisor(null);
-    reset({
-      fullName: "",
-      designation: "",
-      profileImageUrl: "/images/hero-foundation.jpg",
-      shortBiography: "",
-      detailedBiography: "",
-      contactInfo: "",
-      isActive: true,
-      isPublished: true,
-      isFeatured: false,
-      displayOrder: advisors.length + 1,
-    });
-    setDrawerOpen(true);
-  };
-
-  const openEdit = (advisor: AdminAdvisor) => {
-    setEditingAdvisor(advisor);
-    reset({
-      fullName: advisor.fullName,
-      designation: advisor.designation,
-      profileImageUrl: advisor.profileImageUrl,
-      shortBiography: advisor.shortBiography,
-      detailedBiography: advisor.detailedBiography,
-      contactInfo: advisor.contactInfo ?? "",
-      isActive: advisor.isActive,
-      isPublished: advisor.isPublished,
-      isFeatured: advisor.isFeatured,
-      displayOrder: advisor.displayOrder,
-    });
-    setDrawerOpen(true);
-  };
-
-  const onSubmit = async (values: AdminAdvisorFormValues) => {
-    const isAddingFeatured =
-      values.isFeatured && !(editingAdvisor && editingAdvisor.isFeatured);
+  const handleSubmitAdvisor = async (values: AdminAdvisorFormValues) => {
+    const isAddingFeatured = values.isFeatured && !(editingAdvisor && editingAdvisor.isFeatured);
     if (isAddingFeatured && featuredCount >= 4) {
       pushToast({
         title: "হোমপেজ ফিচার্ড উপদেষ্টা সীমা পূর্ণ (সর্বোচ্চ ৪ জন)",
@@ -142,10 +80,7 @@ export default function DashboardAdvisorsPage() {
         if (filter === "featured" && !a.isFeatured) return false;
         if (filter === "inactive" && a.isActive) return false;
         if (!q) return true;
-        return (
-          a.fullName.toLowerCase().includes(q) ||
-          a.designation.toLowerCase().includes(q)
-        );
+        return a.fullName.toLowerCase().includes(q) || a.designation.toLowerCase().includes(q);
       })
       .sort((a, b) => a.displayOrder - b.displayOrder);
   }, [advisors, search, filter]);
@@ -166,7 +101,7 @@ export default function DashboardAdvisorsPage() {
       render: (row) => (
         <div>
           <p className="font-bold text-[#202923]">{row.fullName}</p>
-          <p className="text-xs text-[#078747] font-semibold">{row.designation}</p>
+          <p className="text-xs font-semibold text-[#078747]">{row.designation}</p>
         </div>
       ),
     },
@@ -205,32 +140,15 @@ export default function DashboardAdvisorsPage() {
       header: "Actions",
       align: "right",
       render: (row) => (
-        <div className="flex items-center justify-end gap-1.5">
-          <button
-            type="button"
-            onClick={() => setPreviewAdvisor(row)}
-            aria-label="প্রোফাইল প্রিভিউ"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#DCE5DF] bg-white text-[#078747] cursor-pointer"
-          >
-            <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => openEdit(row)}
-            aria-label="সম্পাদনা"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#DCE5DF] bg-white text-[#202923] cursor-pointer"
-          >
-            <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setDeleteTarget(row)}
-            aria-label="মুছুন"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#DCE5DF] bg-white text-[#B91C1C] cursor-pointer"
-          >
-            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </div>
+        <RowActions
+          itemLabel={row.fullName}
+          onPreview={() => setPreviewAdvisor(row)}
+          onEdit={() => {
+            setEditingAdvisor(row);
+            setDrawerOpen(true);
+          }}
+          onDelete={() => setDeleteTarget(row)}
+        />
       ),
     },
   ];
@@ -242,7 +160,15 @@ export default function DashboardAdvisorsPage() {
         description="সম্মানিত উপদেষ্টামণ্ডলীর প্রোফাইল, জীবনী এবং হোমপেজের ৪টি ফিচার্ড স্লট ব্যবস্থাপনা করুন।"
         badgeText={`Featured: ${toBengaliDigits(featuredCount)} / ৪`}
         actions={
-          <Button type="button" variant="primary" size="md" onClick={openCreate}>
+          <Button
+            type="button"
+            variant="primary"
+            size="md"
+            onClick={() => {
+              setEditingAdvisor(null);
+              setDrawerOpen(true);
+            }}
+          >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Add Advisor</span>
           </Button>
@@ -333,172 +259,29 @@ export default function DashboardAdvisorsPage() {
                   <StatusBadge status={advisor.isActive ? "ACTIVE" : "INACTIVE"} />
                   {advisor.isFeatured ? <StatusBadge status="FEATURED" /> : null}
                 </div>
-                <div className="flex gap-1">
-                  <button
-                    type="button"
-                    onClick={() => setPreviewAdvisor(advisor)}
-                    className="rounded border border-[#DCE5DF] p-1.5 text-[#078747] cursor-pointer"
-                  >
-                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => openEdit(advisor)}
-                    className="rounded border border-[#DCE5DF] p-1.5 text-[#202923] cursor-pointer"
-                  >
-                    <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                </div>
+                <RowActions
+                  itemLabel={advisor.fullName}
+                  onPreview={() => setPreviewAdvisor(advisor)}
+                  onEdit={() => {
+                    setEditingAdvisor(advisor);
+                    setDrawerOpen(true);
+                  }}
+                />
               </div>
             </div>
           ))}
         </div>
       )}
 
-      <FormDrawer
+      <AdvisorFormDrawer
         open={drawerOpen}
         onOpenChange={setDrawerOpen}
-        title={editingAdvisor ? "উপদেষ্টা তথ্য সম্পাদনা" : "নতুন উপদেষ্টা যুক্ত করুন"}
-        description="নাম, পদবি, জীবনী ও হোমপেজ ফিচার্ড অবস্থান নির্ধারণ করুন।"
-      >
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1.5 block text-sm font-bold text-[#202923]">
-                পূর্ণ নাম <span className="text-[#B91C1C]">*</span>
-              </label>
-              <input
-                type="text"
-                {...register("fullName")}
-                className="h-10 w-full rounded-lg border border-[#DCE5DF] bg-[#F8FAF8] px-3 text-sm focus:border-[#078747] focus:bg-white focus:outline-none"
-              />
-              {errors.fullName ? (
-                <p className="mt-1 text-xs font-semibold text-[#B91C1C]">{errors.fullName.message}</p>
-              ) : null}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-bold text-[#202923]">
-                পদবি (Designation) <span className="text-[#B91C1C]">*</span>
-              </label>
-              <input
-                type="text"
-                {...register("designation")}
-                className="h-10 w-full rounded-lg border border-[#DCE5DF] bg-[#F8FAF8] px-3 text-sm focus:border-[#078747] focus:bg-white focus:outline-none"
-              />
-            </div>
-          </div>
+        editingAdvisor={editingAdvisor}
+        nextOrder={advisors.length + 1}
+        onSubmitAdvisor={handleSubmitAdvisor}
+      />
 
-          <ImageUploader
-            label="প্রোফাইল ছবি"
-            value={profileImageValue}
-            onChange={(val) => setValue("profileImageUrl", val, { shouldValidate: true })}
-            error={errors.profileImageUrl?.message}
-          />
-
-          <div>
-            <label className="mb-1.5 block text-sm font-bold text-[#202923]">
-              সংক্ষিপ্ত পরিচিতি <span className="text-[#B91C1C]">*</span>
-            </label>
-            <textarea
-              rows={2}
-              {...register("shortBiography")}
-              className="w-full rounded-lg border border-[#DCE5DF] bg-[#F8FAF8] p-3 text-sm focus:border-[#078747] focus:bg-white focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-sm font-bold text-[#202923]">
-              বিস্তারিত পরিচিতি <span className="text-[#B91C1C]">*</span>
-            </label>
-            <textarea
-              rows={4}
-              {...register("detailedBiography")}
-              className="w-full rounded-lg border border-[#DCE5DF] bg-[#F8FAF8] p-3 text-sm focus:border-[#078747] focus:bg-white focus:outline-none"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1.5 block text-xs font-bold text-[#202923]">
-                যোগাযোগ তথ্য (ঐচ্ছিক)
-              </label>
-              <input
-                type="text"
-                {...register("contactInfo")}
-                className="h-10 w-full rounded-lg border border-[#DCE5DF] bg-[#F8FAF8] px-3 text-sm focus:border-[#078747] focus:bg-white focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-xs font-bold text-[#202923]">Display Order</label>
-              <input
-                type="number"
-                min={1}
-                {...register("displayOrder", { valueAsNumber: true })}
-                className="h-10 w-full rounded-lg border border-[#DCE5DF] bg-[#F8FAF8] px-3 text-sm focus:border-[#078747] focus:bg-white focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-2.5 rounded-xl border border-[#DCE5DF] bg-[#F8FAF8] p-4 sm:grid-cols-3">
-            <label className="flex items-center gap-2 text-sm font-semibold text-[#202923] cursor-pointer">
-              <input type="checkbox" {...register("isActive")} className="h-4 w-4 accent-[#078747]" />
-              <span>Active</span>
-            </label>
-            <label className="flex items-center gap-2 text-sm font-semibold text-[#202923] cursor-pointer">
-              <input type="checkbox" {...register("isPublished")} className="h-4 w-4 accent-[#078747]" />
-              <span>Published</span>
-            </label>
-            <label className="flex items-center gap-2 text-sm font-semibold text-[#202923] cursor-pointer">
-              <input type="checkbox" {...register("isFeatured")} className="h-4 w-4 accent-[#078747]" />
-              <span>Featured (সর্বোচ্চ ৪)</span>
-            </label>
-          </div>
-
-          <div className="flex justify-end gap-2.5 border-t border-[#DCE5DF] pt-4">
-            <Button type="button" variant="ghost" size="sm" onClick={() => setDrawerOpen(false)}>
-              বাতিল
-            </Button>
-            <Button type="submit" variant="primary" size="md" disabled={isSubmitting}>
-              সংরক্ষণ করুন
-            </Button>
-          </div>
-        </form>
-      </FormDrawer>
-
-      <FormDrawer
-        open={Boolean(previewAdvisor)}
-        onOpenChange={(open) => {
-          if (!open) setPreviewAdvisor(null);
-        }}
-        title={previewAdvisor?.fullName ?? ""}
-        description={previewAdvisor?.designation}
-      >
-        {previewAdvisor ? (
-          <div className="space-y-4">
-            <div className="flex items-center gap-4">
-              <div className="relative h-20 w-20 overflow-hidden rounded-full border-2 border-[#078747]/30">
-                <SafeImage
-                  src={previewAdvisor.profileImageUrl}
-                  alt={previewAdvisor.fullName}
-                  fill
-                  sizes="80px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="space-y-1.5">
-                <StatusBadge status={previewAdvisor.isActive ? "ACTIVE" : "INACTIVE"} />
-                {previewAdvisor.contactInfo ? (
-                  <p className="text-xs text-[#68746C]">{previewAdvisor.contactInfo}</p>
-                ) : null}
-              </div>
-            </div>
-            <p className="text-sm font-semibold text-[#202923]">{previewAdvisor.shortBiography}</p>
-            <p className="text-sm leading-relaxed text-[#68746C]">
-              {previewAdvisor.detailedBiography}
-            </p>
-          </div>
-        ) : null}
-      </FormDrawer>
+      <AdvisorPreviewDrawer advisor={previewAdvisor} onClose={() => setPreviewAdvisor(null)} />
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}
