@@ -15,11 +15,11 @@ interface PageBreadcrumbProps {
 export function PageBreadcrumb({ items, className }: PageBreadcrumbProps) {
   return (
     <nav aria-label="ব্রেডক্রাম্ব" className={cn("text-sm", className)}>
-      <ol className="flex flex-wrap items-center gap-1.5 text-[#665B5C]">
+      <ol className="flex flex-wrap items-center gap-1.5 text-[#68746C]">
         <li>
           <Link
             href="/"
-            className="inline-flex items-center gap-1 rounded px-1 py-0.5 text-[#790208] transition-colors hover:text-[#038D48]"
+            className="inline-flex items-center gap-1 rounded px-1 py-0.5 text-[#064B36] transition-colors hover:text-[#790208]"
           >
             <Home className="h-3.5 w-3.5" aria-hidden="true" />
             <span>হোম</span>
@@ -29,16 +29,16 @@ export function PageBreadcrumb({ items, className }: PageBreadcrumbProps) {
           const isLast = index === items.length - 1;
           return (
             <li key={`${item.label}-${index}`} className="inline-flex items-center gap-1.5">
-              <ChevronRight className="h-3.5 w-3.5 text-[#665B5C]/70" aria-hidden="true" />
+              <ChevronRight className="h-3.5 w-3.5 text-[#68746C]/70" aria-hidden="true" />
               {item.href && !isLast ? (
                 <Link
                   href={item.href}
-                  className="rounded px-1 py-0.5 text-[#790208] transition-colors hover:text-[#038D48]"
+                  className="rounded px-1 py-0.5 text-[#064B36] transition-colors hover:text-[#790208]"
                 >
                   {item.label}
                 </Link>
               ) : (
-                <span aria-current={isLast ? "page" : undefined} className="font-medium text-[#1F1718]">
+                <span aria-current={isLast ? "page" : undefined} className="font-medium text-[#202923]">
                   {item.label}
                 </span>
               )}

@@ -24,7 +24,7 @@ const inter = Inter({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#58030B",
+  themeColor: "#064B36",
 };
 
 export const metadata: Metadata = {
@@ -77,10 +77,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="bn"
       className={`${notoSansBengali.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F8F5F2] text-[#1F1718]">
+      <body className="min-h-full flex flex-col bg-[#F8FAF8] text-[#202923]">
         <a
           href="#main-content"
-          className="visually-hidden focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-[#790208] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+          className="visually-hidden focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-[#064B36] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
         >
           মূল বিষয়বস্তুতে যান
         </a>

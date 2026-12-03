@@ -17,7 +17,7 @@ export function AdvisorsPreviewSection({ advisors }: AdvisorsPreviewSectionProps
   return (
     <section
       aria-label="উপদেষ্টামণ্ডলী"
-      className="bg-[#F8F5F2] py-14 sm:py-20"
+      className="bg-[#F8FAF8] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading

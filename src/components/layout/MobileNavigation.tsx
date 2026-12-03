@@ -24,28 +24,28 @@ export function MobileNavigation({ open, onOpenChange }: MobileNavigationProps) 
           aria-label="নেভিগেশন মেনু খুলুন"
           aria-expanded={open}
           aria-controls="mobile-nav-drawer"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E5DED9] bg-white text-[#790208] transition-colors hover:bg-[#790208]/8 lg:hidden cursor-pointer"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#DCE5DF] bg-white text-[#064B36] transition-colors hover:bg-[#064B36]/8 lg:hidden cursor-pointer"
         >
           <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
       </Dialog.Trigger>
 
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-[#58030B]/55 backdrop-blur-[2px] transition-opacity" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-[#032D23]/55 backdrop-blur-[2px] transition-opacity" />
         <Dialog.Content
           id="mobile-nav-drawer"
           aria-describedby={undefined}
           className="fixed inset-y-0 right-0 z-50 flex w-[min(84vw,22rem)] flex-col bg-white shadow-2xl focus:outline-none"
         >
-          <div className="flex items-center justify-between border-b border-[#E5DED9] px-5 py-4">
-            <Dialog.Title className="text-base font-bold text-[#58030B]">
+          <div className="flex items-center justify-between border-b border-[#DCE5DF] px-5 py-4">
+            <Dialog.Title className="text-base font-bold text-[#032D23]">
               {SITE_BRAND.fullNameBn}
             </Dialog.Title>
             <Dialog.Close asChild>
               <button
                 type="button"
                 aria-label="মেনু বন্ধ করুন"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#1F1718] hover:bg-[#790208]/8 cursor-pointer"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#202923] hover:bg-[#064B36]/8 cursor-pointer"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -68,8 +68,8 @@ export function MobileNavigation({ open, onOpenChange }: MobileNavigationProps) 
                       className={cn(
                         "flex min-h-[46px] items-center justify-between rounded-lg px-4 py-2.5 text-base font-semibold transition-colors",
                         isActive
-                          ? "border-l-4 border-[#790208] bg-[#790208]/8 text-[#790208]"
-                          : "text-[#1F1718] hover:bg-[#F8F5F2] hover:text-[#790208]",
+                          ? "border-l-4 border-[#064B36] bg-[#064B36]/8 text-[#064B36]"
+                          : "text-[#202923] hover:bg-[#F8FAF8] hover:text-[#064B36]",
                       )}
                     >
                       <span>{item.label}</span>
@@ -79,7 +79,7 @@ export function MobileNavigation({ open, onOpenChange }: MobileNavigationProps) 
               })}
             </ul>
 
-            <div className="mt-6 space-y-2.5 border-t border-[#E5DED9] pt-5">
+            <div className="mt-6 space-y-2.5 border-t border-[#DCE5DF] pt-5">
               <Button asChild variant="primary" size="md" className="w-full">
                 <Link href="/donate" onClick={() => onOpenChange(false)}>
                   <HeartHandshake className="h-4 w-4" aria-hidden="true" />
@@ -94,15 +94,15 @@ export function MobileNavigation({ open, onOpenChange }: MobileNavigationProps) 
               </Button>
               <a
                 href={`tel:${SITE_BRAND.phone.replace(/\s+/g, "")}`}
-                className="flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#E5DED9] px-4 py-2 text-sm font-medium text-[#58030B] hover:bg-[#F8F5F2]"
+                className="flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#DCE5DF] px-4 py-2 text-sm font-medium text-[#032D23] hover:bg-[#F8FAF8]"
               >
-                <Phone className="h-4 w-4 text-[#038D48]" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-[#790208]" aria-hidden="true" />
                 <span>{SITE_BRAND.phone}</span>
               </a>
             </div>
           </nav>
 
-          <div className="border-t border-[#E5DED9] bg-[#F8F5F2] px-5 py-3.5 text-xs text-[#665B5C]">
+          <div className="border-t border-[#DCE5DF] bg-[#F8FAF8] px-5 py-3.5 text-xs text-[#68746C]">
             {SITE_BRAND.taglineBn}
           </div>
         </Dialog.Content>

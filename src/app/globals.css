@@ -1,22 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --brand-burgundy: #790208;
-  --brand-burgundy-dark: #58030b;
-  --brand-green: #038d48;
-  --brand-warm-bg: #f8f5f2;
+  --brand-primary: #078747;
+  --brand-primary-hover: #056b38;
+  --brand-secondary: #790208;
+  --brand-secondary-hover: #5e0207;
+  --brand-gold: #e6b85c;
+  --brand-warm-bg: #f8faf8;
   --brand-white: #ffffff;
-  --brand-text: #1f1718;
-  --brand-muted: #665b5c;
-  --brand-border: #e5ded9;
+  --brand-text: #202923;
+  --brand-muted: #68746c;
+  --brand-border: #dce5df;
 }
 
 @theme inline {
   --color-background: var(--brand-warm-bg);
   --color-foreground: var(--brand-text);
-  --color-primary: var(--brand-burgundy);
-  --color-primary-dark: var(--brand-burgundy-dark);
-  --color-secondary: var(--brand-green);
+  --color-primary: var(--brand-primary);
+  --color-primary-hover: var(--brand-primary-hover);
+  --color-secondary: var(--brand-secondary);
+  --color-secondary-hover: var(--brand-secondary-hover);
   --color-muted-text: var(--brand-muted);
   --color-surface-border: var(--brand-border);
   --font-sans: var(--font-inter), var(--font-bengali), system-ui, -apple-system, sans-serif;
@@ -60,7 +63,7 @@ body {
 }
 
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid #790208;
+  outline: 2px solid #078747;
   outline-offset: 2px;
 }
 

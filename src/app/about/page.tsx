@@ -35,16 +35,13 @@ export default function AboutPage() {
 
   return (
     <>
-      <section className="bg-[#58030B] py-12 text-white sm:py-16">
+      <section className="border-b border-[#DCE5DF] bg-[#F8FAF8] py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <PageBreadcrumb
-            items={[{ label: "আমাদের সম্পর্কে" }]}
-            className="[&_a]:text-[#038D48] [&_span]:text-white/90 [&_svg]:text-white/60"
-          />
-          <h1 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl">
-            {SITE_BRAND.fullNameBn} ({SITE_BRAND.shortName})
+          <PageBreadcrumb items={[{ label: "আমাদের সম্পর্কে" }]} />
+          <h1 className="mt-4 text-3xl font-extrabold leading-tight text-[#078747] sm:text-4xl">
+            {SITE_BRAND.fullNameBn}
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#68746C] sm:text-base">
             {SITE_BRAND.descriptionBn}
           </p>
         </div>
@@ -54,7 +51,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#E5DED9] shadow-sm">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#DCE5DF] shadow-sm">
                 <SafeImage
                   src="/images/about-community.jpg"
                   alt={SITE_BRAND.fullNameBn}
@@ -65,13 +62,13 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="space-y-5 lg:col-span-6">
-              <span className="inline-flex rounded-full bg-[#038D48]/10 px-3.5 py-1 text-xs font-semibold text-[#790208]">
+              <span className="inline-flex rounded-full bg-[#790208]/10 px-3.5 py-1 text-xs font-semibold text-[#064B36]">
                 পরিচিতি ও প্রেক্ষাপট
               </span>
-              <h2 className="text-2xl font-extrabold text-[#58030B] sm:text-3xl">
+              <h2 className="text-2xl font-extrabold text-[#032D23] sm:text-3xl">
                 {FOUNDATION_MISSION_VISION.introTitle}
               </h2>
-              <p className="text-sm leading-relaxed text-[#665B5C] sm:text-base">
+              <p className="text-sm leading-relaxed text-[#68746C] sm:text-base">
                 {FOUNDATION_MISSION_VISION.introDescription}
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
@@ -93,55 +90,55 @@ export default function AboutPage() {
 
           {/* Mission, Vision, Commitment */}
           <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
-            <div className="rounded-2xl border border-[#E5DED9] bg-[#F8F5F2] p-6">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#038D48]/12 text-[#790208]">
+            <div className="rounded-2xl border border-[#DCE5DF] bg-[#F8FAF8] p-6">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#790208]/12 text-[#064B36]">
                 <Target className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-[#58030B]">
+              <h3 className="mt-4 text-lg font-extrabold text-[#032D23]">
                 {FOUNDATION_MISSION_VISION.missionTitle}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#665B5C]">
+              <p className="mt-2 text-sm leading-relaxed text-[#68746C]">
                 {FOUNDATION_MISSION_VISION.missionText}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E5DED9] bg-[#F8F5F2] p-6">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#038D48]/25 text-[#790208]">
+            <div className="rounded-2xl border border-[#DCE5DF] bg-[#F8FAF8] p-6">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#790208]/25 text-[#064B36]">
                 <Compass className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-[#58030B]">
+              <h3 className="mt-4 text-lg font-extrabold text-[#032D23]">
                 {FOUNDATION_MISSION_VISION.visionTitle}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#665B5C]">
+              <p className="mt-2 text-sm leading-relaxed text-[#68746C]">
                 {FOUNDATION_MISSION_VISION.visionText}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E5DED9] bg-[#F8F5F2] p-6">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#790208]/12 text-[#790208]">
+            <div className="rounded-2xl border border-[#DCE5DF] bg-[#F8FAF8] p-6">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#064B36]/12 text-[#064B36]">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-[#58030B]">
+              <h3 className="mt-4 text-lg font-extrabold text-[#032D23]">
                 {FOUNDATION_MISSION_VISION.commitmentTitle}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#665B5C]">
+              <p className="mt-2 text-sm leading-relaxed text-[#68746C]">
                 {FOUNDATION_MISSION_VISION.commitmentText}
               </p>
             </div>
           </div>
 
           {/* Core Values */}
-          <div className="mt-14 rounded-3xl border border-[#E5DED9] bg-[#F8F5F2] p-6 sm:p-10">
-            <h2 className="text-xl font-extrabold text-[#58030B] sm:text-2xl">
+          <div className="mt-14 rounded-3xl border border-[#DCE5DF] bg-[#F8FAF8] p-6 sm:p-10">
+            <h2 className="text-xl font-extrabold text-[#032D23] sm:text-2xl">
               আমাদের মূল মূল্যবোধ
             </h2>
             <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
               {values.map((val) => (
-                <div key={val.title} className="flex items-start gap-3 rounded-xl bg-white p-4 border border-[#E5DED9]/80">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#038D48]" aria-hidden="true" />
+                <div key={val.title} className="flex items-start gap-3 rounded-xl bg-white p-4 border border-[#DCE5DF]/80">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#790208]" aria-hidden="true" />
                   <div>
-                    <h3 className="text-base font-bold text-[#58030B]">{val.title}</h3>
-                    <p className="mt-1 text-sm text-[#665B5C]">{val.description}</p>
+                    <h3 className="text-base font-bold text-[#032D23]">{val.title}</h3>
+                    <p className="mt-1 text-sm text-[#68746C]">{val.description}</p>
                   </div>
                 </div>
               ))}

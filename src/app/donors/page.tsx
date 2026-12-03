@@ -39,16 +39,13 @@ export default function DonorsPage() {
 
   return (
     <>
-      <section className="bg-[#58030B] py-12 text-white sm:py-16">
+      <section className="border-b border-[#DCE5DF] bg-[#F8FAF8] py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <PageBreadcrumb
-            items={[{ label: "দাতা সদস্য" }]}
-            className="[&_a]:text-white/90 [&_span]:text-white [&_svg]:text-white/60"
-          />
-          <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">
+          <PageBreadcrumb items={[{ label: "দাতা সদস্য" }]} />
+          <h1 className="mt-4 text-3xl font-extrabold text-[#078747] sm:text-4xl">
             দাতা সদস্যপদ ও অবদানকারীদের স্বীকৃতি
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#68746C] sm:text-base">
             আপনার নিয়মিত ও আন্তরিক অনুদান রৌমারীর অসহায় মানুষদের স্বনির্ভর ও সম্মানজনক জীবন গড়তে সাহায্য করে।
           </p>
         </div>
@@ -58,10 +55,10 @@ export default function DonorsPage() {
       <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <h2 className="text-2xl font-extrabold text-[#58030B] sm:text-3xl">
+            <h2 className="text-2xl font-extrabold text-[#032D23] sm:text-3xl">
               দাতা সদস্য হওয়ার সুযোগসমূহ
             </h2>
-            <p className="mt-2 text-sm text-[#665B5C] sm:text-base">
+            <p className="mt-2 text-sm text-[#68746C] sm:text-base">
               যেকোনো শ্রেণির দাতা সদস্য হিসেবে যুক্ত হয়ে মানবকল্যাণমূলক কার্যক্রমে স্থায়ী অবদান রাখুন।
             </p>
           </div>
@@ -70,23 +67,23 @@ export default function DonorsPage() {
             {membershipTiers.map((tier) => (
               <div
                 key={tier.title}
-                className="flex flex-col justify-between rounded-xl border border-[#E5DED9] bg-[#F8F5F2] p-6"
+                className="flex flex-col justify-between rounded-xl border border-[#DCE5DF] bg-[#F8FAF8] p-6"
               >
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-md bg-[#790208]/10 px-3 py-1 text-xs font-bold text-[#790208]">
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-[#064B36]/10 px-3 py-1 text-xs font-bold text-[#064B36]">
                     <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
                     সদস্যপদ শ্রেণি
                   </span>
-                  <h3 className="mt-4 text-lg font-extrabold text-[#58030B]">
+                  <h3 className="mt-4 text-lg font-extrabold text-[#032D23]">
                     {tier.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#665B5C]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#68746C]">
                     {tier.description}
                   </p>
                 </div>
 
-                <div className="mt-5 border-t border-[#E5DED9] pt-4">
-                  <p className="flex items-start gap-2 text-xs font-semibold text-[#038D48]">
+                <div className="mt-5 border-t border-[#DCE5DF] pt-4">
+                  <p className="flex items-start gap-2 text-xs font-semibold text-[#790208]">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{tier.benefit}</span>
                   </p>
@@ -110,12 +107,12 @@ export default function DonorsPage() {
       </section>
 
       {/* Donor Recognition Grid */}
-      <section className="bg-[#F8F5F2] py-12 sm:py-16">
+      <section className="bg-[#F8FAF8] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-extrabold text-[#58030B] sm:text-3xl">
+          <h2 className="text-2xl font-extrabold text-[#032D23] sm:text-3xl">
             সম্মানিত দাতা ও পৃষ্ঠপোষকবৃন্দ
           </h2>
-          <p className="mt-2 text-sm text-[#665B5C]">
+          <p className="mt-2 text-sm text-[#68746C]">
             ফাউন্ডেশনের মানবিক তহবিলে উল্লেখযোগ্য অবদান রাখা নির্বাচিত দাতা সদস্যদের তালিকা।
           </p>
 
@@ -123,24 +120,24 @@ export default function DonorsPage() {
             {donors.map((donor) => (
               <div
                 key={donor.id}
-                className="flex flex-col justify-between rounded-xl border border-[#E5DED9] bg-white p-5 shadow-xs"
+                className="flex flex-col justify-between rounded-xl border border-[#DCE5DF] bg-white p-5 shadow-xs"
               >
                 <div>
-                  <span className="inline-flex items-center gap-1 rounded-md bg-[#038D48]/10 px-2.5 py-1 text-xs font-bold text-[#038D48]">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#790208]/10 px-2.5 py-1 text-xs font-bold text-[#790208]">
                     <Award className="h-3.5 w-3.5" aria-hidden="true" />
                     {donor.tier}
                   </span>
-                  <h3 className="mt-4 text-base font-bold text-[#58030B]">
+                  <h3 className="mt-4 text-base font-bold text-[#032D23]">
                     {donor.name}
                   </h3>
-                  <p className="mt-1 text-xs font-semibold text-[#790208]">
+                  <p className="mt-1 text-xs font-semibold text-[#064B36]">
                     {donor.contributionType}
                   </p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-[#E5DED9] pt-3 text-xs text-[#665B5C]">
+                <div className="mt-4 flex items-center justify-between border-t border-[#DCE5DF] pt-3 text-xs text-[#68746C]">
                   <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5 text-[#038D48]" aria-hidden="true" />
+                    <MapPin className="h-3.5 w-3.5 text-[#790208]" aria-hidden="true" />
                     {donor.location}
                   </span>
                   <span>সদস্য: {donor.sinceYear}</span>

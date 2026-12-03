@@ -17,16 +17,13 @@ export default function BeneficiaryStoriesPage() {
 
   return (
     <>
-      <section className="bg-[#58030B] py-12 text-white sm:py-16">
+      <section className="border-b border-[#DCE5DF] bg-[#F8FAF8] py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <PageBreadcrumb
-            items={[{ label: "উপকারভোগী গল্প" }]}
-            className="[&_a]:text-[#038D48] [&_span]:text-white/90 [&_svg]:text-white/60"
-          />
-          <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">
+          <PageBreadcrumb items={[{ label: "উপকারভোগী গল্প" }]} />
+          <h1 className="mt-4 text-3xl font-extrabold text-[#790208] sm:text-4xl">
             আমাদের কার্যক্রমের মাধ্যমে পরিবর্তন
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#68746C] sm:text-base">
             যাচাইকৃত উপকারভোগী পরিবারগুলোর বাস্তব অভিজ্ঞতা ও স্বাবলম্বী হয়ে ওঠার গল্পসমূহ।
           </p>
         </div>

@@ -1,28 +1,34 @@
 import type { Metadata } from "next";
 import {
-  getActivityGallery,
   getCommitteeMembers,
   getDonationFunds,
   getDonorContributors,
+  getFeaturedAdvisors,
+  getFeaturedStories,
   getFundraisingCampaigns,
   getHeroData,
   getImpactStatistics,
   getLatestNews,
   getOngoingActivities,
+  getPartners,
   getTestimonials,
 } from "@/lib/data";
 import { SITE_BRAND } from "@/constants/site";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { HomepageDonationSection } from "@/components/sections/HomepageDonationSection";
+import { ImpactStatistics } from "@/components/sections/ImpactStatistics";
+import { DonationImpactSection } from "@/components/sections/DonationImpactSection";
 import { FoundationIntroSection } from "@/components/sections/FoundationIntroSection";
 import { OngoingActivitiesSection } from "@/components/sections/OngoingActivitiesSection";
-import { HomepageDonationSection } from "@/components/sections/HomepageDonationSection";
+import { DonationFundStoriesSection } from "@/components/sections/DonationFundStoriesSection";
 import { FundraisingCampaignsSection } from "@/components/sections/FundraisingCampaignsSection";
-import { RecentActivityGallerySection } from "@/components/sections/RecentActivityGallerySection";
-import { ImpactStatistics } from "@/components/sections/ImpactStatistics";
+import { MissionVisionSection } from "@/components/sections/MissionVisionSection";
 import { DonorRecognitionSection } from "@/components/sections/DonorRecognitionSection";
 import { CommitteeMembersSection } from "@/components/sections/CommitteeMembersSection";
+import { AdvisorsPreviewSection } from "@/components/sections/AdvisorsPreviewSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { LatestNewsSection } from "@/components/sections/LatestNewsSection";
+import { PartnersSection } from "@/components/sections/PartnersSection";
 import { CTASection } from "@/components/sections/CTASection";
 
 export const metadata: Metadata = {
@@ -35,52 +41,60 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const hero = getHeroData();
-  const ongoingActivities = getOngoingActivities();
   const initialFunds = getDonationFunds();
-  const campaigns = getFundraisingCampaigns();
-  const galleryItems = getActivityGallery();
   const stats = getImpactStatistics();
+  const featuredStories = getFeaturedStories(4);
+  const ongoingActivities = getOngoingActivities();
+  const campaigns = getFundraisingCampaigns();
   const donors = getDonorContributors();
   const committee = getCommitteeMembers();
+  const featuredAdvisors = getFeaturedAdvisors(4);
   const testimonials = getTestimonials();
   const news = getLatestNews();
+  const partners = getPartners();
 
   return (
     <>
       {/* 1. Hero Section */}
       <HeroSection hero={hero} />
 
-      {/* 2. Organization Overview */}
-      <FoundationIntroSection />
-
-      {/* 3. Our Activities */}
-      <OngoingActivitiesSection activities={ongoingActivities} />
-
-      {/* 4. Donation Section */}
+      {/* 2. Quick Donation Form Card (Warm Gold, directly matching reference screenshot) */}
       <HomepageDonationSection initialFunds={initialFunds} />
 
-      {/* 5. Fundraising Campaigns */}
-      <FundraisingCampaignsSection campaigns={campaigns} />
-
-      {/* 6. Recent Activities (Image-focused Activity Gallery) */}
-      <RecentActivityGallerySection items={galleryItems} />
-
-      {/* 7. Impact Statistics */}
+      {/* 3. Organization Impact Statistics (Burgundy Banner + 4 Stat Cards) */}
       <ImpactStatistics stats={stats} />
 
-      {/* 8. Donor Recognition */}
+      {/* 4. Beneficiary Change Cards (Overlapping Avatars + Impact Amounts) */}
+      <DonationImpactSection stories={featuredStories} />
+
+      {/* 5. Foundation Overview & Mission/Vision Intro */}
+      <FoundationIntroSection />
+
+      {/* 6. Ongoing Activities Collage & Interactive Showcase */}
+      <OngoingActivitiesSection activities={ongoingActivities} />
+
+      {/* 7. Donation Funds Showcase (Geometric Pattern + Growth Visual) */}
+      <DonationFundStoriesSection funds={initialFunds} />
+
+      {/* 8. Active Fundraising Campaigns */}
+      <FundraisingCampaignsSection campaigns={campaigns} />
+
+      {/* 9. Mission, Vision & Pillars ("আমাদের লক্ষ্য, আমাদের স্বপ্ন") */}
+      <MissionVisionSection />
+
+      {/* 10. Donor Recognition & Committee Members & Advisors */}
       <DonorRecognitionSection donors={donors} />
-
-      {/* 9. Committee Members */}
       <CommitteeMembersSection members={committee} />
+      <AdvisorsPreviewSection advisors={featuredAdvisors} />
 
-      {/* 10. Testimonials */}
+      {/* 11. Testimonials & Latest News */}
       <TestimonialsSection testimonials={testimonials} />
-
-      {/* 11. Latest News & Updates */}
       <LatestNewsSection news={news} />
 
-      {/* 12. Call to Action & Footer */}
+      {/* 12. Partner Organizations */}
+      <PartnersSection partners={partners} />
+
+      {/* 13. Floating Green CTA bridging into Dark Burgundy Footer */}
       <CTASection />
     </>
   );

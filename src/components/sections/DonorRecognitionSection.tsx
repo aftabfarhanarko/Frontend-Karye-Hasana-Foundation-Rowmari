@@ -27,26 +27,26 @@ export function DonorRecognitionSection({ donors }: DonorRecognitionSectionProps
             {donors.map((donor) => (
               <div
                 key={donor.id}
-                className="flex flex-col justify-between rounded-xl border border-[#E5DED9] bg-[#F8F5F2] p-5 transition-colors hover:border-[#790208]/35"
+                className="flex flex-col justify-between rounded-xl border border-[#DCE5DF] bg-[#F8FAF8] p-5 transition-colors hover:border-[#064B36]/35"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-md bg-[#038D48]/10 px-2.5 py-1 text-xs font-bold text-[#038D48]">
+                    <span className="inline-flex items-center gap-1 rounded-md bg-[#790208]/10 px-2.5 py-1 text-xs font-bold text-[#790208]">
                       <Award className="h-3.5 w-3.5" aria-hidden="true" />
                       {donor.tier}
                     </span>
-                    <span className="text-xs font-medium text-[#665B5C]">
+                    <span className="text-xs font-medium text-[#68746C]">
                       সদস্য: {donor.sinceYear}
                     </span>
                   </div>
-                  <h3 className="mt-4 text-base font-bold text-[#58030B]">{donor.name}</h3>
-                  <p className="mt-1 text-xs font-semibold text-[#790208]">
+                  <h3 className="mt-4 text-base font-bold text-[#032D23]">{donor.name}</h3>
+                  <p className="mt-1 text-xs font-semibold text-[#064B36]">
                     {donor.contributionType}
                   </p>
                 </div>
 
-                <p className="mt-4 flex items-center gap-1 border-t border-[#E5DED9] pt-3 text-xs text-[#665B5C]">
-                  <MapPin className="h-3.5 w-3.5 text-[#038D48]" aria-hidden="true" />
+                <p className="mt-4 flex items-center gap-1 border-t border-[#DCE5DF] pt-3 text-xs text-[#68746C]">
+                  <MapPin className="h-3.5 w-3.5 text-[#790208]" aria-hidden="true" />
                   <span>{donor.location}</span>
                 </p>
               </div>

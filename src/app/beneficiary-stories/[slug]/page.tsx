@@ -54,34 +54,33 @@ export default async function BeneficiaryStoryDetailPage({
 
   return (
     <>
-      <section className="bg-[#58030B] py-10 text-white sm:py-14">
+      <section className="border-b border-[#DCE5DF] bg-[#F8FAF8] py-10 sm:py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <PageBreadcrumb
             items={[
               { label: "উপকারভোগী গল্প", href: "/beneficiary-stories" },
               { label: story.title },
             ]}
-            className="[&_a]:text-[#038D48] [&_span]:text-white/90 [&_svg]:text-white/60"
           />
-          <h1 className="mt-4 text-2xl font-extrabold leading-snug sm:text-4xl">
+          <h1 className="mt-4 text-2xl font-extrabold leading-snug text-[#202923] sm:text-4xl">
             {story.title}
           </h1>
-          <div className="mt-4 flex flex-wrap gap-4 text-xs text-white/85 sm:text-sm">
+          <div className="mt-4 flex flex-wrap gap-4 text-xs text-[#68746C] sm:text-sm">
             {story.category ? (
               <span className="inline-flex items-center gap-1.5">
-                <Tag className="h-4 w-4 text-[#038D48]" aria-hidden="true" />
+                <Tag className="h-4 w-4 text-[#790208]" aria-hidden="true" />
                 {story.category}
               </span>
             ) : null}
             {story.location ? (
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-[#038D48]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[#078747]" aria-hidden="true" />
                 {story.location}
               </span>
             ) : null}
             {formattedDate ? (
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-4 w-4 text-[#038D48]" aria-hidden="true" />
+                <Calendar className="h-4 w-4 text-[#078747]" aria-hidden="true" />
                 {formattedDate}
               </span>
             ) : null}
@@ -91,8 +90,8 @@ export default async function BeneficiaryStoryDetailPage({
 
       <article className="py-10 sm:py-14">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden rounded-2xl border border-[#E5DED9] bg-white shadow-sm">
-            <div className="relative aspect-[16/9] w-full bg-[#F8F5F2]">
+          <div className="overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white shadow-sm">
+            <div className="relative aspect-[16/9] w-full bg-[#F8FAF8]">
               <SafeImage
                 src={story.imageUrl}
                 alt={story.title}
@@ -106,29 +105,29 @@ export default async function BeneficiaryStoryDetailPage({
 
             <div className="p-6 sm:p-10">
               {(story.beneficiaryName || story.assistanceAmount || story.fundTitle) ? (
-                <div className="mb-6 grid grid-cols-1 gap-4 rounded-2xl border border-[#790208]/15 bg-[#F8F5F2] p-4 sm:grid-cols-3">
+                <div className="mb-6 grid grid-cols-1 gap-4 rounded-2xl border border-[#064B36]/15 bg-[#F8FAF8] p-4 sm:grid-cols-3">
                   {story.beneficiaryName ? (
                     <div>
-                      <p className="text-xs font-semibold text-[#665B5C]">উপকারভোগী</p>
-                      <p className="mt-0.5 text-base font-bold text-[#58030B]">
+                      <p className="text-xs font-semibold text-[#68746C]">উপকারভোগী</p>
+                      <p className="mt-0.5 text-base font-bold text-[#032D23]">
                         {story.beneficiaryName}
                       </p>
                     </div>
                   ) : null}
                   {story.assistanceAmount ? (
                     <div>
-                      <p className="text-xs font-semibold text-[#665B5C]">
+                      <p className="text-xs font-semibold text-[#68746C]">
                         {story.assistanceLabel ?? "সহায়তার পরিমাণ"}
                       </p>
-                      <p className="mt-0.5 text-lg font-extrabold text-[#790208]">
+                      <p className="mt-0.5 text-lg font-extrabold text-[#064B36]">
                         {formatBdt(story.assistanceAmount)}
                       </p>
                     </div>
                   ) : null}
                   {story.fundTitle ? (
                     <div>
-                      <p className="text-xs font-semibold text-[#665B5C]">সংশ্লিষ্ট তহবিল</p>
-                      <p className="mt-0.5 text-sm font-bold text-[#790208]">
+                      <p className="text-xs font-semibold text-[#68746C]">সংশ্লিষ্ট তহবিল</p>
+                      <p className="mt-0.5 text-sm font-bold text-[#064B36]">
                         {story.fundTitle}
                       </p>
                     </div>
@@ -136,17 +135,17 @@ export default async function BeneficiaryStoryDetailPage({
                 </div>
               ) : null}
 
-              <p className="text-base font-semibold leading-relaxed text-[#58030B] sm:text-lg">
+              <p className="text-base font-semibold leading-relaxed text-[#032D23] sm:text-lg">
                 {story.shortDescription}
               </p>
 
-              <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#1F1718] sm:text-base">
+              <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#202923] sm:text-base">
                 {paragraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5DED9] pt-6">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#DCE5DF] pt-6">
                 <Button asChild variant="outline" size="md">
                   <Link href="/beneficiary-stories">
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />

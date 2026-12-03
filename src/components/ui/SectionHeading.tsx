@@ -5,7 +5,7 @@ interface SectionHeadingProps {
   title: string;
   subtitle?: string;
   align?: "left" | "center";
-  tone?: "default" | "light" | "green";
+  tone?: "default" | "light" | "secondary";
   className?: string;
   headingAs?: "h1" | "h2" | "h3";
 }
@@ -24,18 +24,18 @@ export function SectionHeading({
   const titleColor =
     tone === "light"
       ? "text-white"
-      : tone === "green"
-        ? "text-[#038D48]"
-        : "text-[#58030B]";
+      : tone === "secondary"
+        ? "text-[#790208]"
+        : "text-[#032D23]";
 
-  const subtitleColor = tone === "light" ? "text-white/85" : "text-[#665B5C]";
+  const subtitleColor = tone === "light" ? "text-white/85" : "text-[#68746C]";
 
   const eyebrowBg =
     tone === "light"
-      ? "bg-white/15 text-white border-white/25"
-      : tone === "green"
-        ? "bg-[#038D48]/10 text-[#038D48] border-[#038D48]/25"
-        : "bg-[#790208]/8 text-[#790208] border-[#790208]/20";
+      ? "bg-white/15 text-[#E6B85C] border-white/25"
+      : tone === "secondary"
+        ? "bg-[#790208]/10 text-[#790208] border-[#790208]/25"
+        : "bg-[#078747]/10 text-[#064B36] border-[#078747]/20";
 
   return (
     <div

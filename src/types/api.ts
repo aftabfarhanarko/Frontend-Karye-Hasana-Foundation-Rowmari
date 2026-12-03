@@ -14,6 +14,9 @@ export interface HeroContent {
   primaryCta?: HeroCTA | null;
   secondaryCta?: HeroCTA | null;
   badgeText?: string | null;
+  founderName?: string | null;
+  founderTitle?: string | null;
+  founderOrganization?: string | null;
 }
 
 export interface DonationFund {

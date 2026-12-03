@@ -34,7 +34,7 @@ export function BackToTop() {
       onClick={scrollToTop}
       aria-label="পৃষ্ঠার উপরে ফিরে যান"
       className={cn(
-        "fixed right-5 bottom-5 z-40 flex h-11 w-11 items-center justify-center rounded-lg bg-[#790208] text-white shadow-lg transition-all duration-200 hover:bg-[#58030B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#038D48] cursor-pointer",
+        "fixed right-5 bottom-5 z-40 flex h-11 w-11 items-center justify-center rounded-lg bg-[#078747] text-white shadow-lg transition-all duration-200 hover:bg-[#064B36] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790208] cursor-pointer",
         visible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-3 opacity-0",

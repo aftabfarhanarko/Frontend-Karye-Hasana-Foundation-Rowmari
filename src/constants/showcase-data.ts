@@ -17,20 +17,19 @@ import type {
 
 export const SHOWCASE_HERO: HeroContent = {
   id: "hero-primary",
-  badgeText: "সুদমুক্ত মানবিক সহায়তা ও সামাজিক উন্নয়ন",
-  headline: "মানবতার পাশে দাঁড়ান, গড়ে তুলুন স্বনির্ভর রৌমারী",
+  headline: "কর্জে হাসানা ফাউন্ডেশন রৌমারী",
   description:
-    "কর্জে হাসানা (সুদমুক্ত ঋণ সহায়তা), শিক্ষা বৃত্তি, দুর্যোগকালীন জরুরি ত্রাণ ও টেকসই জীবিকায়নের মাধ্যমে রৌমারী ও পার্শ্ববর্তী চর অঞ্চলের অসহায় পরিবারের পাশে আছে কর্জে হাসানা ফাউন্ডেশন রৌমারী।",
-  imageUrl: "/images/hero-foundation.jpg",
-  imageAlt: "কর্জে হাসানা ফাউন্ডেশন রৌমারীর স্বেচ্ছাসেবী প্রতিনিধি",
+    "আল্লাহর সন্তুষ্টি অর্জন, মানবিক মূল্যবোধ প্রতিষ্ঠা এবং পারস্পরিক সহযোগিতার মনোভাব নিয়ে কর্জে হাসানা ফাউন্ডেশন রৌমারীর পথচলা।",
+  imageUrl: "/images/founder-portrait.jpg",
+  imageAlt: "জনাব, মোঃ শাহ আলম — প্রতিষ্ঠাতা ও চেয়ারম্যান, কর্জে হাসানা ফাউন্ডেশন রৌমারী",
+  founderName: "জনাব, মোঃ শাহ আলম",
+  founderTitle: "প্রতিষ্ঠাতা ও চেয়ারম্যান",
+  founderOrganization: "কর্জে হাসানা ফাউন্ডেশন রৌমারী",
   primaryCta: {
-    label: "এখনই অনুদান দিন",
-    href: "/donate",
+    label: "আরও জানুন",
+    href: "/about",
   },
-  secondaryCta: {
-    label: "কার্যক্রম দেখুন",
-    href: "/activities",
-  },
+  secondaryCta: null,
 };
 
 export const SHOWCASE_DONATION_FUNDS: DonationFund[] = [
@@ -377,9 +376,18 @@ export const SHOWCASE_DONORS: DonorContributor[] = [
 
 export const SHOWCASE_COMMITTEE: CommitteeMember[] = [
   {
+    id: "com-founder",
+    fullName: "জনাব, মোঃ শাহ আলম",
+    role: "প্রতিষ্ঠাতা ও চেয়ারম্যান",
+    department: "কর্জে হাসানা ফাউন্ডেশন রৌমারী",
+    bio: "আল্লাহর সন্তুষ্টি অর্জন, মানবিক মূল্যবোধ প্রতিষ্ঠা এবং পারস্পরিক সহযোগিতার মনোভাব নিয়ে কর্জে হাসানা ফাউন্ডেশন রৌমারীর প্রতিষ্ঠা ও সার্বিক নেতৃত্ব দিয়ে আসছেন।",
+    imageUrl: "/images/founder-portrait.jpg",
+    tenure: "প্রতিষ্ঠাকাল থেকে চলমান",
+  },
+  {
     id: "com-1",
     fullName: "মাওলানা মো. আব্দুল হাকিম",
-    role: "সভাপতি",
+    role: "সহ-সভাপতি",
     department: "কার্যনির্বাহী পরিষদ",
     bio: "দীর্ঘদিন ধরে রৌমারীতে সামাজিক শৃঙ্খলা, সুদমুক্ত মানবিক সহায়তা ও শিক্ষামূলক প্রতিষ্ঠানের নেতৃত্ব দিয়ে আসছেন।",
     imageUrl: "/images/hero-foundation.jpg",

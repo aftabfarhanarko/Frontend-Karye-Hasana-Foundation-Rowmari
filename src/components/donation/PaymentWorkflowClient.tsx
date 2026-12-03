@@ -188,49 +188,49 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
         {/* Step Progress Bar */}
         <nav
           aria-label="অনুদান ধাপসমূহ"
-          className="rounded-2xl border border-[#E5DED9] bg-white p-4 shadow-xs"
+          className="rounded-2xl border border-[#DCE5DF] bg-white p-4 shadow-xs"
         >
           <ol className="grid grid-cols-3 gap-2 text-center text-xs font-semibold sm:text-sm">
-            <li className="rounded-lg bg-[#038D48]/10 px-2 py-2 text-[#038D48]">
+            <li className="rounded-lg bg-[#078747]/10 px-2 py-2 text-[#064B36]">
               ১. তহবিল নির্বাচন
             </li>
             <li
               aria-current="step"
-              className="rounded-lg bg-[#790208] px-2 py-2 text-white"
+              className="rounded-lg bg-[#078747] px-2 py-2 text-white"
             >
               ২. পেমেন্ট ও তথ্য জমা
             </li>
-            <li className="rounded-lg bg-[#F8F5F2] px-2 py-2 text-[#665B5C]">
+            <li className="rounded-lg bg-[#F8FAF8] px-2 py-2 text-[#68746C]">
               ৩. যাচাইকরণ অপেক্ষমাণ
             </li>
           </ol>
         </nav>
 
         {/* Summary of Selected Donation */}
-        <div className="rounded-xl border border-[#790208]/20 bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-[#064B36]/20 bg-white p-5 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold text-[#665B5C]">নির্বাচিত তহবিল</p>
-              <p className="mt-0.5 text-base font-extrabold text-[#58030B]">
+              <p className="text-xs font-semibold text-[#68746C]">নির্বাচিত তহবিল</p>
+              <p className="mt-0.5 text-base font-extrabold text-[#032D23]">
                 {selectedFundObj?.title ?? (draftFundTitle || "তহবিল নির্বাচন করুন")}
               </p>
             </div>
             <div className="text-left sm:text-right">
-              <p className="text-xs font-semibold text-[#665B5C]">অনুদানের পরিমাণ</p>
-              <p className="mt-0.5 text-xl font-extrabold text-[#038D48]">
+              <p className="text-xs font-semibold text-[#68746C]">অনুদানের পরিমাণ</p>
+              <p className="mt-0.5 text-xl font-extrabold text-[#790208]">
                 {Number(currentAmount) > 0 ? formatBdt(Number(currentAmount)) : "—"}
               </p>
             </div>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E5DED9] pt-3 text-xs text-[#1F1718]">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#DCE5DF] pt-3 text-xs text-[#202923]">
             <span>
               মোবাইল:{" "}
               <strong>{currentMobile ? maskMobileNumber(currentMobile) : "উল্লেখ নেই"}</strong>
             </span>
             <Link
               href="/donate"
-              className="inline-flex items-center gap-1 font-bold text-[#790208] hover:text-[#58030B]"
+              className="inline-flex items-center gap-1 font-bold text-[#064B36] hover:text-[#032D23]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{hasDraft ? "তথ্য পরিবর্তন করুন" : "ধাপ ১-এ ফিরুন"}</span>
@@ -240,10 +240,10 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
 
         {/* Payment Method Selection */}
         <section aria-label="পেমেন্ট মাধ্যম নির্বাচন">
-          <h2 className="text-lg font-extrabold text-[#58030B] sm:text-xl">
+          <h2 className="text-lg font-extrabold text-[#032D23] sm:text-xl">
             পেমেন্ট মাধ্যম নির্বাচন করুন
           </h2>
-          <p className="mt-1 text-sm text-[#665B5C]">
+          <p className="mt-1 text-sm text-[#68746C]">
             নিচের যেকোনো একটি মাধ্যম নির্বাচন করে নির্ধারিত নম্বরে অর্থ পাঠান।
           </p>
 
@@ -280,16 +280,16 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
 
       {/* Right: Step 3 Manual Donation Submission Form */}
       <div className="lg:col-span-5">
-        <div className="sticky top-24 rounded-2xl border border-[#E5DED9] bg-white p-5 shadow-sm sm:p-7">
-          <div className="border-b border-[#E5DED9] pb-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#038D48]/10 px-3 py-1 text-xs font-semibold text-[#790208]">
+        <div className="sticky top-24 rounded-2xl border border-[#DCE5DF] bg-white p-5 shadow-sm sm:p-7">
+          <div className="border-b border-[#DCE5DF] pb-4">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#790208]/10 px-3 py-1 text-xs font-semibold text-[#064B36]">
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />
               ধাপ ৩ — পেমেন্ট তথ্য নিশ্চিতকরণ
             </span>
-            <h2 id={formId} className="mt-2.5 text-xl font-extrabold text-[#58030B]">
+            <h2 id={formId} className="mt-2.5 text-xl font-extrabold text-[#032D23]">
               ট্রানজেকশন তথ্য জমা দিন
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-[#665B5C] sm:text-sm">
+            <p className="mt-1 text-xs leading-relaxed text-[#68746C] sm:text-sm">
               টাকা পাঠানোর পর আপনার প্রেরক নম্বর ও Transaction ID (TrxID) দিয়ে ফর্মটি জমা দিন।
             </p>
           </div>
@@ -302,8 +302,8 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
           >
             {/* Fund */}
             <div>
-              <label htmlFor={fundId} className="mb-1.5 block text-sm font-bold text-[#1F1718]">
-                অনুদান তহবিল <span className="text-[#790208]">*</span>
+              <label htmlFor={fundId} className="mb-1.5 block text-sm font-bold text-[#202923]">
+                অনুদান তহবিল <span className="text-[#064B36]">*</span>
               </label>
               <Controller
                 control={control}
@@ -322,7 +322,7 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
                 )}
               />
               {errors.donationFundId ? (
-                <p id={`${fundId}-error`} role="alert" className="mt-1 text-xs font-semibold text-[#790208]">
+                <p id={`${fundId}-error`} role="alert" className="mt-1 text-xs font-semibold text-[#064B36]">
                   {errors.donationFundId.message}
                 </p>
               ) : null}
@@ -330,8 +330,8 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
 
             {/* Donor Name (Optional) */}
             <div>
-              <label htmlFor={donorNameId} className="mb-1.5 block text-sm font-bold text-[#1F1718]">
-                দাতার নাম <span className="text-xs font-normal text-[#665B5C]">(ঐচ্ছিক)</span>
+              <label htmlFor={donorNameId} className="mb-1.5 block text-sm font-bold text-[#202923]">
+                দাতার নাম <span className="text-xs font-normal text-[#68746C]">(ঐচ্ছিক)</span>
               </label>
               <input
                 id={donorNameId}
@@ -339,15 +339,15 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
                 autoComplete="name"
                 placeholder="আপনার পূর্ণ নাম (প্রকাশে অনিচ্ছুক হলে খালি রাখুন)"
                 {...register("donorName")}
-                className="min-h-[46px] w-full rounded-lg border border-[#E5DED9] bg-[#F8F5F2] px-3.5 py-2.5 text-base text-[#1F1718] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#038D48]"
+                className="min-h-[46px] w-full rounded-lg border border-[#DCE5DF] bg-[#F8FAF8] px-3.5 py-2.5 text-base text-[#202923] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#790208]"
               />
             </div>
 
             {/* Mobile & Amount */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor={mobileId} className="mb-1.5 block text-sm font-bold text-[#1F1718]">
-                  যোগাযোগ মোবাইল <span className="text-[#790208]">*</span>
+                <label htmlFor={mobileId} className="mb-1.5 block text-sm font-bold text-[#202923]">
+                  যোগাযোগ মোবাইল <span className="text-[#064B36]">*</span>
                 </label>
                 <input
                   id={mobileId}
@@ -358,20 +358,20 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
                   aria-invalid={errors.mobileNumber ? "true" : undefined}
                   {...register("mobileNumber")}
                   className={cn(
-                    "min-h-[46px] w-full rounded-lg border bg-[#F8F5F2] px-3.5 py-2.5 text-base text-[#1F1718] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#038D48]",
-                    errors.mobileNumber ? "border-[#790208]" : "border-[#E5DED9]",
+                    "min-h-[46px] w-full rounded-lg border bg-[#F8FAF8] px-3.5 py-2.5 text-base text-[#202923] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#790208]",
+                    errors.mobileNumber ? "border-[#064B36]" : "border-[#DCE5DF]",
                   )}
                 />
                 {errors.mobileNumber ? (
-                  <p role="alert" className="mt-1 text-xs font-semibold text-[#790208]">
+                  <p role="alert" className="mt-1 text-xs font-semibold text-[#064B36]">
                     {errors.mobileNumber.message}
                   </p>
                 ) : null}
               </div>
 
               <div>
-                <label htmlFor={amountId} className="mb-1.5 block text-sm font-bold text-[#1F1718]">
-                  পরিমাণ (৳) <span className="text-[#790208]">*</span>
+                <label htmlFor={amountId} className="mb-1.5 block text-sm font-bold text-[#202923]">
+                  পরিমাণ (৳) <span className="text-[#064B36]">*</span>
                 </label>
                 <input
                   id={amountId}
@@ -381,12 +381,12 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
                   aria-invalid={errors.amount ? "true" : undefined}
                   {...register("amount")}
                   className={cn(
-                    "min-h-[46px] w-full rounded-lg border bg-[#F8F5F2] px-3.5 py-2.5 text-base text-[#1F1718] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#038D48]",
-                    errors.amount ? "border-[#790208]" : "border-[#E5DED9]",
+                    "min-h-[46px] w-full rounded-lg border bg-[#F8FAF8] px-3.5 py-2.5 text-base text-[#202923] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#790208]",
+                    errors.amount ? "border-[#064B36]" : "border-[#DCE5DF]",
                   )}
                 />
                 {errors.amount ? (
-                  <p role="alert" className="mt-1 text-xs font-semibold text-[#790208]">
+                  <p role="alert" className="mt-1 text-xs font-semibold text-[#064B36]">
                     {errors.amount.message}
                   </p>
                 ) : null}
@@ -395,8 +395,8 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
 
             {/* Sender Account / Mobile */}
             <div>
-              <label htmlFor={senderId} className="mb-1.5 block text-sm font-bold text-[#1F1718]">
-                যে নম্বর/অ্যাকাউন্ট থেকে টাকা পাঠিয়েছেন <span className="text-[#790208]">*</span>
+              <label htmlFor={senderId} className="mb-1.5 block text-sm font-bold text-[#202923]">
+                যে নম্বর/অ্যাকাউন্ট থেকে টাকা পাঠিয়েছেন <span className="text-[#064B36]">*</span>
               </label>
               <input
                 id={senderId}
@@ -409,12 +409,12 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
                 aria-invalid={errors.senderNumber ? "true" : undefined}
                 {...register("senderNumber")}
                 className={cn(
-                  "min-h-[46px] w-full rounded-lg border bg-[#F8F5F2] px-3.5 py-2.5 text-base text-[#1F1718] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#038D48]",
-                  errors.senderNumber ? "border-[#790208]" : "border-[#E5DED9]",
+                  "min-h-[46px] w-full rounded-lg border bg-[#F8FAF8] px-3.5 py-2.5 text-base text-[#202923] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#790208]",
+                  errors.senderNumber ? "border-[#064B36]" : "border-[#DCE5DF]",
                 )}
               />
               {errors.senderNumber ? (
-                <p role="alert" className="mt-1 text-xs font-semibold text-[#790208]">
+                <p role="alert" className="mt-1 text-xs font-semibold text-[#064B36]">
                   {errors.senderNumber.message}
                 </p>
               ) : null}
@@ -422,8 +422,8 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
 
             {/* Transaction ID */}
             <div>
-              <label htmlFor={trxId} className="mb-1.5 block text-sm font-bold text-[#1F1718]">
-                ট্রানজেকশন আইডি (Transaction ID / TrxID) <span className="text-[#790208]">*</span>
+              <label htmlFor={trxId} className="mb-1.5 block text-sm font-bold text-[#202923]">
+                ট্রানজেকশন আইডি (Transaction ID / TrxID) <span className="text-[#064B36]">*</span>
               </label>
               <input
                 id={trxId}
@@ -435,12 +435,12 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
                 aria-invalid={errors.transactionId ? "true" : undefined}
                 {...register("transactionId")}
                 className={cn(
-                  "min-h-[46px] w-full rounded-lg border bg-[#F8F5F2] px-3.5 py-2.5 font-mono text-base text-[#1F1718] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#038D48]",
-                  errors.transactionId ? "border-[#790208]" : "border-[#E5DED9]",
+                  "min-h-[46px] w-full rounded-lg border bg-[#F8FAF8] px-3.5 py-2.5 font-mono text-base text-[#202923] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#790208]",
+                  errors.transactionId ? "border-[#064B36]" : "border-[#DCE5DF]",
                 )}
               />
               {errors.transactionId ? (
-                <p role="alert" className="mt-1 text-xs font-semibold text-[#790208]">
+                <p role="alert" className="mt-1 text-xs font-semibold text-[#064B36]">
                   {errors.transactionId.message}
                 </p>
               ) : null}
@@ -448,29 +448,29 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
 
             {/* Note */}
             <div>
-              <label htmlFor={noteId} className="mb-1.5 block text-sm font-bold text-[#1F1718]">
-                মন্তব্য <span className="text-xs font-normal text-[#665B5C]">(ঐচ্ছিক)</span>
+              <label htmlFor={noteId} className="mb-1.5 block text-sm font-bold text-[#202923]">
+                মন্তব্য <span className="text-xs font-normal text-[#68746C]">(ঐচ্ছিক)</span>
               </label>
               <textarea
                 id={noteId}
                 rows={2}
                 placeholder="কোনো বিশেষ নির্দেশনা থাকলে লিখুন"
                 {...register("note")}
-                className="w-full rounded-lg border border-[#E5DED9] bg-[#F8F5F2] px-3.5 py-2.5 text-sm text-[#1F1718] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#038D48]"
+                className="w-full rounded-lg border border-[#DCE5DF] bg-[#F8FAF8] px-3.5 py-2.5 text-sm text-[#202923] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#790208]"
               />
             </div>
 
             {submitError ? (
               <div
                 role="alert"
-                className="rounded-xl border border-[#790208]/30 bg-[#790208]/8 p-3.5 text-xs font-semibold text-[#790208]"
+                className="rounded-xl border border-[#064B36]/30 bg-[#064B36]/8 p-3.5 text-xs font-semibold text-[#064B36]"
               >
                 {submitError}
               </div>
             ) : null}
 
-            <div className="flex items-start gap-2 rounded-xl bg-[#F8F5F2] p-3 text-xs text-[#665B5C]">
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#038D48]" aria-hidden="true" />
+            <div className="flex items-start gap-2 rounded-xl bg-[#F8FAF8] p-3 text-xs text-[#68746C]">
+              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#790208]" aria-hidden="true" />
               <span>
                 জমা দেওয়ার পর আপনার অনুদানটি প্রশাসনিক যাচাইয়ের জন্য অপেক্ষমাণ (Pending) অবস্থায় থাকবে।
               </span>
@@ -496,8 +496,8 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
               )}
             </Button>
 
-            <p className="flex items-center justify-center gap-1.5 text-xs text-[#665B5C]">
-              <CheckCircle2 className="h-3.5 w-3.5 text-[#038D48]" aria-hidden="true" />
+            <p className="flex items-center justify-center gap-1.5 text-xs text-[#68746C]">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#790208]" aria-hidden="true" />
               <span>পেমেন্ট মাধ্যম: {activeMethod?.displayNameBn ?? activeMethod?.name ?? "নির্বাচন করুন"}</span>
             </p>
           </form>

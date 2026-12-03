@@ -16,12 +16,12 @@ export function MainHeader() {
   const setMobileOpen = useUiStore((s) => s.setMobileNavOpen);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#E5DED9] bg-white/98 shadow-xs backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-[#DCE5DF] bg-white/98 shadow-xs backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-[76px] sm:px-6 lg:px-8">
         {/* Official Foundation Logo */}
         <Link
           href="/"
-          className="flex shrink-0 items-center rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-[#790208]"
+          className="flex shrink-0 items-center rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-[#064B36]"
           aria-label={`${SITE_BRAND.fullNameBn} — হোমপেজ`}
         >
           <Image
@@ -49,18 +49,18 @@ export function MainHeader() {
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
                       "relative inline-flex min-h-[42px] items-center rounded-md px-3.5 py-2 text-[15px] font-semibold whitespace-nowrap transition-colors",
-                      isActive
-                        ? "bg-[#790208]/8 text-[#790208]"
-                        : "text-[#1F1718] hover:bg-[#F8F5F2] hover:text-[#790208]",
-                    )}
-                  >
-                    {item.label}
-                    {isActive ? (
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-x-3.5 bottom-1 h-0.5 rounded-full bg-[#790208]"
-                      />
-                    ) : null}
+                        isActive
+                          ? "bg-[#078747]/10 text-[#064B36]"
+                          : "text-[#202923] hover:bg-[#F8FAF8] hover:text-[#078747]",
+                      )}
+                    >
+                      {item.label}
+                      {isActive ? (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-x-3.5 bottom-1 h-0.5 rounded-full bg-[#078747]"
+                        />
+                      ) : null}
                   </Link>
                 </li>
               );
@@ -68,9 +68,9 @@ export function MainHeader() {
           </ul>
         </nav>
 
-        {/* Burgundy Action CTA + Mobile Drawer Trigger */}
+        {/* Primary Green + Secondary Burgundy Action CTAs */}
         <div className="flex items-center gap-2">
-          <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
+          <Button asChild variant="outlineSecondary" size="sm" className="hidden sm:inline-flex">
             <Link href="/donors">
               <UserPlus className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>দাতা সদস্য</span>

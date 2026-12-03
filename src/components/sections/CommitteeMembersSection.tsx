@@ -14,7 +14,7 @@ export function CommitteeMembersSection({ members }: CommitteeMembersSectionProp
   return (
     <section
       aria-label="কার্যনির্বাহী কমিটি ও নেতৃত্ব"
-      className="bg-[#F8F5F2] py-14 sm:py-20"
+      className="bg-[#F8FAF8] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -28,10 +28,10 @@ export function CommitteeMembersSection({ members }: CommitteeMembersSectionProp
             {members.map((member) => (
               <article
                 key={member.id}
-                className="flex h-full flex-col rounded-xl border border-[#E5DED9] bg-white p-5 shadow-xs transition-shadow hover:shadow-md"
+                className="flex h-full flex-col rounded-xl border border-[#DCE5DF] bg-white p-5 shadow-xs transition-shadow hover:shadow-md"
               >
                 <div className="flex items-center gap-4">
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-[#790208]/30 bg-[#F8F5F2]">
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-[#064B36]/30 bg-[#F8FAF8]">
                     <SafeImage
                       src={member.imageUrl}
                       alt={member.fullName}
@@ -41,22 +41,22 @@ export function CommitteeMembersSection({ members }: CommitteeMembersSectionProp
                     />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-base font-bold leading-snug text-[#58030B]">
+                    <h3 className="text-base font-bold leading-snug text-[#032D23]">
                       {member.fullName}
                     </h3>
-                    <p className="mt-0.5 text-xs font-bold text-[#790208]">
+                    <p className="mt-0.5 text-xs font-bold text-[#064B36]">
                       {member.role}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#038D48]">{member.department}</p>
+                    <p className="mt-0.5 text-xs text-[#790208]">{member.department}</p>
                   </div>
                 </div>
 
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-[#665B5C]">
+                <p className="mt-4 flex-1 text-sm leading-relaxed text-[#68746C]">
                   {member.bio}
                 </p>
 
                 {member.tenure ? (
-                  <p className="mt-4 border-t border-[#E5DED9] pt-3 text-xs font-medium text-[#665B5C]">
+                  <p className="mt-4 border-t border-[#DCE5DF] pt-3 text-xs font-medium text-[#68746C]">
                     মেয়াদ: {member.tenure}
                   </p>
                 ) : null}

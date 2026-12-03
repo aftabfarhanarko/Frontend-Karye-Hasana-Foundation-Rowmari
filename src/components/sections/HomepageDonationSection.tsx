@@ -10,8 +10,8 @@ export function HomepageDonationSection({ initialFunds }: HomepageDonationSectio
   return (
     <section
       id="quick-donate"
-      aria-label="অনুদান প্রদান"
-      className="editorial-pattern-bg bg-white py-14 sm:py-18"
+      aria-label="যেকোনো অনুদান প্রদান করুন"
+      className="bg-white py-10 sm:py-14"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <MotionReveal>

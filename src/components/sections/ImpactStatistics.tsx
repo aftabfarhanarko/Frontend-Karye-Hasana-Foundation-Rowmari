@@ -43,7 +43,7 @@ export function ImpactStatistics({ stats }: ImpactStatisticsProps) {
   return (
     <section
       aria-label="সংস্থার অর্জন ও পরিসংখ্যান"
-      className="bg-[#F8F5F2] py-12 sm:py-16"
+      className="bg-[#F8FAF8] py-12 sm:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <MotionReveal>
@@ -64,7 +64,7 @@ export function ImpactStatistics({ stats }: ImpactStatisticsProps) {
                 asChild
                 variant="white"
                 size="md"
-                className="shrink-0 text-[#58030B] hover:bg-[#F8F5F2]"
+                className="shrink-0 text-[#790208] hover:bg-[#F8FAF8]"
               >
                 <Link href={stats.ctaHref ?? "/beneficiary-stories"}>
                   <span>{stats.ctaLabel ?? "বিস্তারিত দেখুন"}</span>
@@ -78,20 +78,20 @@ export function ImpactStatistics({ stats }: ImpactStatisticsProps) {
             {stats.items.map((item) => (
               <div
                 key={item.id}
-                className="flex flex-col items-center rounded-xl border border-[#E5DED9] bg-white p-5 text-center shadow-xs transition-shadow hover:shadow-md"
+                className="flex flex-col items-center rounded-xl border border-[#DCE5DF] bg-white p-5 text-center shadow-xs transition-shadow hover:shadow-md"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#790208]/10 text-[#790208]">
                   {renderStatIcon(item.icon)}
                 </div>
-                <p className="mt-3 text-2xl font-extrabold tracking-tight text-[#58030B] sm:text-3xl">
+                <p className="mt-3 text-2xl font-extrabold tracking-tight text-[#032D23] sm:text-3xl">
                   {item.value}
                   {item.suffix ?? ""}
                 </p>
-                <p className="mt-1 text-xs font-bold text-[#1F1718] sm:text-sm">
+                <p className="mt-1 text-xs font-bold text-[#202923] sm:text-sm">
                   {item.label}
                 </p>
                 {item.description ? (
-                  <p className="mt-1 hidden text-xs text-[#665B5C] sm:block">
+                  <p className="mt-1 hidden text-xs text-[#68746C] sm:block">
                     {item.description}
                   </p>
                 ) : null}

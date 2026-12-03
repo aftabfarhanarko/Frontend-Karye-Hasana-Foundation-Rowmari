@@ -120,23 +120,26 @@ export function DonationForm({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-xl border border-[#E5DED9] border-t-4 border-t-[#790208] bg-white p-6 shadow-sm sm:p-8",
+        "relative overflow-hidden rounded-xl border border-[#d6a342]/60 bg-[#E6B85C] p-6 shadow-md sm:p-8",
         variant === "standalone" ? "mx-auto max-w-2xl" : "",
       )}
     >
+      {/* Subtle geometric pattern matching reference screenshot */}
+      <div
+        aria-hidden="true"
+        className="editorial-pattern-bg pointer-events-none absolute inset-0 opacity-75"
+      />
+
       <div className="relative z-10">
-        <div className="border-b border-[#E5DED9] pb-4 text-center">
-          <span className="inline-flex rounded-md bg-[#038D48]/10 px-3 py-1 text-xs font-bold text-[#038D48]">
-            মানবিক সহায়তা ও অনুদান
-          </span>
+        <div className="text-center">
           <h2
             id={headingId}
-            className="mt-2.5 text-xl font-extrabold text-[#58030B] sm:text-2xl"
+            className="text-xl font-extrabold text-[#202923] sm:text-2xl"
           >
             যেকোনো অনুদান প্রদান করুন
           </h2>
-          <p className="mt-1 text-sm text-[#665B5C]">
-            আপনার পছন্দের তহবিল নির্বাচন করে নিরাপদ ম্যানুয়াল পেমেন্ট প্রক্রিয়ায় এগিয়ে যান
+          <p className="mt-1 text-xs font-medium text-[#202923]/80 sm:text-sm">
+            তহবিল, মোবাইল নম্বর এবং পরিমাণ দিয়ে পরবর্তী পেমেন্ট ধাপে যান
           </p>
         </div>
 
@@ -150,7 +153,7 @@ export function DonationForm({
           <div>
             <label
               htmlFor={fundFieldId}
-              className="mb-1.5 block text-sm font-bold text-[#1F1718]"
+              className="mb-1.5 block text-sm font-bold text-[#202923]"
             >
               তহবিল <span className="text-[#790208]" aria-hidden="true">*</span>
             </label>
@@ -185,13 +188,13 @@ export function DonationForm({
           <div>
             <label
               htmlFor={mobileFieldId}
-              className="mb-1.5 flex items-center gap-1.5 text-sm font-bold text-[#1F1718]"
+              className="mb-1.5 flex items-center gap-1.5 text-sm font-bold text-[#202923]"
             >
               <span>মোবাইল নম্বর</span>
               <span className="text-[#790208]" aria-hidden="true">*</span>
               <span
                 title="পেমেন্ট যাচাই ও রশিদ সংক্রান্ত যোগাযোগের জন্য"
-                className="inline-flex text-[#038D48]"
+                className="inline-flex text-[#032D23]"
               >
                 <Info className="h-4 w-4" aria-hidden="true" />
               </span>
@@ -211,13 +214,13 @@ export function DonationForm({
               }
               {...register("mobileNumber")}
               className={cn(
-                "min-h-[48px] w-full rounded-lg border bg-[#F8F5F2] px-4 py-3 text-base text-[#1F1718] placeholder:text-[#665B5C]/70 focus:bg-white focus-visible:outline-2 focus-visible:outline-[#790208]",
+                "min-h-[48px] w-full rounded-lg border bg-white px-4 py-3 text-base text-[#202923] placeholder:text-[#68746C]/70 shadow-xs focus-visible:outline-2 focus-visible:outline-[#078747]",
                 errors.mobileNumber
                   ? "border-[#790208] ring-1 ring-[#790208]"
-                  : "border-[#E5DED9]",
+                  : "border-[#032D23]/15",
               )}
             />
-            <p id={`${mobileFieldId}-help`} className="mt-1 text-xs text-[#665B5C]">
+            <p id={`${mobileFieldId}-help`} className="mt-1 text-xs text-[#202923]/75">
               রশিদ ও যাচাইয়ের জন্য সচল ১১ ডিজিটের মোবাইল নম্বর দিন।
             </p>
             {errors.mobileNumber ? (
@@ -235,7 +238,7 @@ export function DonationForm({
           <div>
             <label
               htmlFor={amountFieldId}
-              className="mb-1.5 block text-sm font-bold text-[#1F1718]"
+              className="mb-1.5 block text-sm font-bold text-[#202923]"
             >
               পরিমাণ (টাকা) <span className="text-[#790208]" aria-hidden="true">*</span>
             </label>
@@ -255,8 +258,8 @@ export function DonationForm({
                     className={cn(
                       "min-h-[40px] rounded-lg border px-2 py-1.5 text-xs font-bold transition-colors sm:text-sm cursor-pointer",
                       isSelected
-                        ? "border-[#038D48] bg-[#038D48] text-white"
-                        : "border-[#E5DED9] bg-[#F8F5F2] text-[#1F1718] hover:border-[#038D48]/50 hover:bg-white",
+                        ? "border-[#032D23] bg-[#032D23] text-white"
+                        : "border-[#032D23]/20 bg-white/95 text-[#202923] hover:bg-white",
                     )}
                   >
                     {formatBdt(preset)}
@@ -274,10 +277,10 @@ export function DonationForm({
               aria-describedby={errors.amount ? `${amountFieldId}-error` : undefined}
               {...register("amount")}
               className={cn(
-                "min-h-[48px] w-full rounded-lg border bg-[#F8F5F2] px-4 py-3 text-base text-[#1F1718] placeholder:text-[#665B5C]/70 focus:bg-white focus-visible:outline-2 focus-visible:outline-[#790208]",
+                "min-h-[48px] w-full rounded-lg border bg-white px-4 py-3 text-base text-[#202923] placeholder:text-[#68746C]/70 shadow-xs focus-visible:outline-2 focus-visible:outline-[#078747]",
                 errors.amount
                   ? "border-[#790208] ring-1 ring-[#790208]"
-                  : "border-[#E5DED9]",
+                  : "border-[#032D23]/15",
               )}
             />
             {errors.amount ? (
@@ -298,14 +301,14 @@ export function DonationForm({
             disabled={isSubmitting || funds.length === 0}
             className="w-full text-base font-bold"
           >
-            <span>পরবর্তী ধাপে যান</span>
+            <span>দান করুন</span>
             <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </Button>
 
-          <p className="flex items-center justify-center gap-2 text-center text-xs font-medium text-[#665B5C]">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-[#038D48]" aria-hidden="true" />
+          <p className="flex items-center justify-center gap-2 text-center text-xs font-semibold text-[#032D23]">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#078747]" aria-hidden="true" />
             <span>
-              বিকাশ, নগদ, রকেট অথবা ব্যাংক ট্রান্সফারের মাধ্যমে শতভাগ নিরাপদ অনুদান
+              সরাসরি বিকাশ, নগদ, রকেট বা ব্যাংক ট্রান্সফারের মাধ্যমে অনুদান দিন
             </span>
           </p>
         </form>

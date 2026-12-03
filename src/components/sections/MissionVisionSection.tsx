@@ -8,12 +8,12 @@ import { MotionReveal } from "@/components/ui/MotionReveal";
 export function MissionVisionSection() {
   const pillars = [
     {
-      title: FOUNDATION_MISSION_VISION.missionTitle,
+      title: "শিক্ষা ও দক্ষতা উন্নয়ন",
       description: FOUNDATION_MISSION_VISION.missionText,
       icon: GraduationCap,
     },
     {
-      title: FOUNDATION_MISSION_VISION.visionTitle,
+      title: "সেবা ও স্বনির্ভরতা",
       description: FOUNDATION_MISSION_VISION.visionText,
       icon: Award,
     },
@@ -26,14 +26,14 @@ export function MissionVisionSection() {
 
   return (
     <section
-      aria-label="আমাদের লক্ষ্য ও স্বপ্ন"
+      aria-label="আমাদের লক্ষ্য, আমাদের স্বপ্ন"
       className="bg-white py-14 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="লক্ষ্য ও আদর্শ"
           title="আমাদের লক্ষ্য, আমাদের স্বপ্ন"
-          subtitle="মানবকল্যাণ, শিক্ষা বিস্তার ও টেকসই সামাজিক উন্নয়নে কর্যে হাসানা ফাউন্ডেশন রৌমারীর মূল স্তম্ভসমূহ।"
+          subtitle="মানবকল্যাণ, সুদমুক্ত কর্জে হাসানা ও শিক্ষা বিস্তারে কর্জে হাসানা ফাউন্ডেশন রৌমারীর মূল স্তম্ভসমূহ।"
         />
 
         <MotionReveal>
@@ -43,15 +43,15 @@ export function MissionVisionSection() {
               return (
                 <div
                   key={pillar.title}
-                  className="flex flex-col items-center rounded-2xl border border-[#E5DED9] bg-[#F8F5F2] p-7 text-center shadow-xs transition-colors hover:border-[#038D48]/35"
+                  className="flex flex-col items-center rounded-xl border border-[#DCE5DF] bg-[#F8FAF8] p-7 text-center shadow-xs transition-colors hover:border-[#064B36]/35"
                 >
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#038D48]/25 text-[#790208]">
-                    <Icon className="h-7 w-7 text-[#c58f24]" aria-hidden="true" />
+                  <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#E6B85C]/25 text-[#032D23]">
+                    <Icon className="h-7 w-7 text-[#064B36]" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-5 text-lg font-extrabold text-[#58030B]">
+                  <h3 className="mt-5 text-lg font-extrabold text-[#032D23]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#665B5C]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#68746C]">
                     {pillar.description}
                   </p>
                 </div>
@@ -61,7 +61,7 @@ export function MissionVisionSection() {
         </MotionReveal>
 
         <div className="mt-10 text-center">
-          <Button asChild variant="primary" size="md">
+          <Button asChild variant="green" size="md">
             <Link href="/about">
               <span>বিস্তারিত জানুন</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -30,29 +30,29 @@ export function BeneficiaryStoryCard({
         </div>
 
         <div className="text-center">
-          <p className="text-sm font-bold text-[#1F1718]">
+          <p className="text-sm font-bold text-[#202923]">
             {story.beneficiaryName ?? story.title}
           </p>
           {story.assistanceAmount ? (
-            <p className="mt-1 text-xl font-extrabold text-[#038D48]">
+            <p className="mt-1 text-xl font-extrabold text-[#790208]">
               {formatBdt(story.assistanceAmount)}
             </p>
           ) : null}
-          <h3 className="mt-2 line-clamp-2 text-base font-bold text-[#58030B] group-hover:text-[#790208]">
+          <h3 className="mt-2 line-clamp-2 text-base font-bold text-[#032D23] group-hover:text-[#064B36]">
             <Link href={`/beneficiary-stories/${story.slug}`}>{story.title}</Link>
           </h3>
-          <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#665B5C] sm:text-sm">
+          <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#68746C] sm:text-sm">
             {story.shortDescription}
           </p>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-[#E5DED9] pt-3 text-center text-xs text-[#665B5C]">
+        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-[#DCE5DF] pt-3 text-center text-xs text-[#68746C]">
           <div>
-            <span className="block font-semibold text-[#1F1718]">ধরন</span>
+            <span className="block font-semibold text-[#202923]">ধরন</span>
             <span>{story.category ?? "সহায়তা"}</span>
           </div>
           <div>
-            <span className="block font-semibold text-[#1F1718]">অবস্থান</span>
+            <span className="block font-semibold text-[#202923]">অবস্থান</span>
             <span>{story.location ?? formattedDate ?? "রৌমারী"}</span>
           </div>
         </div>
@@ -70,8 +70,8 @@ export function BeneficiaryStoryCard({
   }
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E5DED9] bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#790208]/35 hover:shadow-md">
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8F5F2]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#064B36]/35 hover:shadow-md">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8FAF8]">
         <SafeImage
           src={story.imageUrl}
           alt={story.title}
@@ -82,9 +82,9 @@ export function BeneficiaryStoryCard({
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#665B5C]">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#68746C]">
           {story.category ? (
-            <span className="inline-flex items-center gap-1 rounded-md bg-[#038D48]/10 px-2.5 py-0.5 font-semibold text-[#038D48]">
+            <span className="inline-flex items-center gap-1 rounded-md bg-[#078747]/10 px-2.5 py-0.5 font-semibold text-[#064B36]">
               <Tag className="h-3 w-3" aria-hidden="true" />
               {story.category}
             </span>
@@ -97,11 +97,11 @@ export function BeneficiaryStoryCard({
           ) : null}
         </div>
 
-        <h3 className="mt-3 text-base font-bold leading-snug text-[#58030B] group-hover:text-[#790208] sm:text-lg">
+        <h3 className="mt-3 text-base font-bold leading-snug text-[#032D23] group-hover:text-[#064B36] sm:text-lg">
           <Link href={`/beneficiary-stories/${story.slug}`}>{story.title}</Link>
         </h3>
 
-        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[#665B5C]">
+        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[#68746C]">
           {story.shortDescription}
         </p>
 
