@@ -4,10 +4,11 @@ import {
   ArrowRight,
   ArrowUpFromLine,
   Scale,
+  ShieldCheck,
   Wallet,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { MotionReveal } from "@/components/ui/MotionReveal";
+import { CountUpNumber } from "@/components/ui/CountUpNumber";
 import { cn } from "@/lib/utils/cn";
 
 interface FinancialSnapshotProps {
@@ -21,18 +22,15 @@ interface FinancialSnapshotProps {
   footnote?: string;
 }
 
-const bn = new Intl.NumberFormat("bn-BD");
-const taka = (n: number) => `৳ ${bn.format(Math.abs(n))}`;
-
 export function FinancialSnapshot({
   title = "সার্বিক সমন্বিত হিসাব",
-  subtitle = "সার্বিক ব্যালেন্স শিট ও মূল ক্যাশ",
+  subtitle = "সার্বিক ব্যালেন্স শিট ও মূল ক্যাশ — পূর্ণ স্বচ্ছতা ও জবাবদিহিতার সাথে পরিচালিত",
   cashIn = 63500,
   installmentCollected = 51998,
   expenseAndDisbursed = 88996,
   ctaHref = "/financial-reports",
-  ctaLabel = "পূর্ণ হিসাব",
-  footnote = "* ৩টি ফান্ডের সর্বমোট ক্যাশ",
+  ctaLabel = "পূর্ণ হিসাব দেখুন",
+  footnote = "* ৩টি ফান্ডের সর্বমোট যাচাইকৃত ক্যাশ হিসাব",
 }: FinancialSnapshotProps) {
   const netCash = cashIn + installmentCollected - expenseAndDisbursed;
 
@@ -40,103 +38,130 @@ export function FinancialSnapshot({
     {
       id: "cash-in",
       label: "৩ ফান্ডের মোট ক্যাশ ইন",
-      value: taka(cashIn),
+      value: cashIn,
+      prefix: "৳ ",
       icon: Wallet,
-      valueClass: "text-[#334155]",
+      accentBar: "bg-[#A50016]",
+      valueClass: "text-[#1E293B]",
       iconClass: "bg-[#A50016]/10 text-[#A50016]",
     },
     {
       id: "collected",
-      label: "মোট কিস্তি আদায়",
-      value: `+${taka(installmentCollected)}`,
+      label: "মোট কিস্তি আদায়",
+      value: installmentCollected,
+      prefix: "+৳ ",
       icon: ArrowDownToLine,
+      accentBar: "bg-[#009B55]",
       valueClass: "text-[#009B55]",
       iconClass: "bg-[#009B55]/10 text-[#009B55]",
     },
     {
       id: "expense",
       label: "মোট খরচ ও ঋণ বিতরণ",
-      value: `−${taka(expenseAndDisbursed)}`,
+      value: expenseAndDisbursed,
+      prefix: "−৳ ",
       icon: ArrowUpFromLine,
-      valueClass: "text-[#C8102E]",
-      iconClass: "bg-[#C8102E]/10 text-[#C8102E]",
+      accentBar: "bg-[#A50016]/75",
+      valueClass: "text-[#A50016]",
+      iconClass: "bg-[#A50016]/10 text-[#A50016]",
     },
   ];
 
   return (
-    <section aria-label="সার্বিক সমন্বিত হিসাব" className="bg-[#FAFAF7] py-12 sm:py-16">
+    <section aria-label="সার্বিক সমন্বিত হিসাব" className="bg-[#FAFAF7] py-8 sm:py-11">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <MotionReveal>
-          {/* Banner */}
-          <div className="overflow-hidden rounded-xl bg-[#A50016] px-6 pb-12 pt-8 text-white shadow-sm sm:px-10 sm:pt-10">
-            <div className="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center">
-              <div className="max-w-2xl">
-                <h2 className="text-2xl font-extrabold leading-snug sm:text-3xl">
-                  {title}
-                </h2>
-                <p className="mt-2 text-sm text-white/90 sm:text-base">{subtitle}</p>
-              </div>
-
-              <Button
-                asChild
-                variant="white"
-                size="md"
-                className="shrink-0 text-[#A50016] hover:bg-[#FAFAF7]"
-              >
-                <Link href={ctaHref}>
-                  <span>{ctaLabel}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </Button>
+        {/* Premium Burgundy Banner with subtle geometric texture */}
+        <div
+          data-aos="fade-up"
+          className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#A50016] via-[#940014] to-[#7D0011] px-5 pb-11 pt-7 text-white shadow-md sm:px-9 sm:pt-8"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.07]"
+            style={{
+              backgroundImage: "url('/images/islamic-pattern-tile.jpg')",
+              backgroundRepeat: "repeat",
+              backgroundSize: "300px 300px",
+            }}
+          />
+          <div className="relative z-10 flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-0.5 text-[11px] font-semibold text-white/95">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#4ADE80]" aria-hidden="true" />
+                স্বচ্ছ আর্থিক প্রতিবেদন
+              </span>
+              <h2 className="mt-2 text-xl font-extrabold leading-snug sm:text-2xl lg:text-3xl">
+                {title}
+              </h2>
+              <p className="mt-1 text-xs text-white/85 sm:text-sm">{subtitle}</p>
             </div>
-          </div>
 
-          {/* Cards overlapping banner */}
-          <div className="-mt-7 grid grid-cols-2 gap-3.5 px-2 sm:gap-5 sm:px-6 lg:grid-cols-4">
-            {items.map(({ id, label, value, icon: Icon, valueClass, iconClass }) => (
+            <Button
+              asChild
+              variant="white"
+              size="md"
+              className="shrink-0 text-[#A50016] shadow-xs hover:bg-[#FAFAF7]"
+            >
+              <Link href={ctaHref}>
+                <span>{ctaLabel}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+
+        {/* 4 Overlapping Animated Stat Cards */}
+        <div className="-mt-7 grid grid-cols-2 gap-3 px-1.5 sm:gap-4 sm:px-5 lg:grid-cols-4">
+          {items.map(({ id, label, value, prefix, icon: Icon, accentBar, valueClass, iconClass }, idx) => (
+            <div
+              key={id}
+              data-aos="fade-up"
+              data-aos-delay={String(idx * 70)}
+              className="relative flex flex-col items-center overflow-hidden rounded-xl border border-[#E8EAE5] bg-white p-4 text-center shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-5"
+            >
+              <span aria-hidden="true" className={cn("absolute inset-x-0 top-0 h-1", accentBar)} />
               <div
-                key={id}
-                className="flex flex-col items-center rounded-xl border border-[#E8EAE5] bg-white p-5 text-center shadow-xs transition-shadow hover:shadow-md"
+                className={cn(
+                  "flex h-10 w-10 items-center justify-center rounded-xl sm:h-11 sm:w-11",
+                  iconClass,
+                )}
               >
-                <div
-                  className={cn(
-                    "flex h-11 w-11 items-center justify-center rounded-lg",
-                    iconClass,
-                  )}
-                >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <p
-                  className={cn(
-                    "mt-3 text-xl font-extrabold tracking-tight tabular-nums sm:text-2xl lg:text-[26px]",
-                    valueClass,
-                  )}
-                >
-                  {value}
-                </p>
-                <p className="mt-1 text-xs font-bold text-[#334155] sm:text-sm">{label}</p>
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
-            ))}
-
-            {/* Highlighted net cash */}
-            <div className="col-span-2 flex flex-col items-center rounded-xl bg-[#0B3D2A] p-5 text-center text-white shadow-md lg:col-span-1">
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 text-[#E8B95C]">
-                <Scale className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <p className="mt-3 text-xl font-extrabold tracking-tight tabular-nums sm:text-2xl lg:text-[26px]">
-                {netCash < 0 ? "−" : ""}
-                {taka(netCash)}
+              <p
+                className={cn(
+                  "mt-2.5 text-lg font-extrabold tracking-tight tabular-nums sm:text-2xl lg:text-[26px]",
+                  valueClass,
+                )}
+              >
+                <CountUpNumber value={Math.abs(value)} prefix={prefix} />
               </p>
-              <p className="mt-1 text-xs font-bold text-white/90 sm:text-sm">
-                মোট অবশিষ্ট নেট ক্যাশ
-              </p>
+              <p className="mt-1 text-[11px] font-bold text-[#64748B] sm:text-xs">{label}</p>
             </div>
-          </div>
+          ))}
 
-          <p className="mt-4 px-2 text-center text-xs text-[#64748B] sm:px-6 sm:text-right">
-            {footnote}
-          </p>
-        </MotionReveal>
+          {/* Highlighted Net Cash Card */}
+          <div
+            data-aos="fade-up"
+            data-aos-delay="210"
+            className="relative col-span-2 flex flex-col items-center overflow-hidden rounded-xl bg-gradient-to-br from-[#009B55] to-[#00743F] p-4 text-center text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg sm:p-5 lg:col-span-1"
+          >
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white sm:h-11 sm:w-11">
+              <Scale className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <p className="mt-2.5 text-xl font-extrabold tracking-tight tabular-nums sm:text-2xl lg:text-[26px]">
+              <CountUpNumber
+                value={Math.abs(netCash)}
+                prefix={netCash < 0 ? "−৳ " : "৳ "}
+              />
+            </p>
+            <p className="mt-1 text-xs font-bold text-white/95">মোট অবশিষ্ট নেট ক্যাশ</p>
+          </div>
+        </div>
+
+        <p className="mt-3 px-2 text-center text-xs font-medium text-[#64748B] sm:px-5 sm:text-right">
+          {footnote}
+        </p>
       </div>
     </section>
   );

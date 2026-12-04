@@ -3,7 +3,8 @@ import { ArrowRight, MapPin, Tag } from "lucide-react";
 import type { BeneficiaryStory } from "@/types/api";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { Button } from "@/components/ui/Button";
-import { formatBdt, formatBengaliDate } from "@/lib/utils/format";
+import { CountUpNumber } from "@/components/ui/CountUpNumber";
+import { formatBengaliDate } from "@/lib/utils/format";
 
 interface BeneficiaryStoryCardProps {
   story: BeneficiaryStory;
@@ -34,8 +35,8 @@ export function BeneficiaryStoryCard({
             {story.beneficiaryName ?? story.title}
           </p>
           {story.assistanceAmount ? (
-            <p className="mt-1 text-xl font-extrabold text-[#A50016]">
-              {formatBdt(story.assistanceAmount)}
+            <p className="mt-1 text-xl font-extrabold text-[#A50016] tabular-nums">
+              <CountUpNumber value={story.assistanceAmount} prefix="৳ " />
             </p>
           ) : null}
           <h3 className="mt-2 line-clamp-2 text-base font-bold text-[#334155] group-hover:text-[#008046]">

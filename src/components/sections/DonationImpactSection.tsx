@@ -5,7 +5,6 @@ import { BeneficiaryStoryCard } from "@/components/stories/BeneficiaryStoryCard"
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { MotionReveal } from "@/components/ui/MotionReveal";
 
 interface DonationImpactSectionProps {
   stories: BeneficiaryStory[];
@@ -17,10 +16,13 @@ export function DonationImpactSection({ stories }: DonationImpactSectionProps) {
   return (
     <section
       aria-label="আমাদের কার্যক্রমের মাধ্যমে পরিবর্তন"
-      className="bg-white py-14 sm:py-18"
+      className="bg-white py-8 sm:py-11"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-[#A50016]/15 bg-[#FDF6F6] px-5 py-10 sm:px-10 sm:py-14">
+        <div
+          data-aos="fade-up"
+          className="relative overflow-hidden rounded-2xl border border-[#A50016]/15 bg-[#FDF6F6] px-4 py-8 sm:px-8 sm:py-10"
+        >
           <SectionHeading
             eyebrow="বাস্তব পরিবর্তন"
             title="আমাদের কার্যক্রমের মাধ্যমে পরিবর্তন"
@@ -28,25 +30,25 @@ export function DonationImpactSection({ stories }: DonationImpactSectionProps) {
             tone="secondary"
           />
 
-          <div className="mt-12">
+          <div className="mt-10">
             {featured.length === 0 ? (
               <EmptyState title="এখনো কোনো উপকারভোগীর গল্প যুক্ত করা হয়নি" />
             ) : (
-              <MotionReveal>
-                <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 xl:grid-cols-4">
-                  {featured.map((story) => (
-                    <BeneficiaryStoryCard
-                      key={story.id}
-                      story={story}
-                      variant="impact"
-                    />
-                  ))}
-                </div>
-              </MotionReveal>
+              <div className="grid grid-cols-1 gap-x-5 gap-y-10 md:grid-cols-2 xl:grid-cols-4">
+                {featured.map((story, idx) => (
+                  <div
+                    key={story.id}
+                    data-aos="fade-up"
+                    data-aos-delay={String(idx * 80)}
+                  >
+                    <BeneficiaryStoryCard story={story} variant="impact" />
+                  </div>
+                ))}
+              </div>
             )}
           </div>
 
-          <div className="mt-10 text-center">
+          <div className="mt-8 text-center">
             <Button asChild variant="outline" size="md">
               <Link href="/beneficiary-stories">
                 <span>সকল পরিবর্তনের গল্প দেখুন</span>

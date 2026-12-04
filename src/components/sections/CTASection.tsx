@@ -4,9 +4,12 @@ import { Button } from "@/components/ui/Button";
 
 export function CTASection() {
   return (
-    <section aria-label="যোগাযোগ ও অংশগ্রহণ" className="bg-white py-10 sm:py-14">
+    <section aria-label="যোগাযোগ ও অংশগ্রহণ" className="bg-white py-7 sm:py-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="islamic-hero-bg overflow-hidden rounded-2xl border border-[#E8EAE5] px-6 py-10 shadow-sm sm:px-10 sm:py-12">
+        <div
+          data-aos="fade-up"
+          className="islamic-hero-bg overflow-hidden rounded-2xl border border-[#E8EAE5] px-5 py-8 shadow-sm sm:px-9 sm:py-10"
+        >
           <div className="flex flex-col items-center justify-between gap-6 text-center lg:flex-row lg:text-left">
             <div className="max-w-xl">
               <span className="inline-flex items-center rounded-full border border-[#009B55]/25 bg-white px-3 py-1 text-xs font-semibold text-[#009B55]">
