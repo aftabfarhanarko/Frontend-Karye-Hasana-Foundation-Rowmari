@@ -52,14 +52,14 @@ export function DonationFunds() {
                   </span>
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-[18px] font-semibold leading-snug text-[#202923]">
+                      <h3 className="text-[18px] font-semibold leading-snug text-[#1F1F1F]">
                         {fund.title}
                       </h3>
                       <span className="rounded-md border border-[#E8ECE8] bg-[#F8F8F6] px-2 py-0.5 text-[11px] font-semibold text-[#028D47]">
                         {fund.statusLabel}
                       </span>
                     </div>
-                    <p className="text-[14.5px] leading-[1.7] text-[#6B756F]">
+                    <p className="text-[14.5px] leading-[1.7] text-[#333333]">
                       {fund.shortDescription}
                     </p>
                   </div>

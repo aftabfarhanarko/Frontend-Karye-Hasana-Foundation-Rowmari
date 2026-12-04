@@ -56,21 +56,21 @@ export function OngoingActivities() {
                   <span className="font-semibold text-[#780107]">
                     {activity.category}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[#6B756F]">
+                  <span className="inline-flex items-center gap-1 text-[#333333]">
                     <Calendar className="h-3.5 w-3.5 text-[#028D47]" aria-hidden="true" />
                     {activity.dateLabel}
                   </span>
                 </div>
 
-                <h3 className="mt-2 text-[19px] font-semibold leading-[1.35] text-[#202923] transition-colors group-hover:text-[#780107]">
+                <h3 className="mt-2 text-[19px] font-semibold leading-[1.35] text-[#1F1F1F] transition-colors group-hover:text-[#780107]">
                   <Link href={`/activities/${activity.slug}`}>{activity.title}</Link>
                 </h3>
 
-                <p className="mt-2 flex-1 text-[14.5px] leading-[1.7] text-[#6B756F]">
+                <p className="mt-2 flex-1 text-[14.5px] leading-[1.7] text-[#333333]">
                   {activity.description}
                 </p>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E8ECE8] pt-3 text-xs text-[#6B756F]">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E8ECE8] pt-3 text-xs text-[#333333]">
                   <span className="inline-flex items-center gap-1">
                     <MapPin className="h-3.5 w-3.5 text-[#780107]" aria-hidden="true" />
                     {activity.location}

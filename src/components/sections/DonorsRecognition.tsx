@@ -39,18 +39,18 @@ export function DonorsRecognition() {
             >
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="font-semibold text-[#780107]">{donor.category}</span>
-                <span className="text-[#6B756F]">সদস্য: {donor.year}</span>
+                <span className="text-[#333333]">সদস্য: {donor.year}</span>
               </div>
 
               <div>
-                <h3 className="text-[17px] font-semibold text-[#202923]">{donor.name}</h3>
+                <h3 className="text-[17px] font-semibold text-[#1F1F1F]">{donor.name}</h3>
                 <p className="mt-0.5 text-xs font-medium text-[#028D47]">
                   {donor.supportedActivity}
                 </p>
               </div>
 
-              <p className="inline-flex items-center gap-1 text-xs text-[#6B756F]">
-                <MapPin className="h-3.5 w-3.5 text-[#6B756F]" aria-hidden="true" />
+              <p className="inline-flex items-center gap-1 text-xs text-[#333333]">
+                <MapPin className="h-3.5 w-3.5 text-[#333333]" aria-hidden="true" />
                 <span>{donor.location}</span>
               </p>
             </div>

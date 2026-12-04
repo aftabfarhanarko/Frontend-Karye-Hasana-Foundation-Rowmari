@@ -58,19 +58,19 @@ export function ImpactStories() {
                 <span aria-hidden="true" className="text-[#E8ECE8]">•</span>
                 <span className="text-[#028D47]">{featured.beneficiaryLabel}</span>
                 <span aria-hidden="true" className="text-[#E8ECE8]">•</span>
-                <span className="inline-flex items-center gap-1 font-normal text-[#6B756F]">
-                  <MapPin className="h-3.5 w-3.5 text-[#6B756F]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 font-normal text-[#333333]">
+                  <MapPin className="h-3.5 w-3.5 text-[#333333]" aria-hidden="true" />
                   {featured.location}
                 </span>
               </div>
 
-              <h3 className="text-[20px] font-semibold leading-[1.35] text-[#202923] transition-colors group-hover:text-[#780107] sm:text-[24px]">
+              <h3 className="text-[20px] font-semibold leading-[1.35] text-[#1F1F1F] transition-colors group-hover:text-[#780107] sm:text-[24px]">
                 <Link href={`/beneficiary-stories/${featured.slug}`}>
                   {featured.title}
                 </Link>
               </h3>
 
-              <p className="text-[15px] leading-[1.75] text-[#6B756F] sm:text-[16px]">
+              <p className="text-[15px] leading-[1.75] text-[#333333] sm:text-[16px]">
                 {featured.shortDescription}
               </p>
 
@@ -118,12 +118,12 @@ export function ImpactStories() {
                     <span className="inline-block text-xs font-semibold text-[#780107]">
                       {story.category}
                     </span>
-                    <h3 className="text-[17px] font-semibold leading-[1.38] text-[#202923] transition-colors group-hover:text-[#780107]">
+                    <h3 className="text-[17px] font-semibold leading-[1.38] text-[#1F1F1F] transition-colors group-hover:text-[#780107]">
                       <Link href={`/beneficiary-stories/${story.slug}`}>
                         {story.title}
                       </Link>
                     </h3>
-                    <p className="line-clamp-3 text-[14px] leading-[1.7] text-[#6B756F]">
+                    <p className="line-clamp-3 text-[14px] leading-[1.7] text-[#333333]">
                       {story.shortDescription}
                     </p>
                     <Link

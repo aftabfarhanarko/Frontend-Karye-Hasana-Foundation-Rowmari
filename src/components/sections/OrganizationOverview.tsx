@@ -38,7 +38,7 @@ export function OrganizationOverview() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
 
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6B756F] sm:text-sm">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#333333] sm:text-sm">
                 <MapPin className="h-4 w-4 text-[#028D47]" aria-hidden="true" />
                 {DEMO_ORGANIZATION_OVERVIEW.captionLocation}
               </span>
@@ -75,10 +75,10 @@ export function OrganizationOverview() {
                   <p className="font-en text-xs font-semibold text-[#028D47]">
                     {idx === 0 ? "01" : idx === 1 ? "02" : "03"}
                   </p>
-                  <h3 className="mt-0.5 text-[18px] font-semibold text-[#202923]">
+                  <h3 className="mt-0.5 text-[18px] font-semibold text-[#1F1F1F]">
                     {area.title}
                   </h3>
-                  <p className="mt-1.5 text-[14.5px] leading-[1.7] text-[#6B756F]">
+                  <p className="mt-1.5 text-[14.5px] leading-[1.7] text-[#333333]">
                     {area.description}
                   </p>
                 </div>

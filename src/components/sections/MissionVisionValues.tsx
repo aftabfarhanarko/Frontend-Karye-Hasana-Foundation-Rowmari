@@ -56,10 +56,10 @@ export function MissionVisionValues() {
               >
                 {pillar.number}
               </p>
-              <h3 className="mt-4 text-[20px] font-semibold text-[#202923]">
+              <h3 className="mt-4 text-[20px] font-semibold text-[#1F1F1F]">
                 {pillar.title}
               </h3>
-              <p className="mt-2.5 text-[15px] leading-[1.78] text-[#6B756F]">
+              <p className="mt-2.5 text-[15px] leading-[1.78] text-[#333333]">
                 {pillar.description}
               </p>
             </div>

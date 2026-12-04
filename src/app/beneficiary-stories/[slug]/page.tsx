@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar, HeartHandshake, MapPin, Tag } from "lucide-react";
+import { ArrowLeft, Calendar, HeartHandshake, MapPin } from "lucide-react";
 import { getAllStories, getStoryBySlug } from "@/lib/data";
-import { PageBreadcrumb } from "@/components/ui/PageBreadcrumb";
-import { SafeImage } from "@/components/ui/SafeImage";
-import { Button } from "@/components/ui/Button";
+import { InternalPageHeader } from "@/components/shared/InternalPageHeader";
+import { EditorialImage } from "@/components/shared/EditorialImage";
 import { formatBdt, formatBengaliDate } from "@/lib/utils/format";
 import { CTASection } from "@/components/sections/CTASection";
 
@@ -53,119 +52,100 @@ export default async function BeneficiaryStoryDetailPage({
     .filter(Boolean);
 
   return (
-    <>
-      <section className="border-b border-[#E8EAE5] bg-[#FAFAF7] py-10 sm:py-12">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <PageBreadcrumb
-            items={[
-              { label: "উপকারভোগী গল্প", href: "/beneficiary-stories" },
-              { label: story.title },
-            ]}
-          />
-          <h1 className="mt-4 text-2xl font-extrabold leading-snug text-[#334155] sm:text-4xl">
-            {story.title}
-          </h1>
-          <div className="mt-4 flex flex-wrap gap-4 text-xs text-[#64748B] sm:text-sm">
-            {story.category ? (
-              <span className="inline-flex items-center gap-1.5">
-                <Tag className="h-4 w-4 text-[#A50016]" aria-hidden="true" />
-                {story.category}
-              </span>
-            ) : null}
+    <div className="bg-white text-[#1F1F1F]">
+      <InternalPageHeader
+        breadcrumbs={[
+          { label: "পরিবর্তনের গল্প", href: "/beneficiary-stories" },
+          { label: story.title },
+        ]}
+        eyebrow={story.category ?? "IMPACT STORY"}
+        title={story.title}
+        description={story.shortDescription}
+        meta={
+          <div className="flex flex-wrap gap-4 text-xs text-[#333333] sm:text-sm">
             {story.location ? (
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-[#009B55]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[#780107]" aria-hidden="true" />
                 {story.location}
               </span>
             ) : null}
             {formattedDate ? (
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-4 w-4 text-[#009B55]" aria-hidden="true" />
+                <Calendar className="h-4 w-4 text-[#028D47]" aria-hidden="true" />
                 {formattedDate}
               </span>
             ) : null}
           </div>
-        </div>
-      </section>
+        }
+      />
 
-      <article className="py-10 sm:py-14">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden rounded-2xl border border-[#E8EAE5] bg-white shadow-sm">
-            <div className="relative aspect-[16/9] w-full bg-[#FAFAF7]">
-              <SafeImage
-                src={story.imageUrl}
-                alt={story.title}
-                fill
-                preload
-                loading="eager"
-                sizes="(max-width: 1024px) 100vw, 1024px"
-                className="object-cover"
-              />
-            </div>
+      <article className="border-b border-[#E7EBE7] bg-white py-10 sm:py-14">
+        <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
+          <EditorialImage
+            src={story.imageUrl}
+            alt={story.title}
+            aspectClass="aspect-[16/9]"
+            sizes="(max-width: 1024px) 100vw, 896px"
+          />
 
-            <div className="p-6 sm:p-10">
-              {(story.beneficiaryName || story.assistanceAmount || story.fundTitle) ? (
-                <div className="mb-6 grid grid-cols-1 gap-4 rounded-2xl border border-[#008046]/15 bg-[#FAFAF7] p-4 sm:grid-cols-3">
-                  {story.beneficiaryName ? (
-                    <div>
-                      <p className="text-xs font-semibold text-[#64748B]">উপকারভোগী</p>
-                      <p className="mt-0.5 text-base font-bold text-[#334155]">
-                        {story.beneficiaryName}
-                      </p>
-                    </div>
-                  ) : null}
-                  {story.assistanceAmount ? (
-                    <div>
-                      <p className="text-xs font-semibold text-[#64748B]">
-                        {story.assistanceLabel ?? "সহায়তার পরিমাণ"}
-                      </p>
-                      <p className="mt-0.5 text-lg font-extrabold text-[#008046]">
-                        {formatBdt(story.assistanceAmount)}
-                      </p>
-                    </div>
-                  ) : null}
-                  {story.fundTitle ? (
-                    <div>
-                      <p className="text-xs font-semibold text-[#64748B]">সংশ্লিষ্ট তহবিল</p>
-                      <p className="mt-0.5 text-sm font-bold text-[#008046]">
-                        {story.fundTitle}
-                      </p>
-                    </div>
-                  ) : null}
+          {(story.beneficiaryName || story.assistanceAmount || story.fundTitle) ? (
+            <div className="mt-7 grid grid-cols-1 divide-y divide-[#E7EBE7] border-y border-[#E7EBE7] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              {story.beneficiaryName ? (
+                <div className="py-4 sm:pr-5">
+                  <p className="text-xs font-medium text-[#333333]">উপকারভোগী</p>
+                  <p className="mt-1 text-base font-semibold text-[#1F1F1F]">
+                    {story.beneficiaryName}
+                  </p>
                 </div>
               ) : null}
-
-              <p className="text-base font-semibold leading-relaxed text-[#334155] sm:text-lg">
-                {story.shortDescription}
-              </p>
-
-              <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#334155] sm:text-base">
-                {paragraphs.map((para, idx) => (
-                  <p key={idx}>{para}</p>
-                ))}
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#E8EAE5] pt-6">
-                <Button asChild variant="outline" size="md">
-                  <Link href="/beneficiary-stories">
-                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                    <span>সকল গল্পে ফিরুন</span>
-                  </Link>
-                </Button>
-
-                <Button asChild variant="primary" size="md">
-                  <Link href="/donate">
-                    <HeartHandshake className="h-4 w-4" aria-hidden="true" />
-                    <span>একই ধরনের সহায়তায় অনুদান দিন</span>
-                  </Link>
-                </Button>
-              </div>
+              {story.assistanceAmount ? (
+                <div className="py-4 sm:px-5">
+                  <p className="text-xs font-medium text-[#333333]">
+                    {story.assistanceLabel ?? "সহায়তার পরিমাণ"}
+                  </p>
+                  <p className="mt-1 text-lg font-semibold text-[#780107] tabular-nums">
+                    {formatBdt(story.assistanceAmount)}
+                  </p>
+                </div>
+              ) : null}
+              {story.fundTitle ? (
+                <div className="py-4 sm:pl-5">
+                  <p className="text-xs font-medium text-[#333333]">সংশ্লিষ্ট তহবিল</p>
+                  <p className="mt-1 text-sm font-semibold text-[#028D47]">
+                    {story.fundTitle}
+                  </p>
+                </div>
+              ) : null}
             </div>
+          ) : null}
+
+          <div className="mt-7 space-y-4 text-[15.5px] leading-[1.82] text-[#333333]">
+            {paragraphs.map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
+          </div>
+
+          <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-[#E7EBE7] pt-6">
+            <Link
+              href="/beneficiary-stories"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-[#E7EBE7] bg-white px-4 py-2 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F9F7]"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span>সকল গল্পে ফিরুন</span>
+            </Link>
+
+            <Link
+              href="/donate"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#780107] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5D0105]"
+            >
+              <HeartHandshake className="h-4 w-4" aria-hidden="true" />
+              <span>একই ধরনের সহায়তায় অনুদান দিন</span>
+            </Link>
           </div>
         </div>
       </article>
 
       <CTASection />
-    </>
+    </div>
   );
 }

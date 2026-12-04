@@ -21,11 +21,11 @@ export function CampaignProgress({
   return (
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs sm:text-[13.5px]">
-        <span className="font-semibold text-[#202923] tabular-nums">
+        <span className="font-semibold text-[#1F1F1F] tabular-nums">
           সংগৃহীত:{" "}
           <span className="text-[#028D47]">৳ {bnFormatter.format(raisedAmount)}</span>
         </span>
-        <span className="text-[#6B756F] tabular-nums">
+        <span className="text-[#333333] tabular-nums">
           লক্ষ্যমাত্রা: ৳ {bnFormatter.format(targetAmount)}
         </span>
       </div>
@@ -44,7 +44,7 @@ export function CampaignProgress({
         />
       </div>
 
-      <div className="flex items-center justify-between text-xs text-[#6B756F]">
+      <div className="flex items-center justify-between text-xs text-[#333333]">
         <span className="tabular-nums">
           {typeof supporterCount === "number"
             ? `${bnFormatter.format(supporterCount)} জন দাতা (নমুনা)`

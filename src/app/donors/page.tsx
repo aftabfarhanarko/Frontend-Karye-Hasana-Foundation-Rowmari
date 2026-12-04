@@ -1,154 +1,113 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Award, CheckCircle2, HeartHandshake, MapPin, UserPlus } from "lucide-react";
-import { getDonorContributors } from "@/lib/data";
-import { PageBreadcrumb } from "@/components/ui/PageBreadcrumb";
-import { Button } from "@/components/ui/Button";
+import { ArrowRight, HeartHandshake } from "lucide-react";
+import { InternalPageHeader } from "@/components/shared/InternalPageHeader";
+import { SectionHeader } from "@/components/shared/SectionHeader";
+import { DonorsDirectoryClient } from "@/components/donors/DonorsDirectoryClient";
 import { CTASection } from "@/components/sections/CTASection";
 
 export const metadata: Metadata = {
-  title: "দাতা সদস্য ও অবদানকারীদের স্বীকৃতি",
+  title: "সম্মানিত দাতাবৃন্দ ও পৃষ্ঠপোষকবৃন্দ",
   description:
     "কর্জে হাসানা ফাউন্ডেশন রৌমারীর সম্মানিত আজীবন ও নিয়মিত দাতা সদস্যদের পরিচিতি এবং দাতা সদস্যপদ গ্রহণের তথ্য।",
   alternates: { canonical: "/donors" },
 };
 
+const MEMBERSHIP_TIERS = [
+  {
+    number: "০১",
+    title: "আজীবন দাতা সদস্য",
+    description:
+      "এককালীন বা নির্ধারিত স্থায়ী অবদানের মাধ্যমে মানবিক তহবিল ও কর্জে হাসানা কার্যক্রমে দীর্ঘমেয়াদী অংশীদারিত্ব।",
+    benefit: "বার্ষিক অডিট সারসংক্ষেপ ও সাধারণ সভায় আমন্ত্রণ",
+  },
+  {
+    number: "০২",
+    title: "নিয়মিত মাসিক দাতা সদস্য",
+    description:
+      "প্রতি মাসে সামর্থ্য অনুযায়ী নির্দিষ্ট পরিমাণ অনুদান দিয়ে শিক্ষা বৃত্তি ও চিকিৎসা সহায়তা চালু রাখা।",
+    benefit: "প্রকল্প অগ্রগতির নিয়মিত আপডেট ও রশিদ",
+  },
+  {
+    number: "০৩",
+    title: "বিশেষ প্রকল্প পৃষ্ঠপোষক",
+    description:
+      "নলকূপ স্থাপন, শীতবস্ত্র বিতরণ বা একটি অসচ্ছল পরিবারের সম্পূর্ণ স্বনির্ভরতার দায়িত্ব গ্রহণ।",
+    benefit: "সরাসরি প্রকল্প বাস্তবায়নের স্বচ্ছ প্রতিবেদন",
+  },
+] as const;
+
 export default function DonorsPage() {
-  const donors = getDonorContributors();
-
-  const membershipTiers = [
-    {
-      title: "আজীবন দাতা সদস্য",
-      description:
-        "এককালীন বা নির্ধারিত স্থায়ী অবদানের মাধ্যমে কর্জে হাসানা মূলধন ও মানবিক তহবিলে দীর্ঘমেয়াদী অংশীদারিত্ব।",
-      benefit: "বার্ষিক অডিট রিপোর্ট ও সাধারণ সভায় আমন্ত্রণ",
-    },
-    {
-      title: "নিয়মিত মাসিক দাতা সদস্য",
-      description:
-        "প্রতি মাসে সামর্থ্য অনুযায়ী নির্দিষ্ট পরিমাণ অনুদান দিয়ে শিক্ষা বৃত্তি ও চিকিৎসা সহায়তা চালু রাখা।",
-      benefit: "প্রকল্প অগ্রগতির নিয়মিত আপডেট ও রশিদ",
-    },
-    {
-      title: "বিশেষ প্রকল্প পৃষ্ঠপোষক",
-      description:
-        "নলকূপ স্থাপন, শীতবস্ত্র বিতরণ বা একটি পরিবারের সম্পূর্ণ স্বনির্ভরতার দায়িত্ব গ্রহণ।",
-      benefit: "সরাসরি প্রকল্প বাস্তবায়নের স্বচ্ছ প্রতিবেদন",
-    },
-  ];
-
   return (
-    <>
-      <section className="border-b border-[#E8EAE5] bg-[#FAFAF7] py-10 sm:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <PageBreadcrumb items={[{ label: "দাতা সদস্য" }]} />
-          <h1 className="mt-4 text-3xl font-extrabold text-[#009B55] sm:text-4xl">
-            দাতা সদস্যপদ ও অবদানকারীদের স্বীকৃতি
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#64748B] sm:text-base">
-            আপনার নিয়মিত ও আন্তরিক অনুদান রৌমারীর অসহায় মানুষদের স্বনির্ভর ও সম্মানজনক জীবন গড়তে সাহায্য করে।
-          </p>
-        </div>
-      </section>
+    <div className="bg-white text-[#1F1F1F]">
+      <InternalPageHeader
+        breadcrumbs={[{ label: "সম্মানিত দাতাবৃন্দ" }]}
+        eyebrow="DONOR RECOGNITION"
+        title="সম্মানিত দাতাবৃন্দ"
+        description="আপনার নিয়মিত ও আন্তরিক অনুদান রৌমারীর অসহায় মানুষদের স্বনির্ভর ও সম্মানজনক জীবন গড়তে সাহায্য করে।"
+      />
 
       {/* Membership Tiers */}
-      <section className="bg-white py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-extrabold text-[#334155] sm:text-3xl">
-              দাতা সদস্য হওয়ার সুযোগসমূহ
-            </h2>
-            <p className="mt-2 text-sm text-[#64748B] sm:text-base">
-              যেকোনো শ্রেণির দাতা সদস্য হিসেবে যুক্ত হয়ে মানবকল্যাণমূলক কার্যক্রমে স্থায়ী অবদান রাখুন।
-            </p>
-          </div>
+      <section className="border-b border-[#E7EBE7] bg-white py-10 sm:py-14">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-6 lg:px-8">
+          <SectionHeader
+            label="PARTICIPATION"
+            heading="দাতা সদস্য হওয়ার সুযোগসমূহ"
+            subtitle="যেকোনো শ্রেণির দাতা সদস্য হিসেবে যুক্ত হয়ে মানবকল্যাণমূলক কার্যক্রমে স্থায়ী অবদান রাখুন।"
+          />
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {membershipTiers.map((tier) => (
-              <div
-                key={tier.title}
-                className="flex flex-col justify-between rounded-xl border border-[#E8EAE5] bg-[#FAFAF7] p-6"
-              >
-                <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-md bg-[#008046]/10 px-3 py-1 text-xs font-bold text-[#008046]">
-                    <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
-                    সদস্যপদ শ্রেণি
-                  </span>
-                  <h3 className="mt-4 text-lg font-extrabold text-[#334155]">
-                    {tier.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
-                    {tier.description}
-                  </p>
-                </div>
-
-                <div className="mt-5 border-t border-[#E8EAE5] pt-4">
-                  <p className="flex items-start gap-2 text-xs font-semibold text-[#A50016]">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>{tier.benefit}</span>
-                  </p>
-                </div>
+          <div className="mt-8 grid grid-cols-1 divide-y divide-[#E7EBE7] border-y border-[#E7EBE7] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+            {MEMBERSHIP_TIERS.map((tier) => (
+              <div key={tier.number} className="py-7 lg:px-8 lg:first:pl-0 lg:last:pr-0">
+                <p className="text-[28px] font-semibold leading-none text-[#780107]">
+                  {tier.number}
+                </p>
+                <h3 className="mt-3 text-[19px] font-semibold text-[#1F1F1F]">
+                  {tier.title}
+                </h3>
+                <p className="mt-2 text-[14.5px] leading-[1.7] text-[#333333]">
+                  {tier.description}
+                </p>
+                <p className="mt-3 text-xs font-semibold text-[#028D47]">{tier.benefit}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild variant="green" size="md">
-              <Link href="/donate">
-                <HeartHandshake className="h-4 w-4" aria-hidden="true" />
-                <span>এখনই অনুদান প্রদান করুন</span>
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="md">
-              <Link href="/contact">দাতা সদস্যপদের জন্য যোগাযোগ করুন</Link>
-            </Button>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link
+              href="/donate"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#780107] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5D0105]"
+            >
+              <HeartHandshake className="h-4 w-4" aria-hidden="true" />
+              <span>এখনই অনুদান প্রদান করুন</span>
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-[#E7EBE7] bg-white px-5 py-2.5 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F9F7]"
+            >
+              <span>দাতা সদস্যপদের জন্য যোগাযোগ</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Donor Recognition Grid */}
-      <section className="bg-[#FAFAF7] py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-extrabold text-[#334155] sm:text-3xl">
-            সম্মানিত দাতা ও পৃষ্ঠপোষকবৃন্দ
-          </h2>
-          <p className="mt-2 text-sm text-[#64748B]">
-            ফাউন্ডেশনের মানবিক তহবিলে উল্লেখযোগ্য অবদান রাখা নির্বাচিত দাতা সদস্যদের তালিকা।
-          </p>
+      {/* Donors Directory */}
+      <section className="border-b border-[#E7EBE7] bg-white py-10 sm:py-14">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-6 lg:px-8">
+          <SectionHeader
+            label="DONOR DIRECTORY"
+            heading="সম্মানিত দাতা ও পৃষ্ঠপোষক তালিকা"
+            subtitle="অনুসন্ধান ও শ্রেণি অনুযায়ী দাতা তালিকা ফিল্টার করুন।"
+          />
 
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {donors.map((donor) => (
-              <div
-                key={donor.id}
-                className="flex flex-col justify-between rounded-xl border border-[#E8EAE5] bg-white p-5 shadow-xs"
-              >
-                <div>
-                  <span className="inline-flex items-center gap-1 rounded-md bg-[#A50016]/10 px-2.5 py-1 text-xs font-bold text-[#A50016]">
-                    <Award className="h-3.5 w-3.5" aria-hidden="true" />
-                    {donor.tier}
-                  </span>
-                  <h3 className="mt-4 text-base font-bold text-[#334155]">
-                    {donor.name}
-                  </h3>
-                  <p className="mt-1 text-xs font-semibold text-[#008046]">
-                    {donor.contributionType}
-                  </p>
-                </div>
-
-                <div className="mt-4 flex items-center justify-between border-t border-[#E8EAE5] pt-3 text-xs text-[#64748B]">
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5 text-[#A50016]" aria-hidden="true" />
-                    {donor.location}
-                  </span>
-                  <span>সদস্য: {donor.sinceYear}</span>
-                </div>
-              </div>
-            ))}
+          <div className="mt-7">
+            <DonorsDirectoryClient />
           </div>
         </div>
       </section>
 
       <CTASection />
-    </>
+    </div>
   );
 }

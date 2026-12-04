@@ -43,22 +43,22 @@ export function Testimonials() {
         {/* Mobile: One Testimonial at a Time with Manual Prev/Next */}
         <div className="mt-8 md:hidden">
           <blockquote className="rounded-[14px] border border-[#E8ECE8] bg-white p-6">
-            <p className="text-[16px] leading-[1.8] text-[#202923]">
+            <p className="text-[16px] leading-[1.8] text-[#1F1F1F]">
               “{activeMobile.quote}”
             </p>
             <footer className="mt-5 border-t border-[#E8ECE8] pt-4">
-              <p className="text-sm font-semibold text-[#202923]">
+              <p className="text-sm font-semibold text-[#1F1F1F]">
                 {activeMobile.authorName}
               </p>
               <p className="text-xs font-medium text-[#780107]">
                 {activeMobile.roleOrRelationship}
               </p>
-              <p className="text-xs text-[#6B756F]">{activeMobile.location}</p>
+              <p className="text-xs text-[#333333]">{activeMobile.location}</p>
             </footer>
           </blockquote>
 
           <div className="mt-4 flex items-center justify-between">
-            <span className="text-xs text-[#6B756F]">
+            <span className="text-xs text-[#333333]">
               উদ্ধৃতি {(mobileIndex % DEMO_TESTIMONIALS.length) + 1} /{" "}
               {DEMO_TESTIMONIALS.length}
             </span>
@@ -67,7 +67,7 @@ export function Testimonials() {
                 type="button"
                 onClick={handlePrev}
                 aria-label="পূর্ববর্তী মতামত"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[10px] border border-[#E8ECE8] bg-white text-[#202923] hover:border-[#780107] hover:text-[#780107]"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[10px] border border-[#E8ECE8] bg-white text-[#1F1F1F] hover:border-[#780107] hover:text-[#780107]"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -75,7 +75,7 @@ export function Testimonials() {
                 type="button"
                 onClick={handleNext}
                 aria-label="পরবর্তী মতামত"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[10px] border border-[#E8ECE8] bg-white text-[#202923] hover:border-[#780107] hover:text-[#780107]"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[10px] border border-[#E8ECE8] bg-white text-[#1F1F1F] hover:border-[#780107] hover:text-[#780107]"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -90,31 +90,31 @@ export function Testimonials() {
           className="mt-10 hidden md:grid md:grid-cols-12 md:gap-10"
         >
           <blockquote className="flex flex-col justify-between rounded-[14px] border border-[#E8ECE8] bg-[#F8F8F6] p-8 md:col-span-7">
-            <p className="text-[19px] font-medium leading-[1.78] text-[#202923] lg:text-[21px]">
+            <p className="text-[19px] font-medium leading-[1.78] text-[#1F1F1F] lg:text-[21px]">
               “{featured.quote}”
             </p>
             <footer className="mt-7 border-t border-[#E8ECE8] pt-4">
-              <p className="text-base font-semibold text-[#202923]">
+              <p className="text-base font-semibold text-[#1F1F1F]">
                 {featured.authorName}
               </p>
               <p className="mt-0.5 text-xs font-semibold text-[#780107]">
                 {featured.roleOrRelationship}
               </p>
-              <p className="mt-0.5 text-xs text-[#6B756F]">{featured.location}</p>
+              <p className="mt-0.5 text-xs text-[#333333]">{featured.location}</p>
             </footer>
           </blockquote>
 
           <div className="flex flex-col justify-between divide-y divide-[#E8ECE8] border-y border-[#E8ECE8] md:col-span-5">
             {supporting.map((item) => (
               <blockquote key={item.id} className="py-6">
-                <p className="text-[15px] leading-[1.75] text-[#202923]">
+                <p className="text-[15px] leading-[1.75] text-[#1F1F1F]">
                   “{item.quote}”
                 </p>
                 <footer className="mt-3.5">
-                  <p className="text-sm font-semibold text-[#202923]">
+                  <p className="text-sm font-semibold text-[#1F1F1F]">
                     {item.authorName}
                   </p>
-                  <p className="text-xs text-[#6B756F]">
+                  <p className="text-xs text-[#333333]">
                     <span className="font-medium text-[#780107]">
                       {item.roleOrRelationship}
                     </span>{" "}

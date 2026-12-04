@@ -54,7 +54,7 @@ export function AdvisoryBoard() {
                     />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-[16px] font-semibold leading-snug text-[#202923]">
+                    <h3 className="text-[16px] font-semibold leading-snug text-[#1F1F1F]">
                       {advisor.fullName}
                     </h3>
                     <p className="mt-0.5 text-xs font-semibold text-[#780107]">
@@ -66,7 +66,7 @@ export function AdvisoryBoard() {
                 <p className="mt-3 text-xs font-medium text-[#028D47]">
                   {advisor.affiliation}
                 </p>
-                <p className="mt-2 text-[14px] leading-[1.7] text-[#6B756F]">
+                <p className="mt-2 text-[14px] leading-[1.7] text-[#333333]">
                   {advisor.shortDescription}
                 </p>
               </div>

@@ -1,12 +1,20 @@
 "use client";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { publicApi } from "@/lib/api/public";
 import {
+  getAllAdvisors,
+  getAllStories,
+  getDonationFunds,
+  getFeaturedAdvisors,
+  getFeaturedStories,
   getHeroData,
   getImpactStatistics,
+  getOngoingActivities,
   getPartners,
+  getPaymentMethodById,
+  getPaymentMethods,
 } from "@/lib/data";
+import { maskMobileNumber } from "@/store/use-donation-store";
 import type {
   ContactInquiryPayload,
   ContactInquiryResponse,
@@ -17,35 +25,49 @@ import type {
 export function useHeroContent() {
   return useQuery({
     queryKey: ["public", "hero"],
-    queryFn: async () => (await publicApi.getHero()) ?? getHeroData(),
+    queryFn: () => getHeroData(),
   });
 }
 
 export function useDonationFunds() {
   return useQuery({
     queryKey: ["public", "donation-funds"],
-    queryFn: () => publicApi.getDonationFunds(true),
+    queryFn: () => getDonationFunds(),
   });
 }
 
 export function useFeaturedStories(limit = 4) {
   return useQuery({
     queryKey: ["public", "beneficiary-stories", "featured", limit],
-    queryFn: () => publicApi.getFeaturedStories(limit),
+    queryFn: () => getFeaturedStories(limit),
   });
 }
 
 export function useOngoingActivities() {
   return useQuery({
     queryKey: ["public", "activities", "ongoing"],
-    queryFn: () => publicApi.getOngoingActivities(),
+    queryFn: () => getOngoingActivities(),
   });
 }
 
 export function useFeaturedAdvisors(limit = 4) {
   return useQuery({
     queryKey: ["public", "advisors", "featured", limit],
-    queryFn: () => publicApi.getFeaturedAdvisors(limit),
+    queryFn: () => getFeaturedAdvisors(limit),
+  });
+}
+
+export function useAllStories() {
+  return useQuery({
+    queryKey: ["public", "beneficiary-stories", "all"],
+    queryFn: () => getAllStories(),
+  });
+}
+
+export function useAllAdvisors() {
+  return useQuery({
+    queryKey: ["public", "advisors", "all"],
+    queryFn: () => getAllAdvisors(),
   });
 }
 
@@ -66,7 +88,7 @@ export function usePartners() {
 export function usePaymentMethods() {
   return useQuery({
     queryKey: ["public", "payment-methods"],
-    queryFn: () => publicApi.getPaymentMethods(),
+    queryFn: () => getPaymentMethods(),
   });
 }
 
@@ -76,23 +98,44 @@ export function usePaymentMethodDetail(id?: string | null) {
     enabled: Boolean(id),
     queryFn: () => {
       if (!id) return null;
-      return publicApi.getPaymentMethodById(id);
+      return getPaymentMethodById(id);
     },
   });
 }
 
 export function useSubmitDonation() {
   return useMutation<DonationSubmissionResponse, Error, CreateDonationPayload>({
-    mutationFn: (payload) => publicApi.submitDonation(payload),
+    mutationFn: async (payload) => {
+      const funds = getDonationFunds();
+      const methods = getPaymentMethods();
+      const matchedFund = funds.find((f) => f.id === payload.donationFundId);
+      const matchedMethod = methods.find((m) => m.id === payload.paymentMethodId);
+      const randomSuffix = String(1000 + (Date.now() % 9000));
+
+      return {
+        id: `demo-don-${Date.now()}`,
+        referenceCode: `KJFR-${new Date().getFullYear()}-${randomSuffix}`,
+        status: "pending_verification",
+        donationFundId: payload.donationFundId,
+        donationFundTitle: matchedFund?.title ?? "সাধারণ অনুদান তহবিল",
+        amount: payload.amount,
+        paymentMethodId: payload.paymentMethodId,
+        paymentMethodName: matchedMethod?.displayNameBn ?? matchedMethod?.name,
+        mobileNumberMasked: maskMobileNumber(payload.mobileNumber),
+        submittedAt: new Date().toISOString(),
+        message:
+          "ডেমোনস্ট্রেশন অনুদান তথ্য স্থানীয়ভাবে সংরক্ষিত হয়েছে (কোনো বাস্তব পেমেন্ট প্রেরিত হয়নি)।",
+      };
+    },
   });
 }
 
 export function useSubmitContactInquiry() {
   return useMutation<ContactInquiryResponse, Error, ContactInquiryPayload>({
     mutationFn: async () => ({
-      id: `inq-${Date.now()}`,
+      id: `demo-inq-${Date.now()}`,
       message:
-        "আপনার বার্তাটি সাদরে গৃহীত হয়েছে। আমাদের প্রতিনিধি শীঘ্রই আপনার সাথে যোগাযোগ করবেন।",
+        "আপনার বার্তাটি স্থানীয় ডেমোনস্ট্রেশন মোডে গ্রহণ করা হয়েছে। সরাসরি যোগাযোগের জন্য অফিসে কল করুন।",
     }),
   });
 }

@@ -10,7 +10,6 @@ import {
   contactInquirySchema,
   type ContactInquiryInput,
 } from "@/lib/validations/contact";
-import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils/cn";
 
 export function ContactFormClient() {
@@ -56,20 +55,20 @@ export function ContactFormClient() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E8EAE5] bg-white p-6 shadow-sm sm:p-8">
-      <h2 id={formHeadingId} className="text-xl font-extrabold text-[#334155] sm:text-2xl">
+    <div className="rounded-[12px] border border-[#E7EBE7] bg-white p-6 sm:p-8">
+      <h2 id={formHeadingId} className="text-[20px] font-semibold text-[#1F1F1F] sm:text-[24px]">
         সরাসরি বার্তা পাঠান
       </h2>
-      <p className="mt-1.5 text-sm text-[#64748B]">
+      <p className="mt-1.5 text-sm text-[#333333]">
         স্বেচ্ছাসেবক হিসেবে যুক্ত হতে, অনুদান সংক্রান্ত তথ্যে অথবা মানবিক সহায়তার আবেদন করতে বার্তা লিখুন।
       </p>
 
       {successMessage ? (
         <div
           role="status"
-          className="mt-5 flex items-start gap-3 rounded-xl border border-[#A50016]/30 bg-[#A50016]/10 p-4 text-sm font-semibold text-[#334155]"
+          className="mt-5 flex items-start gap-3 rounded-[10px] border border-[#028D47]/30 bg-[#F8F9F7] p-4 text-sm font-medium text-[#1F1F1F]"
         >
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#A50016]" aria-hidden="true" />
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#028D47]" aria-hidden="true" />
           <span>{successMessage}</span>
         </div>
       ) : null}
@@ -81,8 +80,8 @@ export function ContactFormClient() {
         className="mt-6 space-y-4"
       >
         <div>
-          <label htmlFor={nameId} className="mb-1.5 block text-sm font-bold text-[#334155]">
-            আপনার নাম <span className="text-[#008046]">*</span>
+          <label htmlFor={nameId} className="mb-1.5 block text-sm font-semibold text-[#1F1F1F]">
+            আপনার নাম <span className="text-[#780107]">*</span>
           </label>
           <input
             id={nameId}
@@ -92,20 +91,20 @@ export function ContactFormClient() {
             aria-invalid={errors.name ? "true" : undefined}
             {...register("name")}
             className={cn(
-              "min-h-[48px] w-full rounded-lg border bg-[#FAFAF7] px-4 py-2.5 text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#A50016]",
-              errors.name ? "border-[#008046]" : "border-[#E8EAE5]",
+              "min-h-[48px] w-full rounded-[10px] border bg-white px-4 py-2.5 text-base text-[#1F1F1F] focus-visible:outline-2 focus-visible:outline-[#780107]",
+              errors.name ? "border-[#780107]" : "border-[#E7EBE7]",
             )}
           />
           {errors.name ? (
-            <p role="alert" className="mt-1 text-xs font-semibold text-[#008046]">
+            <p role="alert" className="mt-1 text-xs font-semibold text-[#780107]">
               {errors.name.message}
             </p>
           ) : null}
         </div>
 
         <div>
-          <label htmlFor={contactId} className="mb-1.5 block text-sm font-bold text-[#334155]">
-            মোবাইল নম্বর অথবা ইমেইল <span className="text-[#008046]">*</span>
+          <label htmlFor={contactId} className="mb-1.5 block text-sm font-semibold text-[#1F1F1F]">
+            মোবাইল নম্বর অথবা ইমেইল <span className="text-[#780107]">*</span>
           </label>
           <input
             id={contactId}
@@ -114,20 +113,20 @@ export function ContactFormClient() {
             aria-invalid={errors.mobileOrEmail ? "true" : undefined}
             {...register("mobileOrEmail")}
             className={cn(
-              "min-h-[48px] w-full rounded-lg border bg-[#FAFAF7] px-4 py-2.5 text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#A50016]",
-              errors.mobileOrEmail ? "border-[#008046]" : "border-[#E8EAE5]",
+              "min-h-[48px] w-full rounded-[10px] border bg-white px-4 py-2.5 text-base text-[#1F1F1F] focus-visible:outline-2 focus-visible:outline-[#780107]",
+              errors.mobileOrEmail ? "border-[#780107]" : "border-[#E7EBE7]",
             )}
           />
           {errors.mobileOrEmail ? (
-            <p role="alert" className="mt-1 text-xs font-semibold text-[#008046]">
+            <p role="alert" className="mt-1 text-xs font-semibold text-[#780107]">
               {errors.mobileOrEmail.message}
             </p>
           ) : null}
         </div>
 
         <div>
-          <label htmlFor={subjectId} className="mb-1.5 block text-sm font-bold text-[#334155]">
-            বিষয় <span className="text-[#008046]">*</span>
+          <label htmlFor={subjectId} className="mb-1.5 block text-sm font-semibold text-[#1F1F1F]">
+            বিষয় <span className="text-[#780107]">*</span>
           </label>
           <input
             id={subjectId}
@@ -136,20 +135,20 @@ export function ContactFormClient() {
             aria-invalid={errors.subject ? "true" : undefined}
             {...register("subject")}
             className={cn(
-              "min-h-[48px] w-full rounded-lg border bg-[#FAFAF7] px-4 py-2.5 text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#A50016]",
-              errors.subject ? "border-[#008046]" : "border-[#E8EAE5]",
+              "min-h-[48px] w-full rounded-[10px] border bg-white px-4 py-2.5 text-base text-[#1F1F1F] focus-visible:outline-2 focus-visible:outline-[#780107]",
+              errors.subject ? "border-[#780107]" : "border-[#E7EBE7]",
             )}
           />
           {errors.subject ? (
-            <p role="alert" className="mt-1 text-xs font-semibold text-[#008046]">
+            <p role="alert" className="mt-1 text-xs font-semibold text-[#780107]">
               {errors.subject.message}
             </p>
           ) : null}
         </div>
 
         <div>
-          <label htmlFor={messageId} className="mb-1.5 block text-sm font-bold text-[#334155]">
-            বার্তা <span className="text-[#008046]">*</span>
+          <label htmlFor={messageId} className="mb-1.5 block text-sm font-semibold text-[#1F1F1F]">
+            বার্তা <span className="text-[#780107]">*</span>
           </label>
           <textarea
             id={messageId}
@@ -158,12 +157,12 @@ export function ContactFormClient() {
             aria-invalid={errors.message ? "true" : undefined}
             {...register("message")}
             className={cn(
-              "w-full rounded-lg border bg-[#FAFAF7] px-4 py-3 text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#A50016]",
-              errors.message ? "border-[#008046]" : "border-[#E8EAE5]",
+              "w-full rounded-[10px] border bg-white px-4 py-3 text-base text-[#1F1F1F] focus-visible:outline-2 focus-visible:outline-[#780107]",
+              errors.message ? "border-[#780107]" : "border-[#E7EBE7]",
             )}
           />
           {errors.message ? (
-            <p role="alert" className="mt-1 text-xs font-semibold text-[#008046]">
+            <p role="alert" className="mt-1 text-xs font-semibold text-[#780107]">
               {errors.message.message}
             </p>
           ) : null}
@@ -172,18 +171,16 @@ export function ContactFormClient() {
         {submitError ? (
           <div
             role="alert"
-            className="rounded-xl border border-[#008046]/30 bg-[#008046]/8 p-3 text-xs font-semibold text-[#008046]"
+            className="rounded-[10px] border border-[#780107]/30 bg-[#F8F9F7] p-3 text-xs font-semibold text-[#780107]"
           >
             {submitError}
           </div>
         ) : null}
 
-        <Button
+        <button
           type="submit"
-          variant="primary"
-          size="lg"
           disabled={mutation.isPending}
-          className="w-full"
+          className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-[#780107] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#5D0105] disabled:cursor-not-allowed disabled:opacity-55 sm:text-base"
         >
           {mutation.isPending ? (
             <>
@@ -196,7 +193,7 @@ export function ContactFormClient() {
               <span>বার্তা পাঠান</span>
             </>
           )}
-        </Button>
+        </button>
       </form>
     </div>
   );

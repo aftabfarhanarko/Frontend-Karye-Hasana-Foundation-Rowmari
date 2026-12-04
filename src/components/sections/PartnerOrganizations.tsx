@@ -33,10 +33,10 @@ export function PartnerOrganizations() {
                 {partner.monogram}
               </div>
               <div className="min-w-0">
-                <h3 className="text-[16px] font-semibold leading-snug text-[#202923]">
+                <h3 className="text-[16px] font-semibold leading-snug text-[#1F1F1F]">
                   {partner.name}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#6B756F]">
+                <p className="mt-1 text-xs leading-relaxed text-[#333333]">
                   {partner.shortDescription}
                 </p>
               </div>

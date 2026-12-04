@@ -15,10 +15,10 @@ export function CommunityCTA() {
           <p className="font-en text-xs font-semibold uppercase tracking-[0.14em] text-[#780107]">
             GET INVOLVED
           </p>
-          <h2 className="mt-2.5 text-[26px] font-semibold leading-[1.26] tracking-tight text-[#202923] sm:text-[34px] lg:text-[40px]">
+          <h2 className="mt-2.5 text-[26px] font-semibold leading-[1.26] tracking-tight text-[#1F1F1F] sm:text-[34px] lg:text-[40px]">
             মানবতার কল্যাণে আপনার অংশগ্রহণও গুরুত্বপূর্ণ
           </h2>
-          <p className="mt-3.5 text-[15px] leading-[1.78] text-[#6B756F] sm:text-[17px]">
+          <p className="mt-3.5 text-[15px] leading-[1.78] text-[#333333] sm:text-[17px]">
             দাতা সদস্য হতে, স্বেচ্ছাসেবক হিসেবে যোগ দিতে অথবা যেকোনো সহায়তার তথ্য জানতে
             আমাদের সাথে যোগাযোগ করুন।
           </p>

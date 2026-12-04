@@ -31,7 +31,7 @@ export default function HomePage() {
   const initialFunds = getDonationFunds();
 
   return (
-    <div className="bg-white text-[#202923]">
+    <div className="bg-white text-[#1F1F1F]">
       {/* Preserved Section 1: Hero Section */}
       <HeroSection hero={hero} />
 

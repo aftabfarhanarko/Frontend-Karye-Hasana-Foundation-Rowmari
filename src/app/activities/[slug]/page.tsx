@@ -3,9 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, HeartHandshake, MapPin, Users } from "lucide-react";
 import { getActivityBySlug, getAllActivities } from "@/lib/data";
-import { PageBreadcrumb } from "@/components/ui/PageBreadcrumb";
-import { SafeImage } from "@/components/ui/SafeImage";
-import { Button } from "@/components/ui/Button";
+import { InternalPageHeader } from "@/components/shared/InternalPageHeader";
+import { EditorialImage } from "@/components/shared/EditorialImage";
 import { formatBengaliDate, toBengaliDigits } from "@/lib/utils/format";
 import { CTASection } from "@/components/sections/CTASection";
 
@@ -23,7 +22,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const activity = getActivityBySlug(slug);
   if (!activity) {
-    return { title: "কার্যক্রম বিস্তারিত" };
+    return { title: "কর্মসূচির বিস্তারিত" };
   }
   return {
     title: activity.title,
@@ -39,6 +38,7 @@ export async function generateMetadata({
 
 export default async function ActivityDetailPage({ params }: ActivityDetailPageProps) {
   const { slug } = await params;
+  const allActivities = getAllActivities();
   const activity = getActivityBySlug(slug);
 
   if (!activity) {
@@ -49,100 +49,133 @@ export default async function ActivityDetailPage({ params }: ActivityDetailPageP
   const paragraphs = (activity.description ?? activity.shortDescription)
     .split(/\n+/)
     .filter(Boolean);
+  const related = allActivities.filter((a) => a.slug !== activity.slug).slice(0, 2);
 
   return (
-    <>
-      <section className="border-b border-[#E8EAE5] bg-[#FAFAF7] py-10 sm:py-12">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <PageBreadcrumb
-            items={[
-              { label: "চলমান কার্যক্রম", href: "/activities" },
-              { label: activity.title },
-            ]}
-          />
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            {activity.category ? (
-              <span className="rounded-md bg-[#A50016] px-3 py-1 text-xs font-bold text-white">
-                {activity.category}
-              </span>
-            ) : null}
-            <span className="rounded-md bg-[#009B55] px-3 py-1 text-xs font-bold text-white">
-              {activity.status === "ongoing" ? "চলমান" : activity.status}
+    <div className="bg-white text-[#1F1F1F]">
+      <InternalPageHeader
+        breadcrumbs={[
+          { label: "মানবিক কর্মসূচি", href: "/activities" },
+          { label: activity.title },
+        ]}
+        eyebrow={activity.category ?? "PROGRAM DETAILS"}
+        title={activity.title}
+        description={activity.shortDescription}
+        meta={
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#333333] sm:text-sm">
+            <span className="rounded-md border border-[#028D47]/25 bg-[#F8F9F7] px-2.5 py-0.5 text-xs font-semibold text-[#028D47]">
+              {activity.status === "ongoing" ? "চলমান কর্মসূচি" : activity.status}
             </span>
-          </div>
-          <h1 className="mt-3 text-2xl font-extrabold leading-snug text-[#334155] sm:text-4xl">
-            {activity.title}
-          </h1>
-          <div className="mt-4 flex flex-wrap gap-5 text-xs text-[#64748B] sm:text-sm">
             {activity.location ? (
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-[#A50016]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[#780107]" aria-hidden="true" />
                 {activity.location}
               </span>
             ) : null}
             {activity.beneficiaryCount ? (
               <span className="inline-flex items-center gap-1.5">
-                <Users className="h-4 w-4 text-[#009B55]" aria-hidden="true" />
+                <Users className="h-4 w-4 text-[#028D47]" aria-hidden="true" />
                 {toBengaliDigits(activity.beneficiaryCount)}+ উপকারভোগী
               </span>
             ) : null}
             {formattedDate ? (
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-4 w-4 text-[#009B55]" aria-hidden="true" />
+                <Calendar className="h-4 w-4 text-[#028D47]" aria-hidden="true" />
                 শুরু: {formattedDate}
               </span>
             ) : null}
           </div>
-        </div>
-      </section>
+        }
+      />
 
-      <article className="py-10 sm:py-14">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden rounded-2xl border border-[#E8EAE5] bg-white shadow-sm">
-            <div className="relative aspect-[16/9] w-full bg-[#FAFAF7]">
-              <SafeImage
-                src={activity.coverImageUrl}
-                alt={activity.title}
-                fill
-                preload
-                loading="eager"
-                sizes="(max-width: 1024px) 100vw, 1024px"
-                className="object-cover"
-              />
-            </div>
+      <article className="border-b border-[#E7EBE7] bg-white py-10 sm:py-14">
+        <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
+          <EditorialImage
+            src={activity.coverImageUrl}
+            alt={activity.title}
+            aspectClass="aspect-[16/9]"
+            sizes="(max-width: 1024px) 100vw, 896px"
+          />
 
-            <div className="p-6 sm:p-10">
-              <p className="text-base font-semibold leading-relaxed text-[#334155] sm:text-lg">
-                {activity.shortDescription}
-              </p>
-
-              <div className="mt-6 space-y-4 text-sm leading-relaxed text-[#334155] sm:text-base">
+          <div className="mt-8 space-y-6">
+            <div>
+              <h2 className="text-[20px] font-semibold text-[#1F1F1F]">
+                কর্মসূচির বিবরণ ও বাস্তবায়ন প্রক্রিয়া
+              </h2>
+              <div className="mt-3 space-y-4 text-[15.5px] leading-[1.82] text-[#333333]">
                 {paragraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
               </div>
+            </div>
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#E8EAE5] pt-6">
-                <Button asChild variant="outline" size="md">
-                  <Link href="/activities">
-                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                    <span>সকল কার্যক্রমে ফিরুন</span>
-                  </Link>
-                </Button>
-
-                <Button asChild variant="primary" size="md">
-                  <Link href={activity.fundId ? `/donate?fund=${activity.fundId}` : "/donate"}>
-                    <HeartHandshake className="h-4 w-4" aria-hidden="true" />
-                    <span>এই কার্যক্রমে অনুদান দিন</span>
-                  </Link>
-                </Button>
+            <div className="grid grid-cols-1 gap-5 border-y border-[#E7EBE7] py-6 sm:grid-cols-2">
+              <div>
+                <h3 className="text-base font-semibold text-[#1F1F1F]">
+                  কারা উপকৃত হচ্ছেন
+                </h3>
+                <p className="mt-1.5 text-[14.5px] leading-[1.7] text-[#333333]">
+                  রৌমারী ও ব্রহ্মপুত্র চরাঞ্চলের স্থানীয় স্বেচ্ছাসেবকদের মাধ্যমে যাচাইকৃত
+                  অসচ্ছল পরিবার ও শিক্ষার্থীবৃন্দ।
+                </p>
+              </div>
+              <div>
+                <h3 className="text-base font-semibold text-[#1F1F1F]">
+                  তদারকি ও জবাবদিহিতা
+                </h3>
+                <p className="mt-1.5 text-[14.5px] leading-[1.7] text-[#333333]">
+                  কার্যনির্বাহী পরিষদের প্রত্যক্ষ পর্যবেক্ষণ এবং নির্ধারিত তহবিল খতিয়ানের
+                  মাধ্যমে স্বচ্ছ বিতরণ নিশ্চিত করা হয়।
+                </p>
               </div>
             </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <Link
+                href="/activities"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-[#E7EBE7] bg-white px-4 py-2 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F9F7]"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                <span>সকল কর্মসূচিতে ফিরুন</span>
+              </Link>
+
+              <Link
+                href={activity.fundId ? `/donate?fund=${activity.fundId}` : "/donate"}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#780107] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5D0105]"
+              >
+                <HeartHandshake className="h-4 w-4" aria-hidden="true" />
+                <span>এই কর্মসূচিতে অনুদান দিন</span>
+              </Link>
+            </div>
           </div>
+
+          {related.length > 0 ? (
+            <div className="mt-12 border-t border-[#E7EBE7] pt-8">
+              <h2 className="text-[19px] font-semibold text-[#1F1F1F]">
+                অন্যান্য চলমান কর্মসূচি
+              </h2>
+              <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                {related.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={`/activities/${item.slug}`}
+                    className="rounded-[12px] border border-[#E7EBE7] p-4 transition-colors hover:border-[#780107]/40"
+                  >
+                    <p className="text-xs font-semibold text-[#780107]">
+                      {item.category ?? "কর্মসূচি"}
+                    </p>
+                    <h3 className="mt-1 text-base font-semibold text-[#1F1F1F]">
+                      {item.title}
+                    </h3>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </div>
       </article>
 
       <CTASection />
-    </>
+    </div>
   );
 }

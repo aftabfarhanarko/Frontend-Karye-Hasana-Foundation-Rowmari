@@ -19,7 +19,7 @@ const ICON_MAP = {
 function getToneClasses(tone: FinancialMetricMock["tone"]) {
   if (tone === "primary") return "text-[#780107]";
   if (tone === "accent") return "text-[#028D47]";
-  return "text-[#202923]";
+  return "text-[#1F1F1F]";
 }
 
 export function FinancialTransparency() {
@@ -65,7 +65,7 @@ export function FinancialTransparency() {
                 )}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold leading-snug text-[#6B756F] sm:text-[13.5px]">
+                  <span className="text-xs font-semibold leading-snug text-[#333333] sm:text-[13.5px]">
                     {metric.label}
                   </span>
                   <Icon
@@ -86,13 +86,13 @@ export function FinancialTransparency() {
                   />
                 </p>
 
-                <p className="mt-1.5 text-xs text-[#6B756F]">{metric.supportingText}</p>
+                <p className="mt-1.5 text-xs text-[#333333]">{metric.supportingText}</p>
               </div>
             );
           })}
         </div>
 
-        <p className="mt-3.5 text-xs text-[#6B756F]">{DEMO_FINANCIAL_HEADER.footnote}</p>
+        <p className="mt-3.5 text-xs text-[#333333]">{DEMO_FINANCIAL_HEADER.footnote}</p>
       </div>
     </section>
   );

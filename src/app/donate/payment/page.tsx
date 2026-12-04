@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { getDonationFunds } from "@/lib/data";
-import { PageBreadcrumb } from "@/components/ui/PageBreadcrumb";
+import { InternalPageHeader } from "@/components/shared/InternalPageHeader";
 import { PaymentWorkflowClient } from "@/components/donation/PaymentWorkflowClient";
 
 export const metadata: Metadata = {
   title: "পেমেন্ট নির্দেশনা ও তথ্য জমা",
   description:
-    "বিকাশ, নগদ, রকেট বা ব্যাংক ট্রান্সফারের মাধ্যমে ম্যানুয়াল অনুদান পাঠান এবং ট্রানজেকশন আইডি জমা দিন।",
+    "বিকাশ, নগদ, রকেট বা ব্যাংক ট্রান্সফারের মাধ্যমে অনুদান নির্দেশনা ও রেফারেন্স যাচাই (ডেমোনস্ট্রেশন মোড)।",
   robots: { index: false, follow: false },
 };
 
@@ -14,29 +14,22 @@ export default function DonatePaymentPage() {
   const initialFunds = getDonationFunds();
 
   return (
-    <>
-      <section className="border-b border-[#E8EAE5] bg-[#FAFAF7] py-9 sm:py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <PageBreadcrumb
-            items={[
-              { label: "অনুদান", href: "/donate" },
-              { label: "পেমেন্ট নির্দেশনা" },
-            ]}
-          />
-          <h1 className="mt-4 text-2xl font-extrabold text-[#009B55] sm:text-3xl">
-            পেমেন্ট নির্দেশনা ও অনুদান নিশ্চিতকরণ
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#64748B] sm:text-base">
-            আপনার পছন্দের পেমেন্ট মাধ্যম নির্বাচন করে নির্ধারিত নম্বরে টাকা পাঠান এবং নিচের ফর্মে ট্রানজেকশন আইডি জমা দিন।
-          </p>
-        </div>
-      </section>
+    <div className="bg-white text-[#1F1F1F]">
+      <InternalPageHeader
+        breadcrumbs={[
+          { label: "অনুদান প্রদান", href: "/donate" },
+          { label: "পেমেন্ট নির্দেশনা" },
+        ]}
+        eyebrow="STEP 2 OF 3 — PAYMENT INSTRUCTIONS"
+        title="পেমেন্ট নির্দেশনা ও অনুদান নিশ্চিতকরণ"
+        description="আপনার পছন্দের পেমেন্ট মাধ্যম নির্বাচন করে নির্ধারিত নম্বরের তথ্য দেখুন এবং ট্রানজেকশন রেফারেন্স জমা দিন (লোকাল ডেমোনস্ট্রেশন মোড)।"
+      />
 
-      <section className="py-10 sm:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-white py-10 sm:py-14">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-6 lg:px-8">
           <PaymentWorkflowClient initialFunds={initialFunds} />
         </div>
       </section>
-    </>
+    </div>
   );
 }

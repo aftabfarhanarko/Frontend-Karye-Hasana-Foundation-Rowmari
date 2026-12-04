@@ -46,10 +46,10 @@ export function ActiveCampaigns() {
                 <span className="inline-block text-xs font-semibold text-[#780107]">
                   {featured.category}
                 </span>
-                <h3 className="text-[20px] font-semibold leading-[1.35] text-[#202923] sm:text-[24px]">
+                <h3 className="text-[20px] font-semibold leading-[1.35] text-[#1F1F1F] sm:text-[24px]">
                   {featured.title}
                 </h3>
-                <p className="text-[15px] leading-[1.75] text-[#6B756F]">
+                <p className="text-[15px] leading-[1.75] text-[#333333]">
                   {featured.summary}
                 </p>
               </div>
@@ -100,10 +100,10 @@ export function ActiveCampaigns() {
                     <span className="inline-block text-xs font-semibold text-[#780107]">
                       {campaign.category}
                     </span>
-                    <h3 className="text-[17px] font-semibold leading-[1.35] text-[#202923]">
+                    <h3 className="text-[17px] font-semibold leading-[1.35] text-[#1F1F1F]">
                       {campaign.title}
                     </h3>
-                    <p className="line-clamp-2 text-[14px] leading-[1.65] text-[#6B756F]">
+                    <p className="line-clamp-2 text-[14px] leading-[1.65] text-[#333333]">
                       {campaign.summary}
                     </p>
                   </div>

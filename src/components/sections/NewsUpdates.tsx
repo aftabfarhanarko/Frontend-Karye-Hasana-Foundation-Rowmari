@@ -53,7 +53,7 @@ export function NewsUpdates() {
                     "min-h-[38px] cursor-pointer rounded-[10px] border px-3.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm",
                     isActive
                       ? "border-[#780107] bg-[#780107] text-white"
-                      : "border-[#E8ECE8] bg-white text-[#6B756F] hover:border-[#780107]/50 hover:text-[#202923]",
+                      : "border-[#E8ECE8] bg-white text-[#333333] hover:border-[#780107]/50 hover:text-[#1F1F1F]",
                   )}
                 >
                   {cat}
@@ -83,17 +83,17 @@ export function NewsUpdates() {
                   <span className="font-semibold text-[#780107]">
                     {featured.category}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[#6B756F]">
+                  <span className="inline-flex items-center gap-1 text-[#333333]">
                     <Calendar className="h-3.5 w-3.5 text-[#028D47]" aria-hidden="true" />
                     {featured.dateLabel}
                   </span>
                 </div>
 
-                <h3 className="text-[20px] font-semibold leading-[1.35] text-[#202923] transition-colors group-hover:text-[#780107] sm:text-[24px]">
+                <h3 className="text-[20px] font-semibold leading-[1.35] text-[#1F1F1F] transition-colors group-hover:text-[#780107] sm:text-[24px]">
                   <Link href={featured.href}>{featured.headline}</Link>
                 </h3>
 
-                <p className="text-[15px] leading-[1.75] text-[#6B756F]">
+                <p className="text-[15px] leading-[1.75] text-[#333333]">
                   {featured.summary}
                 </p>
 
@@ -124,17 +124,17 @@ export function NewsUpdates() {
                     <span className="font-semibold text-[#780107]">
                       {article.category}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[#6B756F]">
+                    <span className="inline-flex items-center gap-1 text-[#333333]">
                       <Calendar className="h-3.5 w-3.5 text-[#028D47]" aria-hidden="true" />
                       {article.dateLabel}
                     </span>
                   </div>
 
-                  <h3 className="mt-2.5 text-[18px] font-semibold leading-[1.38] text-[#202923] hover:text-[#780107]">
+                  <h3 className="mt-2.5 text-[18px] font-semibold leading-[1.38] text-[#1F1F1F] hover:text-[#780107]">
                     <Link href={article.href}>{article.headline}</Link>
                   </h3>
 
-                  <p className="mt-2 text-[14.5px] leading-[1.7] text-[#6B756F]">
+                  <p className="mt-2 text-[14.5px] leading-[1.7] text-[#333333]">
                     {article.summary}
                   </p>
 

@@ -76,17 +76,17 @@ export function ExecutiveCommittee() {
                 >
                   {member.role}
                 </span>
-                <h3 className="mt-1 text-[20px] font-semibold leading-snug text-[#202923]">
+                <h3 className="mt-1 text-[20px] font-semibold leading-snug text-[#1F1F1F]">
                   {member.fullName}
                 </h3>
-                <p className="mt-0.5 text-xs text-[#6B756F]">{member.department}</p>
+                <p className="mt-0.5 text-xs text-[#333333]">{member.department}</p>
 
-                <p className="mt-3 flex-1 text-[14.5px] leading-[1.7] text-[#6B756F]">
+                <p className="mt-3 flex-1 text-[14.5px] leading-[1.7] text-[#333333]">
                   {member.shortBio}
                 </p>
 
                 <div className="mt-4 flex items-center justify-between border-t border-[#E8ECE8] pt-3">
-                  <span className="text-xs text-[#6B756F]">{member.tenure}</span>
+                  <span className="text-xs text-[#333333]">{member.tenure}</span>
                   <button
                     type="button"
                     onClick={() => setSelectedMember(member)}
@@ -108,7 +108,7 @@ export function ExecutiveCommittee() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="committee-dialog-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#202923]/40 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F1F1F]/40 p-4 backdrop-blur-[2px]"
           onClick={() => setSelectedMember(null)}
         >
           <div
@@ -122,11 +122,11 @@ export function ExecutiveCommittee() {
                 </p>
                 <h3
                   id="committee-dialog-title"
-                  className="mt-1 text-[22px] font-semibold text-[#202923]"
+                  className="mt-1 text-[22px] font-semibold text-[#1F1F1F]"
                 >
                   {selectedMember.fullName}
                 </h3>
-                <p className="mt-0.5 text-xs text-[#6B756F]">
+                <p className="mt-0.5 text-xs text-[#333333]">
                   {selectedMember.department}
                 </p>
               </div>
@@ -134,17 +134,17 @@ export function ExecutiveCommittee() {
                 type="button"
                 onClick={() => setSelectedMember(null)}
                 aria-label="বন্ধ করুন"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] border border-[#E8ECE8] text-[#202923] hover:border-[#780107] hover:text-[#780107]"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] border border-[#E8ECE8] text-[#1F1F1F] hover:border-[#780107] hover:text-[#780107]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
             <div className="mt-4 space-y-3">
-              <p className="text-[15px] leading-[1.78] text-[#6B756F]">
+              <p className="text-[15px] leading-[1.78] text-[#333333]">
                 {selectedMember.fullBio}
               </p>
-              <p className="text-xs font-medium text-[#6B756F]">
+              <p className="text-xs font-medium text-[#333333]">
                 দায়িত্বকাল: {selectedMember.tenure}
               </p>
             </div>

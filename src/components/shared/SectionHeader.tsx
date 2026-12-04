@@ -12,7 +12,7 @@ interface SectionHeaderProps {
  * Editorial section header matching KJFR minimal typography hierarchy:
  * - Uppercase English label in logo emerald green (#028D47)
  * - Bengali heading at 26px–40px with restrained weight 600
- * - Muted readable description in #6B756F
+ * - Muted readable description in #333333
  */
 export function SectionHeader({
   label,
@@ -34,11 +34,11 @@ export function SectionHeader({
       <p className="font-en text-xs font-semibold uppercase tracking-[0.14em] text-[#780107]">
         {label}
       </p>
-      <h2 className="text-[26px] font-semibold leading-[1.26] tracking-tight text-[#202923] sm:text-[34px] lg:text-[38px]">
+      <h2 className="text-[26px] font-semibold leading-[1.26] tracking-tight text-[#1F1F1F] sm:text-[34px] lg:text-[38px]">
         {heading}
       </h2>
       {subtitle ? (
-        <p className="text-[15px] leading-[1.75] text-[#6B756F] sm:text-[16.5px]">
+        <p className="text-[15px] leading-[1.75] text-[#333333] sm:text-[16.5px]">
           {subtitle}
         </p>
       ) : null}

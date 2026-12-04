@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
-import { CheckCircle2, HeartHandshake, ShieldCheck } from "lucide-react";
 import { getDonationFunds } from "@/lib/data";
-import { PageBreadcrumb } from "@/components/ui/PageBreadcrumb";
+import { InternalPageHeader } from "@/components/shared/InternalPageHeader";
+import { SectionHeader } from "@/components/shared/SectionHeader";
 import { DonationForm } from "@/components/donation/DonationForm";
 import { SafeImage } from "@/components/ui/SafeImage";
+import { FaqAccordionClient } from "@/components/shared/FaqAccordionClient";
 import { formatBdt } from "@/lib/utils/format";
 
 export const metadata: Metadata = {
-  title: "অনুদান প্রদান করুন",
+  title: "অনুদান প্রদান",
   description:
-    "কর্যে হাসানা ফাউন্ডেশন রৌমারীর সক্রিয় অনুদান তহবিলে বিকাশ, নগদ, রকেট বা ব্যাংক ট্রান্সফারের মাধ্যমে অনুদান প্রদান করুন।",
+    "কর্যে হাসানা ফাউন্ডেশন রৌমারীর সক্রিয় মানবিক অনুদান তহবিলে (ফান্ড ক) অনুদান প্রদান করুন।",
   alternates: { canonical: "/donate" },
 };
+
+const DONATION_PURPOSES = [
+  "খাদ্য সহায়তা",
+  "চিকিৎসা সহায়তা",
+  "শীতবস্ত্র বিতরণ",
+  "শিক্ষা সহায়তা ও বৃত্তি",
+  "জরুরি দুর্যোগ ত্রাণ",
+] as const;
 
 interface DonatePageProps {
   searchParams: Promise<{ fund?: string }>;
@@ -26,29 +35,19 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
     : undefined;
 
   return (
-    <>
-      <section className="border-b border-[#E8EAE5] bg-[#FAFAF7] py-10 sm:py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <PageBreadcrumb items={[{ label: "অনুদান" }]} />
-          <div className="mt-4 max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-[#009B55]/10 px-3.5 py-1 text-xs font-semibold text-[#009B55]">
-              <HeartHandshake className="h-3.5 w-3.5 text-[#A50016]" aria-hidden="true" />
-              ধাপ ১ / ৩ — তহবিল ও পরিমাণ নির্বাচন
-            </span>
-            <h1 className="mt-3 text-3xl font-extrabold leading-tight text-[#009B55] sm:text-4xl">
-              মানবতার কল্যাণে আপনার অনুদান দিন
-            </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#64748B] sm:text-base">
-              নিচের ফর্ম থেকে আপনার পছন্দের অনুদান তহবিল, মোবাইল নম্বর ও পরিমাণ নির্বাচন করে পরবর্তী পেমেন্ট নির্দেশনা ধাপে যান।
-            </p>
-          </div>
-        </div>
-      </section>
+    <div className="bg-white text-[#1F1F1F]">
+      <InternalPageHeader
+        breadcrumbs={[{ label: "অনুদান প্রদান" }]}
+        eyebrow="PERMANENT HUMANITARIAN DONATION (FUND A)"
+        title="অনুদান প্রদান"
+        description="ফান্ড ক (স্থায়ী মানবিক অনুদান) থেকে সরাসরি খাদ্য, চিকিৎসা, শীতবস্ত্র, শিক্ষা ও জরুরি ত্রাণ সহায়তা পৌঁছে দেওয়া হয় — এটি ফেরতযোগ্য কর্জ মূলধন থেকে সম্পূর্ণ পৃথক।"
+      />
 
-      <section className="py-10 sm:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Donation Form + Active Humanitarian Funds List */}
+      <section className="border-b border-[#E7EBE7] bg-white py-10 sm:py-14">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            {/* Donation Form Column */}
+            {/* Preserved Donation Form Component */}
             <div className="lg:col-span-6">
               <DonationForm
                 initialFunds={funds}
@@ -57,24 +56,34 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
               />
             </div>
 
-            {/* Active Funds Overview */}
-            <div className="space-y-5 lg:col-span-6">
+            {/* Fund A Explanation & Editorial List */}
+            <div className="space-y-6 lg:col-span-6">
               <div>
-                <h2 className="text-xl font-extrabold text-[#334155] sm:text-2xl">
-                  সক্রিয় অনুদান তহবিলসমূহ
-                </h2>
-                <p className="mt-1.5 text-sm text-[#64748B]">
-                  প্রতিটি তহবিল যাচাইকৃত প্রকল্প ও সরাসরি উপকারভোগী সহায়তায় ব্যয় করা হয়।
+                <p className="font-en text-xs font-semibold uppercase tracking-[0.14em] text-[#780107]">
+                  HUMANITARIAN PURPOSES
                 </p>
+                <h2 className="mt-1.5 text-[22px] font-semibold text-[#1F1F1F] sm:text-[26px]">
+                  আপনার স্থায়ী অনুদান কোথায় ব্যয় হয়
+                </h2>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {DONATION_PURPOSES.map((purpose) => (
+                    <span
+                      key={purpose}
+                      className="rounded-md border border-[#E7EBE7] bg-[#F8F9F7] px-3 py-1 text-xs font-semibold text-[#1F1F1F]"
+                    >
+                      {purpose}
+                    </span>
+                  ))}
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-4">
+              <div className="divide-y divide-[#E7EBE7] border-t border-[#E7EBE7]">
                 {funds.map((fund) => (
                   <article
                     key={fund.id}
-                    className="flex flex-col gap-4 rounded-2xl border border-[#E8EAE5] bg-white p-4 shadow-xs sm:flex-row sm:items-center"
+                    className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center"
                   >
-                    <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl bg-[#FAFAF7] sm:h-24 sm:w-32">
+                    <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[10px] border border-[#E7EBE7] bg-[#F8F9F7] sm:h-22 sm:w-32">
                       <SafeImage
                         src={fund.imageUrl}
                         alt={fund.title}
@@ -84,16 +93,17 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-base font-bold text-[#334155]">{fund.title}</h3>
+                      <h3 className="text-[16px] font-semibold text-[#1F1F1F]">
+                        {fund.title}
+                      </h3>
                       {fund.shortDescription ? (
-                        <p className="mt-1 text-xs leading-relaxed text-[#64748B] sm:text-sm">
+                        <p className="mt-1 text-xs leading-relaxed text-[#333333] sm:text-sm">
                           {fund.shortDescription}
                         </p>
                       ) : null}
                       {fund.minAmount ? (
-                        <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#008046]">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-[#A50016]" aria-hidden="true" />
-                          সর্বনিম্ন অনুদান: {formatBdt(fund.minAmount)}
+                        <p className="mt-1.5 text-xs font-semibold text-[#780107]">
+                          ন্যূনতম প্রদর্শিত অংক: {formatBdt(fund.minAmount)}
                         </p>
                       ) : null}
                     </div>
@@ -101,19 +111,28 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
                 ))}
               </div>
 
-              <div className="flex items-start gap-3 rounded-2xl border border-[#A50016]/20 bg-[#A50016]/[0.06] p-4 text-sm text-[#334155]">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#A50016]" aria-hidden="true" />
-                <div>
-                  <p className="font-bold">স্বচ্ছ ম্যানুয়াল যাচাইকরণ প্রক্রিয়া</p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#64748B] sm:text-sm">
-                    কোনো থার্ড-পার্টি পেমেন্ট গেটওয়ে চার্জ ছাড়াই সরাসরি বিকাশ, নগদ, রকেট বা ব্যাংক ট্রান্সফারের মাধ্যমে অনুদান পাঠাতে পারবেন। আপনার Transaction ID জমা দেওয়ার পর ফাউন্ডেশনের প্রশাসনিক টিম তা যাচাই করে অনুমোদন করবে।
-                  </p>
-                </div>
+              <div className="border-t border-[#E7EBE7] pt-4 text-xs leading-relaxed text-[#333333] sm:text-sm">
+                <span className="font-semibold text-[#028D47]">গুরুত্বপূর্ণ তথ্য:</span>{" "}
+                স্থায়ী মানবিক অনুদান (ফান্ড ক) কখনো ফেরতযোগ্য কর্জ মূলধনের (ফান্ড খ)
+                সাথে মেশানো হয় না। কর্জে হাসানা তহবিল সম্পর্কে জানতে কর্জে হাসানা পাতা দেখুন।
               </div>
             </div>
           </div>
         </div>
       </section>
-    </>
+
+      {/* Donation FAQ */}
+      <section className="bg-white py-10 sm:py-14">
+        <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
+          <SectionHeader
+            label="FREQUENTLY ASKED QUESTIONS"
+            heading="অনুদান সংক্রান্ত সাধারণ জিজ্ঞাসা"
+          />
+          <div className="mt-6">
+            <FaqAccordionClient />
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

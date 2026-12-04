@@ -2,7 +2,7 @@ import { SafeImage } from "@/components/ui/SafeImage";
 import { cn } from "@/lib/utils/cn";
 
 interface EditorialImageProps {
-  src: string;
+  src?: string | null;
   alt: string;
   aspectClass?: string;
   sizes?: string;
@@ -29,7 +29,7 @@ export function EditorialImage({
       )}
     >
       <SafeImage
-        src={src}
+        src={src ?? fallbackSrc}
         fallbackSrc={fallbackSrc}
         alt={alt}
         fill
