@@ -7,7 +7,6 @@ import {
   getFeaturedStories,
   getFundraisingCampaigns,
   getHeroData,
-  getImpactStatistics,
   getLatestNews,
   getOngoingActivities,
   getPartners,
@@ -16,7 +15,7 @@ import {
 import { SITE_BRAND } from "@/constants/site";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { HomepageDonationSection } from "@/components/sections/HomepageDonationSection";
-import { ImpactStatistics } from "@/components/sections/ImpactStatistics";
+import { FinancialSnapshot } from "@/components/sections/ImpactStatistics";
 import { DonationImpactSection } from "@/components/sections/DonationImpactSection";
 import { FoundationIntroSection } from "@/components/sections/FoundationIntroSection";
 import { OngoingActivitiesSection } from "@/components/sections/OngoingActivitiesSection";
@@ -42,7 +41,6 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const hero = getHeroData();
   const initialFunds = getDonationFunds();
-  const stats = getImpactStatistics();
   const featuredStories = getFeaturedStories(4);
   const ongoingActivities = getOngoingActivities();
   const campaigns = getFundraisingCampaigns();
@@ -61,8 +59,8 @@ export default function HomePage() {
       {/* 2. Quick Donation Form Card (Warm Gold, directly matching reference screenshot) */}
       <HomepageDonationSection initialFunds={initialFunds} />
 
-      {/* 3. Organization Impact Statistics (Burgundy Banner + 4 Stat Cards) */}
-      <ImpactStatistics stats={stats} />
+      {/* 3. Financial Snapshot Banner + 4 Summary Cards */}
+      <FinancialSnapshot />
 
       {/* 4. Beneficiary Change Cards (Overlapping Avatars + Impact Amounts) */}
       <DonationImpactSection stories={featuredStories} />
