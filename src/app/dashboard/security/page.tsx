@@ -1,16 +1,20 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ShieldCheck, Trash2 } from "lucide-react";
+import { Activity, MonitorSmartphone, ShieldCheck, Trash2 } from "lucide-react";
 import {
   ConfirmationDialog,
+  DangerButton,
+  DataTable,
   EmptyState,
   ErrorState,
   LoadingSkeleton,
   PageHeader,
   PaginationBar,
   SearchInput,
+  StatCard,
   StatusBadge,
+  TableToolbar,
 } from "@/components/dashboard/AdminUi";
 import type { AdminSession } from "@/lib/api/admin";
 import {
@@ -19,7 +23,7 @@ import {
   useRevokeAdminSessionMutation,
 } from "@/store/redux/kjfrApi";
 import { useAdminStore } from "@/store/use-admin-store";
-import { formatBengaliDate } from "@/lib/utils/format";
+import { formatBengaliDate, toBengaliDigits } from "@/lib/utils/format";
 
 const PAGE_SIZE = 10;
 
@@ -42,6 +46,8 @@ export default function DashboardSecurityPage() {
   const [revokeTarget, setRevokeTarget] = useState<AdminSession | null>(null);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
+
+  const totalLogs = auditRes?.items?.length ?? 0;
 
   const filteredLogs = useMemo(() => {
     const items = auditRes?.items ?? [];
@@ -83,13 +89,38 @@ export default function DashboardSecurityPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        breadcrumb={[{ label: "সিকিউরিটি ও অডিট লগ" }]}
         title="সিকিউরিটি ও অডিট লগ"
-        description="সক্রিয় অ্যাডমিন সেশন এবং সিস্টেমের নিরাপত্তা অডিট লগ পর্যবেক্ষণ করুন।"
+        description="সক্রিয় অ্যাডমিন সেশন এবং গুরুত্বপূর্ণ সিস্টেম কার্যক্রমের নিরাপত্তা লগ পর্যবেক্ষণ করুন।"
       />
 
-      <section className="rounded-2xl border border-[#E8EAE5] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)]">
-        <h2 className="mb-4 flex items-center gap-2 text-base font-bold text-[#334155]">
-          <ShieldCheck className="h-5 w-5 text-[#009B55]" />
+      {/* Security Summary */}
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+        <StatCard
+          label="সক্রিয় অ্যাডমিন সেশন"
+          value={toBengaliDigits(sessions.length)}
+          icon={<MonitorSmartphone className="h-4.5 w-4.5" />}
+          tone="green"
+        />
+        <StatCard
+          label="অডিট লগ এন্ট্রি"
+          value={toBengaliDigits(totalLogs)}
+          icon={<Activity className="h-4.5 w-4.5" />}
+          tone="neutral"
+        />
+        <StatCard
+          label="নিরাপত্তা নীতি"
+          value="CSRF + HttpOnly"
+          sublabel="সেশন সুরক্ষিত"
+          icon={<ShieldCheck className="h-4.5 w-4.5" />}
+          tone="red"
+        />
+      </div>
+
+      {/* Active Sessions */}
+      <section className="rounded-[12px] border border-[#E8ECE8] bg-white p-5">
+        <h2 className="mb-4 flex items-center gap-2 border-b border-[#E8ECE8] pb-3 text-[15px] font-semibold text-[#202923]">
+          <ShieldCheck className="h-4.5 w-4.5 text-[#028D47]" />
           <span>সক্রিয় সেশনসমূহ</span>
         </h2>
 
@@ -103,33 +134,33 @@ export default function DashboardSecurityPage() {
         ) : sessions.length === 0 ? (
           <EmptyState title="কোনো সক্রিয় সেশন নেই" description="বর্তমানে কোনো সেশন পাওয়া যায়নি।" />
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {sessions.map((s) => (
               <div
                 key={s.id}
-                className="flex flex-col justify-between gap-3 rounded-xl border border-[#E8EAE5] bg-[#FAFAF7] p-3.5 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-3 rounded-[10px] border border-[#E8ECE8] bg-[#F8F9F7] p-3.5 sm:flex-row sm:items-center"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate text-xs font-bold text-[#334155]">
+                    <p className="truncate text-[13px] font-semibold text-[#202923]">
                       {s.userAgent || "Unknown Device"}
                     </p>
-                    {s.isCurrent ? <StatusBadge label="Current" variant="success" /> : null}
+                    {s.isCurrent ? <StatusBadge label="Current Session" variant="success" /> : null}
                   </div>
-                  <p className="mt-1 text-xs text-[#64748B]">
+                  <p className="mt-1 text-[12px] text-[#69736D]">
                     IP: {s.ipAddress || "Unknown"} • তৈরি: {formatBengaliDate(s.createdAt)}
                   </p>
                 </div>
 
                 {!s.isCurrent ? (
-                  <button
+                  <DangerButton
                     type="button"
                     onClick={() => setRevokeTarget(s)}
-                    className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#A50016]/25 bg-white px-3 py-1.5 text-xs font-semibold text-[#A50016] hover:bg-[#A50016]/5 cursor-pointer"
+                    className="min-h-[36px] shrink-0 px-3 py-1.5 text-[12px]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
-                    <span>Revoke</span>
-                  </button>
+                    <span>বাতিল (Revoke)</span>
+                  </DangerButton>
                 ) : null}
               </div>
             ))}
@@ -137,18 +168,23 @@ export default function DashboardSecurityPage() {
         )}
       </section>
 
-      <section className="rounded-2xl border border-[#E8EAE5] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)]">
-        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="text-base font-bold text-[#334155]">সাম্প্রতিক অডিট লগ</h2>
-          <SearchInput
-            value={search}
-            onChange={(v) => {
-              setSearch(v);
-              setPage(1);
-            }}
-            placeholder="Action, Resource বা IP খুঁজুন..."
-          />
-        </div>
+      {/* Audit Logs */}
+      <section className="space-y-3.5">
+        <TableToolbar
+          search={
+            <SearchInput
+              value={search}
+              onChange={(v) => {
+                setSearch(v);
+                setPage(1);
+              }}
+              placeholder="Action, Module বা IP খুঁজুন..."
+            />
+          }
+          actions={
+            <span className="text-[12px] font-medium text-[#69736D]">সাম্প্রতিক অডিট লগসমূহ</span>
+          }
+        />
 
         {logsLoading ? (
           <LoadingSkeleton rows={5} />
@@ -165,10 +201,10 @@ export default function DashboardSecurityPage() {
               {paginatedLogs.map((log) => (
                 <div
                   key={log.id}
-                  className="rounded-xl border border-[#E8EAE5] bg-[#FAFAF7] p-3 text-xs"
+                  className="rounded-[12px] border border-[#E8ECE8] bg-white p-3.5 text-[12px]"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate font-mono font-bold text-[#334155]">
+                    <span className="truncate font-mono font-semibold text-[#202923]">
                       {log.action}
                     </span>
                     <StatusBadge
@@ -176,47 +212,58 @@ export default function DashboardSecurityPage() {
                       variant={log.status === "SUCCESS" ? "success" : "danger"}
                     />
                   </div>
-                  <p className="mt-1 text-[#64748B]">
+                  <p className="mt-1 text-[#69736D]">
                     {log.resourceType || "—"} • IP: {log.ipAddress || "—"}
                   </p>
-                  <p className="mt-0.5 text-[#64748B]">{formatBengaliDate(log.createdAt)}</p>
+                  <p className="mt-0.5 text-[#929A94]">{formatBengaliDate(log.createdAt)}</p>
                 </div>
               ))}
             </div>
 
-            <div className="hidden overflow-x-auto md:block">
-              <table className="w-full text-left text-xs">
+            <div className="hidden md:block">
+              <DataTable minWidth="min-w-[680px]">
                 <thead>
-                  <tr className="border-b border-[#E8EAE5] text-[#64748B]">
-                    <th className="py-2.5 pr-4 font-semibold">Action</th>
-                    <th className="py-2.5 pr-4 font-semibold">Resource</th>
-                    <th className="py-2.5 pr-4 font-semibold">Status</th>
-                    <th className="py-2.5 pr-4 font-semibold">IP</th>
-                    <th className="py-2.5 font-semibold">Time</th>
+                  <tr className="border-b border-[#E8ECE8] bg-[#F7F8F6] text-[12px] font-semibold text-[#69736D]">
+                    <th className="px-4 py-3">অ্যাকশন</th>
+                    <th className="px-4 py-3">মডিউল / রিসোর্স</th>
+                    <th className="px-4 py-3">ফলাফল</th>
+                    <th className="px-4 py-3">IP ঠিকানা</th>
+                    <th className="px-4 py-3">সময়</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E8EAE5]/70">
+                <tbody className="divide-y divide-[#E8ECE8]">
                   {paginatedLogs.map((log) => (
-                    <tr key={log.id} className="hover:bg-[#FAFAF7]/60">
-                      <td className="py-3 pr-4 font-mono font-semibold text-[#334155]">
+                    <tr key={log.id} className="transition-colors hover:bg-[#F5F7F4]">
+                      <td className="px-4 py-3 font-mono text-[12.5px] font-semibold text-[#202923]">
                         {log.action}
                       </td>
-                      <td className="py-3 pr-4 text-[#64748B]">{log.resourceType || "—"}</td>
-                      <td className="py-3 pr-4">
+                      <td className="px-4 py-3 text-[12.5px] text-[#69736D]">
+                        {log.resourceType || "—"}
+                      </td>
+                      <td className="px-4 py-3">
                         <StatusBadge
                           label={log.status}
                           variant={log.status === "SUCCESS" ? "success" : "danger"}
                         />
                       </td>
-                      <td className="py-3 pr-4 text-[#64748B]">{log.ipAddress || "—"}</td>
-                      <td className="py-3 text-[#64748B]">{formatBengaliDate(log.createdAt)}</td>
+                      <td className="px-4 py-3 font-mono text-[12px] text-[#69736D]">
+                        {log.ipAddress || "—"}
+                      </td>
+                      <td className="px-4 py-3 text-[12px] text-[#69736D]">
+                        {formatBengaliDate(log.createdAt)}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </DataTable>
             </div>
 
-            <PaginationBar page={safePage} totalPages={totalPages} onPageChange={setPage} />
+            <PaginationBar
+              page={safePage}
+              totalPages={totalPages}
+              totalItems={filteredLogs.length}
+              onPageChange={setPage}
+            />
           </>
         )}
       </section>

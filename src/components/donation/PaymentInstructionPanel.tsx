@@ -3,7 +3,7 @@
 import { Building2, Check, Copy, ListChecks, UserCheck } from "lucide-react";
 import type { PaymentMethod } from "@/types/api";
 import { useUiStore } from "@/store/use-ui-store";
-import { Button } from "@/components/ui/Button";
+import { toBengaliDigits } from "@/lib/utils/format";
 
 interface PaymentInstructionPanelProps {
   method: PaymentMethod;
@@ -31,67 +31,70 @@ export function PaymentInstructionPanel({ method }: PaymentInstructionPanelProps
   return (
     <section
       aria-label="পেমেন্ট নির্দেশনা"
-      className="rounded-xl border border-[#E8EAE5] bg-white p-5 shadow-xs sm:p-6"
+      className="rounded-[12px] border border-[#E7EBE7] bg-white p-5 sm:p-6"
     >
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E8EAE5] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7EBE7] pb-4">
         <div>
-          <span className="inline-flex items-center rounded-md bg-[#A50016]/10 px-3 py-1 text-xs font-semibold text-[#A50016]">
-            নির্বাচিত পেমেন্ট মাধ্যম
-          </span>
-          <h3 className="mt-2 text-lg font-extrabold text-[#334155] sm:text-xl">
+          <p className="font-en text-[11px] font-semibold uppercase tracking-[0.12em] text-[#028D47]">
+            PAYMENT DETAILS
+          </p>
+          <h3 className="mt-0.5 text-[17px] font-semibold text-[#1F1F1F]">
             {method.displayNameBn ?? method.name}
           </h3>
         </div>
 
-        <Button
+        <button
           type="button"
-          variant={copied ? "green" : "softGreen"}
-          size="sm"
           onClick={handleCopy}
+          className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-[10px] border px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors ${
+            copied
+              ? "border-[#028D47] bg-[#028D47] text-white"
+              : "border-[#028D47]/30 bg-[#028D47]/[0.07] text-[#027239] hover:bg-[#028D47] hover:text-white"
+          }`}
         >
           {copied ? (
             <>
-              <Check className="h-4 w-4" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5" aria-hidden="true" />
               <span>কপি হয়েছে</span>
             </>
           ) : (
             <>
-              <Copy className="h-4 w-4" aria-hidden="true" />
+              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
               <span>নম্বর কপি করুন</span>
             </>
           )}
-        </Button>
+        </button>
       </div>
 
       <div aria-live="polite" className="visually-hidden">
         {copied ? "অ্যাকাউন্ট নম্বর ক্লিপবোর্ডে কপি করা হয়েছে।" : ""}
       </div>
 
-      <div className="mt-5 grid grid-cols-1 gap-4 rounded-xl border border-[#A50016]/25 bg-[#FAFAF7] p-4 sm:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-4 rounded-[10px] border border-[#E7EBE7] bg-[#F8F9F7] p-4 sm:grid-cols-2">
         <div>
-          <p className="text-xs font-semibold text-[#64748B]">প্রাপক অ্যাকাউন্ট নম্বর</p>
-          <p className="mt-1 font-mono text-lg font-extrabold tracking-wide text-[#334155] sm:text-xl">
+          <p className="text-[11.5px] font-medium text-[#68736D]">প্রাপক অ্যাকাউন্ট নম্বর</p>
+          <p className="mt-1 font-mono text-[19px] font-semibold tracking-wide text-[#780107] sm:text-[21px]">
             {method.accountNumber}
           </p>
           {method.accountType ? (
-            <p className="mt-0.5 text-xs text-[#64748B]">{method.accountType}</p>
+            <p className="mt-0.5 text-[12px] text-[#68736D]">{method.accountType}</p>
           ) : null}
         </div>
 
         <div>
-          <p className="flex items-center gap-1.5 text-xs font-semibold text-[#64748B]">
-            <UserCheck className="h-3.5 w-3.5 text-[#A50016]" aria-hidden="true" />
+          <p className="flex items-center gap-1.5 text-[11.5px] font-medium text-[#68736D]">
+            <UserCheck className="h-3.5 w-3.5 text-[#028D47]" aria-hidden="true" />
             <span>অ্যাকাউন্টের নাম</span>
           </p>
-          <p className="mt-1 text-sm font-bold text-[#334155] sm:text-base">
+          <p className="mt-1 text-[14px] font-semibold text-[#1F1F1F]">
             {method.accountHolder}
           </p>
         </div>
 
         {method.bankName ? (
-          <div className="sm:col-span-2 grid grid-cols-1 gap-2 border-t border-[#E8EAE5] pt-3 text-xs text-[#334155] sm:grid-cols-3 sm:text-sm">
+          <div className="grid grid-cols-1 gap-2 border-t border-[#E7EBE7] pt-3 text-[12.5px] text-[#333333] sm:col-span-2 sm:grid-cols-3">
             <div className="flex items-center gap-1.5">
-              <Building2 className="h-4 w-4 text-[#008046]" aria-hidden="true" />
+              <Building2 className="h-3.5 w-3.5 text-[#028D47]" aria-hidden="true" />
               <span>
                 <strong>ব্যাংক:</strong> {method.bankName}
               </span>
@@ -112,17 +115,17 @@ export function PaymentInstructionPanel({ method }: PaymentInstructionPanelProps
 
       {method.instructions && method.instructions.length > 0 ? (
         <div className="mt-5">
-          <h4 className="flex items-center gap-2 text-sm font-bold text-[#334155]">
-            <ListChecks className="h-4 w-4 text-[#A50016]" aria-hidden="true" />
-            <span>পেমেন্ট সম্পন্ন করার নির্দেশনা</span>
+          <h4 className="flex items-center gap-2 text-[13.5px] font-semibold text-[#1F1F1F]">
+            <ListChecks className="h-4 w-4 text-[#780107]" aria-hidden="true" />
+            <span>টাকা পাঠানোর সহজ নিয়ম</span>
           </h4>
-          <ol className="mt-3 space-y-2.5 text-sm text-[#334155]">
+          <ol className="mt-2.5 space-y-2 text-[13px] leading-relaxed text-[#333333]">
             {method.instructions.map((step, index) => (
-              <li key={index} className="flex items-start gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#008046]/10 text-xs font-bold text-[#008046]">
-                  {index + 1}
+              <li key={step} className="flex items-start gap-2.5">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#E7EBE7] bg-[#F8F9F7] text-[11px] font-semibold text-[#780107]">
+                  {toBengaliDigits(index + 1)}
                 </span>
-                <span className="pt-0.5 leading-relaxed">{step}</span>
+                <span>{step}</span>
               </li>
             ))}
           </ol>

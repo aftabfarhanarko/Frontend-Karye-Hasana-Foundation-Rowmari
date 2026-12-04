@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   Clock,
   Loader2,
-  Lock,
   Send,
 } from "lucide-react";
 import type { DonationFund, PaymentMethod } from "@/types/api";
@@ -31,7 +30,6 @@ import {
   useDonationStore,
 } from "@/store/use-donation-store";
 import { formatBdt } from "@/lib/utils/format";
-import { Button } from "@/components/ui/Button";
 import { DonationFundSelector } from "./DonationFundSelector";
 import { PaymentMethodCard } from "./PaymentMethodCard";
 import { PaymentInstructionPanel } from "./PaymentInstructionPanel";
@@ -43,6 +41,9 @@ import { cn } from "@/lib/utils/cn";
 interface PaymentWorkflowClientProps {
   initialFunds: DonationFund[];
 }
+
+const fieldClass =
+  "min-h-[44px] w-full rounded-[10px] border border-[#E7EBE7] bg-white px-3.5 py-2 text-[14px] text-[#1F1F1F] placeholder:text-[#68736D]/70 transition-colors focus:border-[#780107] focus:outline-none focus:ring-2 focus:ring-[#780107]/12";
 
 export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientProps) {
   const router = useRouter();
@@ -182,72 +183,82 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
   };
 
   return (
-    <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-      {/* Left: Payment Methods & Instructions */}
-      <div className="space-y-6 lg:col-span-7">
-        {/* Step Progress Bar */}
-        <nav
-          aria-label="অনুদান ধাপসমূহ"
-          className="rounded-2xl border border-[#E8EAE5] bg-white p-4 shadow-xs"
-        >
-          <ol className="grid grid-cols-3 gap-2 text-center text-xs font-semibold sm:text-sm">
-            <li className="rounded-lg bg-[#009B55]/10 px-2 py-2 text-[#008046]">
-              ১. তহবিল নির্বাচন
-            </li>
-            <li
-              aria-current="step"
-              className="rounded-lg bg-[#009B55] px-2 py-2 text-white"
-            >
-              ২. পেমেন্ট ও তথ্য জমা
-            </li>
-            <li className="rounded-lg bg-[#FAFAF7] px-2 py-2 text-[#64748B]">
-              ৩. যাচাইকরণ অপেক্ষমাণ
-            </li>
-          </ol>
-        </nav>
-
-        {/* Summary of Selected Donation */}
-        <div className="rounded-xl border border-[#008046]/20 bg-white p-5 shadow-xs">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold text-[#64748B]">নির্বাচিত তহবিল</p>
-              <p className="mt-0.5 text-base font-extrabold text-[#334155]">
-                {selectedFundObj?.title ?? (draftFundTitle || "তহবিল নির্বাচন করুন")}
-              </p>
-            </div>
-            <div className="text-left sm:text-right">
-              <p className="text-xs font-semibold text-[#64748B]">অনুদানের পরিমাণ</p>
-              <p className="mt-0.5 text-xl font-extrabold text-[#A50016]">
-                {Number(currentAmount) > 0 ? formatBdt(Number(currentAmount)) : "—"}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E8EAE5] pt-3 text-xs text-[#334155]">
-            <span>
-              মোবাইল:{" "}
-              <strong>{currentMobile ? maskMobileNumber(currentMobile) : "উল্লেখ নেই"}</strong>
+    <div className="space-y-6">
+      {/* Minimal Step Progress Indicator */}
+      <nav aria-label="অনুদান ধাপসমূহ" className="border-b border-[#E7EBE7] pb-4">
+        <ol className="grid grid-cols-3 gap-2 text-[12px] sm:text-[13px]">
+          <li className="flex items-center gap-2 font-medium text-[#028D47]">
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#028D47]/12 text-[11px] font-semibold text-[#028D47]">
+              ১
             </span>
-            <Link
-              href="/donate"
-              className="inline-flex items-center gap-1 font-bold text-[#008046] hover:text-[#334155]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{hasDraft ? "তথ্য পরিবর্তন করুন" : "ধাপ ১-এ ফিরুন"}</span>
-            </Link>
+            <span className="truncate">তহবিল নির্বাচন</span>
+          </li>
+          <li aria-current="step" className="flex items-center gap-2 font-semibold text-[#780107]">
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#780107] text-[11px] font-semibold text-white">
+              ২
+            </span>
+            <span className="truncate">পেমেন্ট ও তথ্য জমা</span>
+          </li>
+          <li className="flex items-center gap-2 font-medium text-[#68736D]">
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#E7EBE7] bg-[#F8F9F7] text-[11px] font-semibold text-[#68736D]">
+              ৩
+            </span>
+            <span className="truncate">রশিদ ও যাচাই</span>
+          </li>
+        </ol>
+      </nav>
+
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Left: Step 1 — Choose Payment Method & Send Money */}
+        <div className="space-y-6 lg:col-span-6">
+          {/* Compact Summary Strip */}
+          <div className="rounded-[12px] border border-[#E7EBE7] bg-[#F8F9F7] p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-[11.5px] font-medium text-[#68736D]">নির্বাচিত তহবিল</p>
+                <p className="mt-0.5 text-[15px] font-semibold text-[#1F1F1F]">
+                  {selectedFundObj?.title ?? (draftFundTitle || "তহবিল নির্বাচন করুন")}
+                </p>
+              </div>
+              <div className="text-left sm:text-right">
+                <p className="text-[11.5px] font-medium text-[#68736D]">অনুদানের পরিমাণ</p>
+                <p className="mt-0.5 text-[20px] font-semibold tabular-nums text-[#780107]">
+                  {Number(currentAmount) > 0 ? formatBdt(Number(currentAmount)) : "—"}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E7EBE7] pt-3 text-[12px] text-[#333333]">
+              <span>
+                মোবাইল:{" "}
+                <strong className="font-semibold">
+                  {currentMobile ? maskMobileNumber(currentMobile) : "উল্লেখ নেই"}
+                </strong>
+              </span>
+              <Link
+                href="/donate"
+                className="inline-flex items-center gap-1 font-semibold text-[#028D47] hover:underline"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{hasDraft ? "তথ্য পরিবর্তন করুন" : "ধাপ ১-এ ফিরুন"}</span>
+              </Link>
+            </div>
           </div>
-        </div>
 
-        {/* Payment Method Selection */}
-        <section aria-label="পেমেন্ট মাধ্যম নির্বাচন">
-          <h2 className="text-lg font-extrabold text-[#334155] sm:text-xl">
-            পেমেন্ট মাধ্যম নির্বাচন করুন
-          </h2>
-          <p className="mt-1 text-sm text-[#64748B]">
-            নিচের যেকোনো একটি মাধ্যম নির্বাচন করে নির্ধারিত নম্বরে অর্থ পাঠান।
-          </p>
+          {/* Payment Method Selector */}
+          <section aria-label="পেমেন্ট মাধ্যম নির্বাচন" className="space-y-3">
+            <div>
+              <p className="font-en text-[11px] font-semibold uppercase tracking-[0.12em] text-[#780107]">
+                01 • CHOOSE METHOD
+              </p>
+              <h2 className="mt-0.5 text-[18px] font-semibold text-[#1F1F1F]">
+                পেমেন্ট মাধ্যম নির্বাচন করুন
+              </h2>
+              <p className="mt-0.5 text-[13px] text-[#68736D]">
+                যেকোনো একটি মাধ্যম বেছে নিয়ে প্রদর্শিত নম্বরে অনুদান পাঠান।
+              </p>
+            </div>
 
-          <div className="mt-4">
             {methodsLoading ? (
               <LoadingSkeleton variant="stats" />
             ) : methodsError ? (
@@ -260,7 +271,7 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
             ) : !paymentMethods || paymentMethods.length === 0 ? (
               <EmptyState title="কোনো সক্রিয় পেমেন্ট মাধ্যম পাওয়া যায়নি" />
             ) : (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {paymentMethods.map((method) => (
                   <PaymentMethodCard
                     key={method.id}
@@ -271,236 +282,225 @@ export function PaymentWorkflowClient({ initialFunds }: PaymentWorkflowClientPro
                 ))}
               </div>
             )}
-          </div>
-        </section>
+          </section>
 
-        {/* Payment Instructions */}
-        {activeMethod ? <PaymentInstructionPanel method={activeMethod} /> : null}
-      </div>
+          {/* Payment Instructions */}
+          {activeMethod ? <PaymentInstructionPanel method={activeMethod} /> : null}
+        </div>
 
-      {/* Right: Step 3 Manual Donation Submission Form */}
-      <div className="lg:col-span-5">
-        <div className="sticky top-24 rounded-2xl border border-[#E8EAE5] bg-white p-5 shadow-sm sm:p-7">
-          <div className="border-b border-[#E8EAE5] pb-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#A50016]/10 px-3 py-1 text-xs font-semibold text-[#008046]">
-              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-              ধাপ ৩ — পেমেন্ট তথ্য নিশ্চিতকরণ
-            </span>
-            <h2 id={formId} className="mt-2.5 text-xl font-extrabold text-[#334155]">
-              ট্রানজেকশন তথ্য জমা দিন
-            </h2>
-            <p className="mt-1 text-xs leading-relaxed text-[#64748B] sm:text-sm">
-              টাকা পাঠানোর পর আপনার প্রেরক নম্বর ও Transaction ID (TrxID) দিয়ে ফর্মটি জমা দিন।
-            </p>
-          </div>
-
-          <form
-            aria-labelledby={formId}
-            onSubmit={handleSubmit(onSubmit)}
-            noValidate
-            className="mt-5 space-y-4"
-          >
-            {/* Fund */}
-            <div>
-              <label htmlFor={fundId} className="mb-1.5 block text-sm font-bold text-[#334155]">
-                অনুদান তহবিল <span className="text-[#008046]">*</span>
-              </label>
-              <Controller
-                control={control}
-                name="donationFundId"
-                render={({ field }) => (
-                  <DonationFundSelector
-                    id={fundId}
-                    name={field.name}
-                    funds={funds}
-                    value={field.value}
-                    onChange={field.onChange}
-                    onBlur={field.onBlur}
-                    hasError={Boolean(errors.donationFundId)}
-                    describedBy={errors.donationFundId ? `${fundId}-error` : undefined}
-                  />
-                )}
-              />
-              {errors.donationFundId ? (
-                <p id={`${fundId}-error`} role="alert" className="mt-1 text-xs font-semibold text-[#008046]">
-                  {errors.donationFundId.message}
-                </p>
-              ) : null}
+        {/* Right: Step 2 — Submit Transaction Reference */}
+        <div className="lg:col-span-6">
+          <div className="sticky top-24 rounded-[12px] border border-[#E7EBE7] bg-white p-5 sm:p-6">
+            <div className="border-b border-[#E7EBE7] pb-4">
+              <p className="font-en text-[11px] font-semibold uppercase tracking-[0.12em] text-[#028D47]">
+                02 • CONFIRM TRANSACTION
+              </p>
+              <h2 id={formId} className="mt-0.5 text-[19px] font-semibold text-[#1F1F1F]">
+                ট্রানজেকশন তথ্য জমা দিন
+              </h2>
+              <p className="mt-1 text-[13px] leading-relaxed text-[#68736D]">
+                অর্থ পাঠানোর পর প্রেরক নম্বর ও Transaction ID (TrxID) লিখে নিশ্চিত করুন।
+              </p>
             </div>
 
-            {/* Donor Name (Optional) */}
-            <div>
-              <label htmlFor={donorNameId} className="mb-1.5 block text-sm font-bold text-[#334155]">
-                দাতার নাম <span className="text-xs font-normal text-[#64748B]">(ঐচ্ছিক)</span>
-              </label>
-              <input
-                id={donorNameId}
-                type="text"
-                autoComplete="name"
-                placeholder="আপনার পূর্ণ নাম (প্রকাশে অনিচ্ছুক হলে খালি রাখুন)"
-                {...register("donorName")}
-                className="min-h-[46px] w-full rounded-lg border border-[#E8EAE5] bg-[#FAFAF7] px-3.5 py-2.5 text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#A50016]"
-              />
-            </div>
-
-            {/* Mobile & Amount */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label htmlFor={mobileId} className="mb-1.5 block text-sm font-bold text-[#334155]">
-                  যোগাযোগ মোবাইল <span className="text-[#008046]">*</span>
-                </label>
-                <input
-                  id={mobileId}
-                  type="tel"
-                  inputMode="tel"
-                  autoComplete="tel"
-                  placeholder="017XXXXXXXX"
-                  aria-invalid={errors.mobileNumber ? "true" : undefined}
-                  {...register("mobileNumber")}
-                  className={cn(
-                    "min-h-[46px] w-full rounded-lg border bg-[#FAFAF7] px-3.5 py-2.5 text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#A50016]",
-                    errors.mobileNumber ? "border-[#008046]" : "border-[#E8EAE5]",
-                  )}
-                />
-                {errors.mobileNumber ? (
-                  <p role="alert" className="mt-1 text-xs font-semibold text-[#008046]">
-                    {errors.mobileNumber.message}
-                  </p>
-                ) : null}
-              </div>
-
-              <div>
-                <label htmlFor={amountId} className="mb-1.5 block text-sm font-bold text-[#334155]">
-                  পরিমাণ (৳) <span className="text-[#008046]">*</span>
-                </label>
-                <input
-                  id={amountId}
-                  type="text"
-                  inputMode="numeric"
-                  placeholder="1000"
-                  aria-invalid={errors.amount ? "true" : undefined}
-                  {...register("amount")}
-                  className={cn(
-                    "min-h-[46px] w-full rounded-lg border bg-[#FAFAF7] px-3.5 py-2.5 text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#A50016]",
-                    errors.amount ? "border-[#008046]" : "border-[#E8EAE5]",
-                  )}
-                />
-                {errors.amount ? (
-                  <p role="alert" className="mt-1 text-xs font-semibold text-[#008046]">
-                    {errors.amount.message}
-                  </p>
-                ) : null}
-              </div>
-            </div>
-
-            {/* Sender Account / Mobile */}
-            <div>
-              <label htmlFor={senderId} className="mb-1.5 block text-sm font-bold text-[#334155]">
-                যে নম্বর/অ্যাকাউন্ট থেকে টাকা পাঠিয়েছেন <span className="text-[#008046]">*</span>
-              </label>
-              <input
-                id={senderId}
-                type="text"
-                inputMode="text"
-                autoCorrect="off"
-                autoCapitalize="none"
-                spellCheck={false}
-                placeholder="যেমন: 017XXXXXXXX বা ব্যাংক অ্যাকাউন্ট নম্বর"
-                aria-invalid={errors.senderNumber ? "true" : undefined}
-                {...register("senderNumber")}
-                className={cn(
-                  "min-h-[46px] w-full rounded-lg border bg-[#FAFAF7] px-3.5 py-2.5 text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#A50016]",
-                  errors.senderNumber ? "border-[#008046]" : "border-[#E8EAE5]",
-                )}
-              />
-              {errors.senderNumber ? (
-                <p role="alert" className="mt-1 text-xs font-semibold text-[#008046]">
-                  {errors.senderNumber.message}
-                </p>
-              ) : null}
-            </div>
-
-            {/* Transaction ID */}
-            <div>
-              <label htmlFor={trxId} className="mb-1.5 block text-sm font-bold text-[#334155]">
-                ট্রানজেকশন আইডি (Transaction ID / TrxID) <span className="text-[#008046]">*</span>
-              </label>
-              <input
-                id={trxId}
-                type="text"
-                autoCorrect="off"
-                autoCapitalize="characters"
-                spellCheck={false}
-                placeholder="যেমন: BGH7X92KLP"
-                aria-invalid={errors.transactionId ? "true" : undefined}
-                {...register("transactionId")}
-                className={cn(
-                  "min-h-[46px] w-full rounded-lg border bg-[#FAFAF7] px-3.5 py-2.5 font-mono text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#A50016]",
-                  errors.transactionId ? "border-[#008046]" : "border-[#E8EAE5]",
-                )}
-              />
-              {errors.transactionId ? (
-                <p role="alert" className="mt-1 text-xs font-semibold text-[#008046]">
-                  {errors.transactionId.message}
-                </p>
-              ) : null}
-            </div>
-
-            {/* Note */}
-            <div>
-              <label htmlFor={noteId} className="mb-1.5 block text-sm font-bold text-[#334155]">
-                মন্তব্য <span className="text-xs font-normal text-[#64748B]">(ঐচ্ছিক)</span>
-              </label>
-              <textarea
-                id={noteId}
-                rows={2}
-                placeholder="কোনো বিশেষ নির্দেশনা থাকলে লিখুন"
-                {...register("note")}
-                className="w-full rounded-lg border border-[#E8EAE5] bg-[#FAFAF7] px-3.5 py-2.5 text-sm text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#A50016]"
-              />
-            </div>
-
-            {submitError ? (
-              <div
-                role="alert"
-                className="rounded-xl border border-[#008046]/30 bg-[#008046]/8 p-3.5 text-xs font-semibold text-[#008046]"
-              >
-                {submitError}
-              </div>
-            ) : null}
-
-            <div className="flex items-start gap-2 rounded-xl bg-[#FAFAF7] p-3 text-xs text-[#64748B]">
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#A50016]" aria-hidden="true" />
-              <span>
-                জমা দেওয়ার পর আপনার অনুদানটি প্রশাসনিক যাচাইয়ের জন্য অপেক্ষমাণ (Pending) অবস্থায় থাকবে।
-              </span>
-            </div>
-
-            <Button
-              type="submit"
-              variant="green"
-              size="lg"
-              disabled={submitMutation.isPending || !activeMethod}
-              className="w-full"
+            <form
+              aria-labelledby={formId}
+              onSubmit={handleSubmit(onSubmit)}
+              noValidate
+              className="mt-5 space-y-4"
             >
-              {submitMutation.isPending ? (
-                <>
-                  <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-                  <span>অনুদান তথ্য জমা হচ্ছে...</span>
-                </>
-              ) : (
-                <>
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>অনুদান নিশ্চিত করুন</span>
-                </>
-              )}
-            </Button>
+              {/* Primary Transaction Info First for Faster Entry */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor={senderId} className="mb-1.5 block text-[12.5px] font-semibold text-[#1F1F1F]">
+                    প্রেরকের নম্বর / অ্যাকাউন্ট <span className="text-[#780107]">*</span>
+                  </label>
+                  <input
+                    id={senderId}
+                    type="text"
+                    inputMode="text"
+                    autoCorrect="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    placeholder="017XXXXXXXX"
+                    aria-invalid={errors.senderNumber ? "true" : undefined}
+                    {...register("senderNumber")}
+                    className={cn(fieldClass, errors.senderNumber && "border-[#780107]")}
+                  />
+                  {errors.senderNumber ? (
+                    <p role="alert" className="mt-1 text-[11.5px] font-medium text-[#780107]">
+                      {errors.senderNumber.message}
+                    </p>
+                  ) : null}
+                </div>
 
-            <p className="flex items-center justify-center gap-1.5 text-xs text-[#64748B]">
-              <CheckCircle2 className="h-3.5 w-3.5 text-[#A50016]" aria-hidden="true" />
-              <span>পেমেন্ট মাধ্যম: {activeMethod?.displayNameBn ?? activeMethod?.name ?? "নির্বাচন করুন"}</span>
-            </p>
-          </form>
+                <div>
+                  <label htmlFor={trxId} className="mb-1.5 block text-[12.5px] font-semibold text-[#1F1F1F]">
+                    ট্রানজেকশন আইডি (TrxID) <span className="text-[#780107]">*</span>
+                  </label>
+                  <input
+                    id={trxId}
+                    type="text"
+                    autoCorrect="off"
+                    autoCapitalize="characters"
+                    spellCheck={false}
+                    placeholder="BGH7X92KLP"
+                    aria-invalid={errors.transactionId ? "true" : undefined}
+                    {...register("transactionId")}
+                    className={cn(fieldClass, "font-mono", errors.transactionId && "border-[#780107]")}
+                  />
+                  {errors.transactionId ? (
+                    <p role="alert" className="mt-1 text-[11.5px] font-medium text-[#780107]">
+                      {errors.transactionId.message}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+
+              {/* Fund */}
+              <div>
+                <label htmlFor={fundId} className="mb-1.5 block text-[12.5px] font-semibold text-[#1F1F1F]">
+                  অনুদান তহবিল <span className="text-[#780107]">*</span>
+                </label>
+                <Controller
+                  control={control}
+                  name="donationFundId"
+                  render={({ field }) => (
+                    <DonationFundSelector
+                      id={fundId}
+                      name={field.name}
+                      funds={funds}
+                      value={field.value}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      hasError={Boolean(errors.donationFundId)}
+                      describedBy={errors.donationFundId ? `${fundId}-error` : undefined}
+                    />
+                  )}
+                />
+                {errors.donationFundId ? (
+                  <p id={`${fundId}-error`} role="alert" className="mt-1 text-[11.5px] font-medium text-[#780107]">
+                    {errors.donationFundId.message}
+                  </p>
+                ) : null}
+              </div>
+
+              {/* Mobile & Amount */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor={mobileId} className="mb-1.5 block text-[12.5px] font-semibold text-[#1F1F1F]">
+                    যোগাযোগ মোবাইল <span className="text-[#780107]">*</span>
+                  </label>
+                  <input
+                    id={mobileId}
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    placeholder="017XXXXXXXX"
+                    aria-invalid={errors.mobileNumber ? "true" : undefined}
+                    {...register("mobileNumber")}
+                    className={cn(fieldClass, errors.mobileNumber && "border-[#780107]")}
+                  />
+                  {errors.mobileNumber ? (
+                    <p role="alert" className="mt-1 text-[11.5px] font-medium text-[#780107]">
+                      {errors.mobileNumber.message}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div>
+                  <label htmlFor={amountId} className="mb-1.5 block text-[12.5px] font-semibold text-[#1F1F1F]">
+                    পরিমাণ (৳) <span className="text-[#780107]">*</span>
+                  </label>
+                  <input
+                    id={amountId}
+                    type="text"
+                    inputMode="numeric"
+                    placeholder="1000"
+                    aria-invalid={errors.amount ? "true" : undefined}
+                    {...register("amount")}
+                    className={cn(fieldClass, errors.amount && "border-[#780107]")}
+                  />
+                  {errors.amount ? (
+                    <p role="alert" className="mt-1 text-[11.5px] font-medium text-[#780107]">
+                      {errors.amount.message}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+
+              {/* Optional Name & Note */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor={donorNameId} className="mb-1.5 block text-[12.5px] font-semibold text-[#1F1F1F]">
+                    দাতার নাম <span className="font-normal text-[#68736D]">(ঐচ্ছিক)</span>
+                  </label>
+                  <input
+                    id={donorNameId}
+                    type="text"
+                    autoComplete="name"
+                    placeholder="আপনার নাম"
+                    {...register("donorName")}
+                    className={fieldClass}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor={noteId} className="mb-1.5 block text-[12.5px] font-semibold text-[#1F1F1F]">
+                    মন্তব্য <span className="font-normal text-[#68736D]">(ঐচ্ছিক)</span>
+                  </label>
+                  <input
+                    id={noteId}
+                    type="text"
+                    placeholder="সংক্ষিপ্ত নোট"
+                    {...register("note")}
+                    className={fieldClass}
+                  />
+                </div>
+              </div>
+
+              {submitError ? (
+                <div
+                  role="alert"
+                  className="rounded-[10px] border border-[#780107]/25 bg-[#780107]/[0.06] p-3 text-[12.5px] font-semibold text-[#780107]"
+                >
+                  {submitError}
+                </div>
+              ) : null}
+
+              <div className="flex items-start gap-2 rounded-[10px] border border-[#E7EBE7] bg-[#F8F9F7] px-3.5 py-2.5 text-[12px] text-[#68736D]">
+                <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#028D47]" aria-hidden="true" />
+                <span>
+                  তথ্য জমা দেওয়ার পর আপনার অনুদানটি প্রশাসনিক যাচাইয়ের জন্য অপেক্ষমাণ (Pending) থাকবে।
+                </span>
+              </div>
+
+              <button
+                type="submit"
+                disabled={submitMutation.isPending || !activeMethod}
+                className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-[#780107] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#5D0105] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {submitMutation.isPending ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    <span>অনুদান তথ্য জমা হচ্ছে...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                    <span>অনুদান নিশ্চিত করুন</span>
+                  </>
+                )}
+              </button>
+
+              <p className="flex items-center justify-center gap-1.5 text-[12px] text-[#68736D]">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#028D47]" aria-hidden="true" />
+                <span>
+                  নির্বাচিত মাধ্যম: {activeMethod?.displayNameBn ?? activeMethod?.name ?? "নির্বাচন করুন"}
+                </span>
+              </p>
+            </form>
+          </div>
         </div>
       </div>
     </div>

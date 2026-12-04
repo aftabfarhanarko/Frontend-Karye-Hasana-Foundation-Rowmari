@@ -1,12 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Loader2, Pencil, Pin, Plus, Trash2 } from "lucide-react";
+import { Loader2, Megaphone, Pencil, Pin, Plus, Trash2 } from "lucide-react";
 import {
+  ActionMenu,
   ConfirmationDialog,
+  DataTable,
   EmptyState,
   ErrorState,
   FormInput,
+  FormSection,
   FormSelect,
   FormTextarea,
   LoadingSkeleton,
@@ -17,6 +20,7 @@ import {
   SearchInput,
   SecondaryButton,
   StatusBadge,
+  TableToolbar,
 } from "@/components/dashboard/AdminUi";
 import type { AdminNotice } from "@/lib/api/foundation-types";
 import {
@@ -28,7 +32,7 @@ import {
 import { useAdminStore } from "@/store/use-admin-store";
 import { formatBengaliDate } from "@/lib/utils/format";
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 10;
 
 export default function DashboardNoticesPage() {
   const { data: notices = [], isLoading, isError, refetch } = useGetAdminNoticesQuery();
@@ -56,8 +60,7 @@ export default function DashboardNoticesPage() {
     const q = search.trim().toLowerCase();
     if (!q) return notices;
     return notices.filter(
-      (n) =>
-        n.title.toLowerCase().includes(q) || n.category.toLowerCase().includes(q),
+      (n) => n.title.toLowerCase().includes(q) || n.category.toLowerCase().includes(q),
     );
   }, [notices, search]);
 
@@ -140,8 +143,9 @@ export default function DashboardNoticesPage() {
   return (
     <div className="space-y-5">
       <PageHeader
+        breadcrumb={[{ label: "নোটিশ বোর্ড" }]}
         title="নোটিশ বোর্ড"
-        description="ফাউন্ডেশনের জরুরি বিজ্ঞপ্তি, সভা ও ঘোষণা প্রকাশ করুন।"
+        description="ফাউন্ডেশনের জরুরি বিজ্ঞপ্তি, সভা ও আনুষ্ঠানিক ঘোষণা প্রকাশ ও পরিচালনা করুন।"
         action={
           <PrimaryButton type="button" onClick={openCreate}>
             <Plus className="h-4 w-4" />
@@ -150,13 +154,17 @@ export default function DashboardNoticesPage() {
         }
       />
 
-      <SearchInput
-        value={search}
-        onChange={(v) => {
-          setSearch(v);
-          setPage(1);
-        }}
-        placeholder="নোটিশ খুঁজুন..."
+      <TableToolbar
+        search={
+          <SearchInput
+            value={search}
+            onChange={(v) => {
+              setSearch(v);
+              setPage(1);
+            }}
+            placeholder="নোটিশের শিরোনাম বা ক্যাটাগরি খুঁজুন..."
+          />
+        }
       />
 
       {isLoading ? (
@@ -170,53 +178,75 @@ export default function DashboardNoticesPage() {
         />
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {paginated.map((n) => (
-              <div
-                key={n.id}
-                className="rounded-2xl border border-[#E8EAE5] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)]"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      {n.isPinned ? <Pin className="h-3.5 w-3.5 text-[#A50016]" /> : null}
-                      <h3 className="truncate text-base font-bold text-[#334155]">{n.title}</h3>
+          <DataTable minWidth="min-w-[660px]">
+            <thead>
+              <tr className="border-b border-[#E8ECE8] bg-[#F7F8F6] text-[12px] font-semibold text-[#69736D]">
+                <th className="px-4 py-3">শিরোনাম ও সারসংক্ষেপ</th>
+                <th className="px-4 py-3">ক্যাটাগরি</th>
+                <th className="px-4 py-3">প্রকাশের তারিখ</th>
+                <th className="px-4 py-3">অবস্থা</th>
+                <th className="px-4 py-3 text-right">অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E8ECE8]">
+              {paginated.map((n) => (
+                <tr key={n.id} className="transition-colors hover:bg-[#F5F7F4]">
+                  <td className="px-4 py-3">
+                    <div className="flex items-center gap-2">
+                      {n.isPinned ? (
+                        <Pin className="h-3.5 w-3.5 shrink-0 text-[#780107]" />
+                      ) : (
+                        <Megaphone className="h-3.5 w-3.5 shrink-0 text-[#929A94]" />
+                      )}
+                      <span className="font-semibold text-[#202923]">{n.title}</span>
                     </div>
-                    <p className="text-xs text-[#64748B]">
-                      {n.category} • {formatBengaliDate(n.publishedAt)}
+                    <p className="mt-0.5 line-clamp-1 pl-5.5 text-[12px] text-[#69736D]">
+                      {n.summary}
                     </p>
-                  </div>
-                  <div className="flex shrink-0 gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => openEdit(n)}
-                      aria-label="সম্পাদনা"
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8EAE5] text-[#334155] hover:bg-[#FAFAF7] cursor-pointer"
-                    >
-                      <Pencil className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setDeleteTarget(n)}
-                      aria-label="মুছে ফেলুন"
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#A50016]/20 text-[#A50016] hover:bg-[#A50016]/5 cursor-pointer"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-                <p className="mt-2.5 line-clamp-2 text-xs text-[#64748B]">{n.summary}</p>
-                <div className="mt-3 flex gap-1.5">
-                  <StatusBadge
-                    label={n.isPublished ? "Published" : "Draft"}
-                    variant={n.isPublished ? "success" : "neutral"}
-                  />
-                  {n.isPinned ? <StatusBadge label="Pinned" variant="danger" /> : null}
-                </div>
-              </div>
-            ))}
-          </div>
-          <PaginationBar page={safePage} totalPages={totalPages} onPageChange={setPage} />
+                  </td>
+                  <td className="px-4 py-3">
+                    <StatusBadge label={n.category} variant="neutral" />
+                  </td>
+                  <td className="px-4 py-3 text-[12px] text-[#69736D]">
+                    {formatBengaliDate(n.publishedAt)}
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      <StatusBadge
+                        label={n.isPublished ? "Published" : "Draft"}
+                        variant={n.isPublished ? "success" : "neutral"}
+                      />
+                      {n.isPinned ? <StatusBadge label="Pinned" variant="info" /> : null}
+                    </div>
+                  </td>
+                  <td className="px-4 py-3 text-right">
+                    <ActionMenu
+                      items={[
+                        {
+                          label: "সম্পাদনা",
+                          icon: <Pencil className="h-3.5 w-3.5" />,
+                          onClick: () => openEdit(n),
+                        },
+                        {
+                          label: "মুছে ফেলুন",
+                          icon: <Trash2 className="h-3.5 w-3.5" />,
+                          tone: "danger",
+                          onClick: () => setDeleteTarget(n),
+                        },
+                      ]}
+                    />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </DataTable>
+
+          <PaginationBar
+            page={safePage}
+            totalPages={totalPages}
+            totalItems={filtered.length}
+            onPageChange={setPage}
+          />
         </>
       )}
 
@@ -227,59 +257,66 @@ export default function DashboardNoticesPage() {
       >
         <form onSubmit={handleSave} className="space-y-4">
           {formError ? (
-            <div className="rounded-xl border border-[#A50016]/25 bg-[#A50016]/5 px-3.5 py-2.5 text-xs font-semibold text-[#A50016]">
+            <div className="rounded-[10px] border border-[#780107]/25 bg-[#780107]/[0.06] px-3.5 py-2.5 text-[12.5px] font-semibold text-[#780107]">
               {formError}
             </div>
           ) : null}
-          <FormInput
-            label="শিরোনাম *"
-            type="text"
-            required
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-          <FormSelect
-            label="ক্যাটাগরি"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-          >
-            <option value="জরুরি বিজ্ঞপ্তি">জরুরি বিজ্ঞপ্তি</option>
-            <option value="কার্যনির্বাহী সভা">কার্যনির্বাহী সভা</option>
-            <option value="বৃত্তি ও ত্রাণ">বৃত্তি ও ত্রাণ</option>
-            <option value="আর্থিক স্বচ্ছতা">আর্থিক স্বচ্ছতা</option>
-          </FormSelect>
-          <FormInput
-            label="সংক্ষিপ্ত সারসংক্ষেপ *"
-            type="text"
-            required
-            value={summary}
-            onChange={(e) => setSummary(e.target.value)}
-          />
-          <FormTextarea
-            label="বিস্তারিত *"
-            required
-            rows={4}
-            value={details}
-            onChange={(e) => setDetails(e.target.value)}
-          />
-          <div className="flex flex-wrap gap-6 text-xs font-semibold text-[#334155]">
-            <label className="flex min-h-[36px] items-center gap-2">
-              <input
-                type="checkbox"
-                checked={isPinned}
-                onChange={(e) => setIsPinned(e.target.checked)}
+
+          <FormSection title="নোটিশের তথ্য">
+            <div className="grid gap-3.5 sm:grid-cols-2">
+              <FormInput
+                label="নোটিশ শিরোনাম *"
+                type="text"
+                required
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
               />
-              পিন করা (Pinned)
-            </label>
-            <label className="flex min-h-[36px] items-center gap-2">
-              <input
-                type="checkbox"
-                checked={isPublished}
-                onChange={(e) => setIsPublished(e.target.checked)}
-              />
-              প্রকাশিত (Published)
-            </label>
-          </div>
+              <FormSelect
+                label="ক্যাটাগরি"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+              >
+                <option value="জরুরি বিজ্ঞপ্তি">জরুরি বিজ্ঞপ্তি</option>
+                <option value="আর্থিক স্বচ্ছতা">আর্থিক স্বচ্ছতা</option>
+                <option value="সভা ও কার্যক্রম">সভা ও কার্যক্রম</option>
+                <option value="সাধারণ ঘোষণা">সাধারণ ঘোষণা</option>
+              </FormSelect>
+            </div>
+            <FormTextarea
+              label="সংক্ষিপ্ত সারসংক্ষেপ *"
+              required
+              rows={2}
+              value={summary}
+              onChange={(e) => setSummary(e.target.value)}
+            />
+            <FormTextarea
+              label="বিস্তারিত বিবরণ *"
+              required
+              rows={4}
+              value={details}
+              onChange={(e) => setDetails(e.target.value)}
+            />
+
+            <div className="flex flex-wrap gap-6 text-[12.5px] font-semibold text-[#202923]">
+              <label className="flex min-h-[36px] items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={isPinned}
+                  onChange={(e) => setIsPinned(e.target.checked)}
+                />
+                Pinned (শীর্ষে পিন করুন)
+              </label>
+              <label className="flex min-h-[36px] items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={isPublished}
+                  onChange={(e) => setIsPublished(e.target.checked)}
+                />
+                Published
+              </label>
+            </div>
+          </FormSection>
+
           <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
             <SecondaryButton type="button" onClick={() => setOpen(false)}>
               বাতিল
@@ -295,7 +332,7 @@ export default function DashboardNoticesPage() {
       <ConfirmationDialog
         open={Boolean(deleteTarget)}
         title="নোটিশ মুছে ফেলুন"
-        description={`আপনি কি নিশ্চিতভাবে "${deleteTarget?.title ?? ""}" মুছে ফেলতে চান?`}
+        description={`আপনি কি নিশ্চিতভাবে "${deleteTarget?.title ?? ""}" নোটিশটি মুছে ফেলতে চান?`}
         confirmLabel="মুছে ফেলুন"
         loading={deleting}
         onConfirm={() => void handleConfirmDelete()}

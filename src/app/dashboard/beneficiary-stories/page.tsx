@@ -1,13 +1,16 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ImageIcon, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
+import { BookOpen, CheckCircle2, ImageIcon, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import {
+  ActionMenu,
   ConfirmationDialog,
+  DataTable,
   EmptyState,
   ErrorState,
   FilterDropdown,
   FormInput,
+  FormSection,
   FormTextarea,
   ImageUploadField,
   LoadingSkeleton,
@@ -17,7 +20,9 @@ import {
   PrimaryButton,
   SearchInput,
   SecondaryButton,
+  StatCard,
   StatusBadge,
+  TableToolbar,
   ViewModeToggle,
 } from "@/components/dashboard/AdminUi";
 import type { AdminBeneficiaryStory } from "@/lib/api/admin";
@@ -28,6 +33,7 @@ import {
   useUpdateAdminStoryMutation,
 } from "@/store/redux/kjfrApi";
 import { useAdminStore } from "@/store/use-admin-store";
+import { toBengaliDigits } from "@/lib/utils/format";
 
 const PAGE_SIZE = 8;
 
@@ -166,8 +172,9 @@ export default function DashboardBeneficiaryStoriesPage() {
   return (
     <div className="space-y-5">
       <PageHeader
+        breadcrumb={[{ label: "উপকারভোগীর গল্প" }]}
         title="উপকারভোগীর গল্প"
-        description="সম্মতিপ্রাপ্ত উপকারভোগীদের সাফল্যের গল্প প্রকাশ ও পরিচালনা করুন।"
+        description="সম্মতিপ্রাপ্ত উপকারভোগীদের স্বনির্ভরতা ও মানবিক সাফল্যের গল্প প্রকাশ করুন।"
         action={
           <PrimaryButton type="button" onClick={openCreate}>
             <Plus className="h-4 w-4" />
@@ -176,16 +183,33 @@ export default function DashboardBeneficiaryStoriesPage() {
         }
       />
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <SearchInput
-          value={search}
-          onChange={(v) => {
-            setSearch(v);
-            setPage(1);
-          }}
-          placeholder="গল্পের শিরোনাম বা নাম খুঁজুন..."
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        <StatCard
+          label="মোট গল্প"
+          value={toBengaliDigits(stories.length)}
+          icon={<BookOpen className="h-4.5 w-4.5" />}
+          tone="neutral"
         />
-        <div className="flex flex-wrap items-center gap-2">
+        <StatCard
+          label="প্রকাশিত (সম্মতিসহ)"
+          value={toBengaliDigits(stories.filter((s) => s.isPublished && s.hasConsent).length)}
+          icon={<CheckCircle2 className="h-4.5 w-4.5" />}
+          tone="green"
+        />
+      </div>
+
+      <TableToolbar
+        search={
+          <SearchInput
+            value={search}
+            onChange={(v) => {
+              setSearch(v);
+              setPage(1);
+            }}
+            placeholder="গল্পের শিরোনাম বা উপকারভোগীর নাম..."
+          />
+        }
+        filters={
           <FilterDropdown
             label="গল্প ফিল্টার"
             value={statusFilter}
@@ -200,31 +224,25 @@ export default function DashboardBeneficiaryStoriesPage() {
               { value: "FEATURED", label: "Featured" },
             ]}
           />
-          <ViewModeToggle value={viewMode} onChange={setViewMode} />
-        </div>
-      </div>
+        }
+        actions={<ViewModeToggle value={viewMode} onChange={setViewMode} />}
+      />
 
       {isLoading ? (
         <LoadingSkeleton rows={4} />
       ) : isError ? (
-        <ErrorState
-          description="উপকারভোগীর গল্প লোড করা যায়নি।"
-          onRetry={() => void refetch()}
-        />
+        <ErrorState description="গল্প তালিকা লোড করা যায়নি।" onRetry={() => void refetch()} />
       ) : paginated.length === 0 ? (
         <EmptyState
           title="কোনো গল্প পাওয়া যায়নি"
-          description="নতুন গল্প যুক্ত করতে উপরের বাটনে ক্লিক করুন।"
+          description="নতুন উপকারভোগীর গল্প যোগ করতে উপরের বাটনে ক্লিক করুন।"
         />
       ) : (
         <>
           {viewMode === "card" ? (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {paginated.map((s) => (
-                <div
-                  key={s.id}
-                  className="rounded-2xl border border-[#E8EAE5] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)]"
-                >
+                <div key={s.id} className="rounded-[12px] border border-[#E8ECE8] bg-white p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
                       {s.coverImageUrl ? (
@@ -232,133 +250,109 @@ export default function DashboardBeneficiaryStoriesPage() {
                         <img
                           src={s.coverImageUrl}
                           alt={s.title}
-                          className="h-12 w-12 shrink-0 rounded-xl border border-[#E8EAE5] object-cover"
+                          className="h-14 w-16 shrink-0 rounded-lg border border-[#E8ECE8] object-cover"
                         />
                       ) : (
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E8EAE5] bg-[#FAFAF7] text-[#64748B]">
+                        <div className="flex h-14 w-16 shrink-0 items-center justify-center rounded-lg border border-[#E8ECE8] bg-[#F8F9F7] text-[#69736D]">
                           <ImageIcon className="h-5 w-5" />
                         </div>
                       )}
                       <div className="min-w-0">
-                        <h3 className="truncate text-base font-bold text-[#334155]">{s.title}</h3>
-                        <p className="truncate text-xs text-[#64748B]">
-                          {s.beneficiaryName || "নাম গোপন"}{" "}
-                          {s.assistanceInfo ? `• ${s.assistanceInfo}` : ""}
+                        <h3 className="line-clamp-1 text-[14.5px] font-semibold text-[#202923]">
+                          {s.title}
+                        </h3>
+                        <p className="text-[12px] text-[#028D47]">
+                          {s.beneficiaryName || "পরিচয় গোপন রাখা হয়েছে"}
                         </p>
                       </div>
                     </div>
-                    <div className="flex shrink-0 gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => openEdit(s)}
-                        aria-label="সম্পাদনা"
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8EAE5] text-[#334155] hover:bg-[#FAFAF7] cursor-pointer"
-                      >
-                        <Pencil className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setDeleteTarget(s)}
-                        aria-label="মুছে ফেলুন"
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#A50016]/20 text-[#A50016] hover:bg-[#A50016]/5 cursor-pointer"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    </div>
+                    <ActionMenu
+                      items={[
+                        {
+                          label: "সম্পাদনা",
+                          icon: <Pencil className="h-3.5 w-3.5" />,
+                          onClick: () => openEdit(s),
+                        },
+                        {
+                          label: "মুছে ফেলুন",
+                          icon: <Trash2 className="h-3.5 w-3.5" />,
+                          tone: "danger",
+                          onClick: () => setDeleteTarget(s),
+                        },
+                      ]}
+                    />
                   </div>
-
-                  <p className="mt-2.5 line-clamp-2 text-xs text-[#64748B]">
+                  <p className="mt-2.5 line-clamp-2 text-[12.5px] leading-relaxed text-[#69736D]">
                     {s.shortDescription}
                   </p>
-
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     <StatusBadge
                       label={s.isPublished ? "Published" : "Draft"}
                       variant={s.isPublished ? "success" : "neutral"}
                     />
-                    {s.isFeatured ? <StatusBadge label="Featured" variant="info" /> : null}
-                    <StatusBadge
-                      label={s.hasConsent ? "Consent Verified" : "No Consent"}
-                      variant={s.hasConsent ? "success" : "warning"}
-                    />
+                    {s.hasConsent ? <StatusBadge label="Consent Verified" variant="info" /> : null}
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-2xl border border-[#E8EAE5] bg-white shadow-[0_1px_2px_rgba(23,32,42,0.04)]">
-              <table className="w-full text-left text-sm">
-                <thead>
-                  <tr className="border-b border-[#E8EAE5] bg-[#FAFAF7] text-xs text-[#64748B]">
-                    <th className="px-4 py-3.5 font-semibold">গল্প</th>
-                    <th className="px-4 py-3.5 font-semibold">উপকারভোগী</th>
-                    <th className="px-4 py-3.5 font-semibold">অবস্থা</th>
-                    <th className="px-4 py-3.5 text-right font-semibold">অ্যাকশন</th>
+            <DataTable minWidth="min-w-[680px]">
+              <thead>
+                <tr className="border-b border-[#E8ECE8] bg-[#F7F8F6] text-[12px] font-semibold text-[#69736D]">
+                  <th className="px-4 py-3">গল্পের শিরোনাম</th>
+                  <th className="px-4 py-3">উপকারভোগী</th>
+                  <th className="px-4 py-3">সম্মতি</th>
+                  <th className="px-4 py-3">অবস্থা</th>
+                  <th className="px-4 py-3 text-right">অ্যাকশন</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E8ECE8]">
+                {paginated.map((s) => (
+                  <tr key={s.id} className="transition-colors hover:bg-[#F5F7F4]">
+                    <td className="px-4 py-3 font-semibold text-[#202923]">{s.title}</td>
+                    <td className="px-4 py-3 text-[12.5px] text-[#69736D]">
+                      {s.beneficiaryName || "পরিচয় গোপন"}
+                    </td>
+                    <td className="px-4 py-3">
+                      <StatusBadge
+                        label={s.hasConsent ? "সম্মতিপ্রাপ্ত" : "সম্মতি নেই"}
+                        variant={s.hasConsent ? "info" : "warning"}
+                      />
+                    </td>
+                    <td className="px-4 py-3">
+                      <StatusBadge
+                        label={s.isPublished ? "Published" : "Draft"}
+                        variant={s.isPublished ? "success" : "neutral"}
+                      />
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      <ActionMenu
+                        items={[
+                          {
+                            label: "সম্পাদনা",
+                            icon: <Pencil className="h-3.5 w-3.5" />,
+                            onClick: () => openEdit(s),
+                          },
+                          {
+                            label: "মুছে ফেলুন",
+                            icon: <Trash2 className="h-3.5 w-3.5" />,
+                            tone: "danger",
+                            onClick: () => setDeleteTarget(s),
+                          },
+                        ]}
+                      />
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-[#E8EAE5]/70">
-                  {paginated.map((s) => (
-                    <tr key={s.id} className="hover:bg-[#FAFAF7]/60">
-                      <td className="px-4 py-3">
-                        <div className="flex items-center gap-3">
-                          {s.coverImageUrl ? (
-                            /* eslint-disable-next-line @next/next/no-img-element */
-                            <img
-                              src={s.coverImageUrl}
-                              alt={s.title}
-                              className="h-10 w-10 shrink-0 rounded-lg border border-[#E8EAE5] object-cover"
-                            />
-                          ) : (
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E8EAE5] bg-[#FAFAF7] text-[#64748B]">
-                              <ImageIcon className="h-4 w-4" />
-                            </div>
-                          )}
-                          <span className="font-semibold text-[#334155]">{s.title}</span>
-                        </div>
-                      </td>
-                      <td className="px-4 py-3 text-xs text-[#64748B]">
-                        {s.beneficiaryName || "নাম গোপন"}
-                      </td>
-                      <td className="px-4 py-3">
-                        <div className="flex flex-wrap gap-1.5">
-                          <StatusBadge
-                            label={s.isPublished ? "Published" : "Draft"}
-                            variant={s.isPublished ? "success" : "neutral"}
-                          />
-                          <StatusBadge
-                            label={s.hasConsent ? "Consent" : "No Consent"}
-                            variant={s.hasConsent ? "success" : "warning"}
-                          />
-                        </div>
-                      </td>
-                      <td className="px-4 py-3 text-right">
-                        <div className="inline-flex gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => openEdit(s)}
-                            aria-label="সম্পাদনা"
-                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E8EAE5] text-[#334155] hover:bg-[#FAFAF7] cursor-pointer"
-                          >
-                            <Pencil className="h-4 w-4" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setDeleteTarget(s)}
-                            aria-label="মুছে ফেলুন"
-                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#A50016]/20 text-[#A50016] hover:bg-[#A50016]/5 cursor-pointer"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </DataTable>
           )}
-
-          <PaginationBar page={safePage} totalPages={totalPages} onPageChange={setPage} />
+          <PaginationBar
+            page={safePage}
+            totalPages={totalPages}
+            totalItems={filtered.length}
+            onPageChange={setPage}
+          />
         </>
       )}
 
@@ -369,92 +363,91 @@ export default function DashboardBeneficiaryStoriesPage() {
       >
         <form onSubmit={handleSave} className="space-y-4">
           {formError ? (
-            <div className="rounded-xl border border-[#A50016]/25 bg-[#A50016]/5 px-3.5 py-2.5 text-xs font-semibold text-[#A50016]">
+            <div className="rounded-[10px] border border-[#780107]/25 bg-[#780107]/[0.06] px-3.5 py-2.5 text-[12.5px] font-semibold text-[#780107]">
               {formError}
             </div>
           ) : null}
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <FormInput
-              label="শিরোনাম *"
-              type="text"
-              required
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-            />
-            <FormInput
-              label="উপকারভোগীর নাম"
-              type="text"
-              value={beneficiaryName}
-              onChange={(e) => setBeneficiaryName(e.target.value)}
-            />
-          </div>
-
-          <FormInput
-            label="সহায়তার তথ্য"
-            type="text"
-            value={assistanceInfo}
-            onChange={(e) => setAssistanceInfo(e.target.value)}
-            placeholder="যেমন: কর্জে হাসানা ঋণ সহায়তা"
-          />
-
-          <FormInput
-            label="সংক্ষিপ্ত বিবরণ *"
-            type="text"
-            required
-            value={shortDescription}
-            onChange={(e) => setShortDescription(e.target.value)}
-          />
-
-          <FormTextarea
-            label="বিস্তারিত গল্প *"
-            required
-            rows={4}
-            value={fullDescription}
-            onChange={(e) => setFullDescription(e.target.value)}
-          />
-
-          <ImageUploadField
-            label="কভার ছবি"
-            value={coverImageUrl}
-            onChange={setCoverImageUrl}
-            folder="beneficiary-stories"
-          />
-
-          <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#334155]">
-            <div className="w-28">
+          <FormSection title="গল্পের বিষয়বস্তু">
+            <div className="grid gap-3.5 sm:grid-cols-2">
               <FormInput
-                label="Order"
-                type="number"
-                value={displayOrder}
-                onChange={(e) => setDisplayOrder(Number(e.target.value))}
+                label="গল্পের শিরোনাম *"
+                type="text"
+                required
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+              />
+              <FormInput
+                label="উপকারভোগীর নাম (ঐচ্ছিক)"
+                type="text"
+                value={beneficiaryName}
+                onChange={(e) => setBeneficiaryName(e.target.value)}
               />
             </div>
-            <label className="mt-5 flex min-h-[36px] items-center gap-2">
-              <input
-                type="checkbox"
-                checked={hasConsent}
-                onChange={(e) => setHasConsent(e.target.checked)}
-              />
-              উপকারভোগীর সম্মতি আছে (Consent)
-            </label>
-            <label className="mt-5 flex min-h-[36px] items-center gap-2">
-              <input
-                type="checkbox"
-                checked={isPublished}
-                onChange={(e) => setIsPublished(e.target.checked)}
-              />
-              Published
-            </label>
-            <label className="mt-5 flex min-h-[36px] items-center gap-2">
-              <input
-                type="checkbox"
-                checked={isFeatured}
-                onChange={(e) => setIsFeatured(e.target.checked)}
-              />
-              Featured
-            </label>
-          </div>
+            <FormInput
+              label="সহায়তার ধরন / সারসংক্ষেপ"
+              type="text"
+              value={assistanceInfo}
+              onChange={(e) => setAssistanceInfo(e.target.value)}
+            />
+            <FormTextarea
+              label="সংক্ষিপ্ত বর্ণনা *"
+              required
+              rows={2}
+              value={shortDescription}
+              onChange={(e) => setShortDescription(e.target.value)}
+            />
+            <FormTextarea
+              label="পূর্ণ বিবরণ *"
+              required
+              rows={4}
+              value={fullDescription}
+              onChange={(e) => setFullDescription(e.target.value)}
+            />
+          </FormSection>
+
+          <FormSection title="ছবি, সম্মতি ও প্রকাশনা">
+            <ImageUploadField
+              label="কভার ছবি"
+              value={coverImageUrl}
+              onChange={setCoverImageUrl}
+              folder="beneficiary-stories"
+            />
+            <div className="flex flex-wrap items-center gap-4 text-[12.5px] font-semibold text-[#202923]">
+              <div className="w-28">
+                <FormInput
+                  label="Order"
+                  type="number"
+                  value={displayOrder}
+                  onChange={(e) => setDisplayOrder(Number(e.target.value))}
+                />
+              </div>
+              <label className="mt-5 flex min-h-[36px] items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={hasConsent}
+                  onChange={(e) => setHasConsent(e.target.checked)}
+                />
+                সম্মতি রয়েছে (Consent)
+              </label>
+              <label className="mt-5 flex min-h-[36px] items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={isPublished}
+                  onChange={(e) => setIsPublished(e.target.checked)}
+                />
+                Published
+              </label>
+              <label className="mt-5 flex min-h-[36px] items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={isFeatured}
+                  onChange={(e) => setIsFeatured(e.target.checked)}
+                />
+                Featured
+              </label>
+            </div>
+          </FormSection>
 
           <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
             <SecondaryButton type="button" onClick={() => setOpen(false)}>
@@ -471,7 +464,7 @@ export default function DashboardBeneficiaryStoriesPage() {
       <ConfirmationDialog
         open={Boolean(deleteTarget)}
         title="গল্প মুছে ফেলুন"
-        description={`আপনি কি নিশ্চিতভাবে "${deleteTarget?.title ?? ""}" মুছে ফেলতে চান?`}
+        description={`আপনি কি নিশ্চিতভাবে "${deleteTarget?.title ?? ""}" গল্পটি মুছে ফেলতে চান?`}
         confirmLabel="মুছে ফেলুন"
         loading={deleting}
         onConfirm={() => void handleConfirmDelete()}

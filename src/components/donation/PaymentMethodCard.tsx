@@ -10,23 +10,11 @@ interface PaymentMethodCardProps {
   onSelect: (method: PaymentMethod) => void;
 }
 
-const METHOD_ACCENTS: Record<string, { badge: string; ring: string }> = {
-  bkash: {
-    badge: "bg-[#E2136E]/10 text-[#E2136E] border-[#E2136E]/30",
-    ring: "border-[#A50016] bg-[#A50016]/[0.06] ring-2 ring-[#A50016]/30",
-  },
-  nagad: {
-    badge: "bg-[#F15A22]/10 text-[#d84a16] border-[#F15A22]/30",
-    ring: "border-[#A50016] bg-[#A50016]/[0.06] ring-2 ring-[#A50016]/30",
-  },
-  rocket: {
-    badge: "bg-[#8C3494]/10 text-[#8C3494] border-[#8C3494]/30",
-    ring: "border-[#A50016] bg-[#A50016]/[0.06] ring-2 ring-[#A50016]/30",
-  },
-  bank_transfer: {
-    badge: "bg-[#008046]/10 text-[#008046] border-[#008046]/25",
-    ring: "border-[#A50016] bg-[#A50016]/[0.06] ring-2 ring-[#A50016]/30",
-  },
+const METHOD_BADGES: Record<string, string> = {
+  bkash: "bg-[#E2136E]/[0.08] text-[#C2105D] border-[#E2136E]/20",
+  nagad: "bg-[#F15A22]/[0.08] text-[#C94312] border-[#F15A22]/20",
+  rocket: "bg-[#8C3494]/[0.08] text-[#7A2B82] border-[#8C3494]/20",
+  bank_transfer: "bg-[#028D47]/[0.08] text-[#027239] border-[#028D47]/20",
 };
 
 export function PaymentMethodCard({
@@ -34,10 +22,8 @@ export function PaymentMethodCard({
   selected,
   onSelect,
 }: PaymentMethodCardProps) {
-  const accent = METHOD_ACCENTS[method.code] ?? {
-    badge: "bg-[#008046]/10 text-[#008046] border-[#008046]/25",
-    ring: "border-[#A50016] bg-[#A50016]/[0.06] ring-2 ring-[#A50016]/30",
-  };
+  const badgeClass =
+    METHOD_BADGES[method.code] ?? "bg-[#028D47]/[0.08] text-[#027239] border-[#028D47]/20";
   const isBank = method.code === "bank_transfer";
 
   return (
@@ -46,41 +32,41 @@ export function PaymentMethodCard({
       onClick={() => onSelect(method)}
       aria-pressed={selected}
       className={cn(
-        "flex min-h-[72px] w-full items-center justify-between gap-3 rounded-xl border p-4 text-left transition-all cursor-pointer",
+        "flex min-h-[68px] w-full cursor-pointer items-center justify-between gap-3 rounded-[12px] border p-3.5 text-left transition-colors",
         selected
-          ? accent.ring
-          : "border-[#E8EAE5] bg-white hover:border-[#008046]/40 hover:bg-[#FAFAF7]",
+          ? "border-[#780107] bg-[#780107]/[0.03]"
+          : "border-[#E7EBE7] bg-white hover:border-[#780107]/40 hover:bg-[#F8F9F7]",
       )}
     >
       <div className="flex min-w-0 items-center gap-3">
         <div
           className={cn(
-            "flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border",
-            accent.badge,
+            "flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border",
+            badgeClass,
           )}
         >
           {isBank ? (
-            <Building2 className="h-5 w-5" aria-hidden="true" />
+            <Building2 className="h-4.5 w-4.5" aria-hidden="true" />
           ) : (
-            <Smartphone className="h-5 w-5" aria-hidden="true" />
+            <Smartphone className="h-4.5 w-4.5" aria-hidden="true" />
           )}
         </div>
         <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-[#334155] sm:text-base">
+          <p className="truncate text-[14.5px] font-semibold text-[#1F1F1F]">
             {method.displayNameBn ?? method.name}
           </p>
           {method.accountType ? (
-            <p className="truncate text-xs text-[#64748B]">{method.accountType}</p>
+            <p className="truncate text-[12px] text-[#68736D]">{method.accountType}</p>
           ) : null}
         </div>
       </div>
 
       {selected ? (
-        <CheckCircle2 className="h-5 w-5 shrink-0 text-[#A50016]" aria-hidden="true" />
+        <CheckCircle2 className="h-4.5 w-4.5 shrink-0 text-[#780107]" aria-hidden="true" />
       ) : (
         <span
           aria-hidden="true"
-          className="h-5 w-5 shrink-0 rounded-full border-2 border-[#E8EAE5]"
+          className="h-4.5 w-4.5 shrink-0 rounded-full border border-[#D4DCD4]"
         />
       )}
     </button>

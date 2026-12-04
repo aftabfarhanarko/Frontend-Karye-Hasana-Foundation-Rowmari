@@ -1,20 +1,26 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CheckCircle2, Eye, Loader2, XCircle } from "lucide-react";
+import { CheckCircle2, Clock, Eye, Loader2, Wallet, XCircle } from "lucide-react";
 import {
+  ActionMenu,
+  ConfirmationDialog,
+  DataTable,
+  DetailsDrawer,
   EmptyState,
   ErrorState,
   FilterDropdown,
   FormTextarea,
   LoadingSkeleton,
-  Modal,
   PageHeader,
   PaginationBar,
-  PrimaryButton,
   SearchInput,
   SecondaryButton,
+  StatCard,
   StatusBadge,
+  SuccessButton,
+  DangerButton,
+  TableToolbar,
 } from "@/components/dashboard/AdminUi";
 import type { AdminDonation, DonationStatus } from "@/lib/api/admin";
 import {
@@ -22,7 +28,7 @@ import {
   useUpdateAdminDonationStatusMutation,
 } from "@/store/redux/kjfrApi";
 import { useAdminStore } from "@/store/use-admin-store";
-import { formatBdt, formatBengaliDate } from "@/lib/utils/format";
+import { formatBdt, formatBengaliDate, toBengaliDigits } from "@/lib/utils/format";
 
 const PAGE_SIZE = 10;
 
@@ -36,6 +42,14 @@ export default function DashboardDonationsPage() {
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<AdminDonation | null>(null);
   const [adminNotes, setAdminNotes] = useState("");
+  const [confirmRejectOpen, setConfirmRejectOpen] = useState(false);
+
+  const pendingCount = donations.filter((d) => d.status === "PENDING").length;
+  const approvedCount = donations.filter((d) => d.status === "APPROVED").length;
+  const rejectedCount = donations.filter((d) => d.status === "REJECTED").length;
+  const approvedSum = donations
+    .filter((d) => d.status === "APPROVED")
+    .reduce((sum, d) => sum + Number(d.amount), 0);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -57,6 +71,12 @@ export default function DashboardDonationsPage() {
   const safePage = Math.min(page, totalPages);
   const paginated = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
+  const openDetails = (d: AdminDonation) => {
+    setSelected(d);
+    setAdminNotes(d.adminNotes ?? "");
+    setConfirmRejectOpen(false);
+  };
+
   const handleStatusChange = async (status: "APPROVED" | "REJECTED") => {
     if (!selected) return;
     try {
@@ -69,6 +89,7 @@ export default function DashboardDonationsPage() {
         title: status === "APPROVED" ? "অনুদান অনুমোদিত হয়েছে" : "অনুদান বাতিল করা হয়েছে",
         variant: status === "APPROVED" ? "success" : "info",
       });
+      setConfirmRejectOpen(false);
       setSelected(null);
       setAdminNotes("");
     } catch (err) {
@@ -86,34 +107,69 @@ export default function DashboardDonationsPage() {
   return (
     <div className="space-y-5">
       <PageHeader
+        breadcrumb={[{ label: "অনুদান যাচাই ও ব্যবস্থাপনা" }]}
         title="অনুদান যাচাই ও ব্যবস্থাপনা"
-        description="ম্যানুয়াল অনুদানসমূহ যাচাই করে অনুমোদন (APPROVE) বা বাতিল (REJECT) করুন।"
+        description="ম্যানুয়াল অনুদানসমূহ যাচাই করে অনুমোদন (APPROVE) অথবা বাতিল (REJECT) করুন।"
       />
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <SearchInput
-          value={search}
-          onChange={(v) => {
-            setSearch(v);
-            setPage(1);
-          }}
-          placeholder="নাম, মোবাইল বা TrxID খুঁজুন..."
+      {/* Summary Cards */}
+      <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+        <StatCard
+          label="মোট জমা"
+          value={toBengaliDigits(donations.length)}
+          sublabel={formatBdt(approvedSum)}
+          icon={<Wallet className="h-4.5 w-4.5" />}
+          tone="neutral"
         />
-        <FilterDropdown
-          label="অনুদান স্ট্যাটাস"
-          value={statusFilter}
-          onChange={(v) => {
-            setStatusFilter(v as "ALL" | DonationStatus);
-            setPage(1);
-          }}
-          options={[
-            { value: "ALL", label: "সব স্ট্যাটাস" },
-            { value: "PENDING", label: "Pending" },
-            { value: "APPROVED", label: "Approved" },
-            { value: "REJECTED", label: "Rejected" },
-          ]}
+        <StatCard
+          label="অপেক্ষমাণ (Pending)"
+          value={toBengaliDigits(pendingCount)}
+          icon={<Clock className="h-4.5 w-4.5" />}
+          tone="amber"
+        />
+        <StatCard
+          label="অনুমোদিত (Approved)"
+          value={toBengaliDigits(approvedCount)}
+          icon={<CheckCircle2 className="h-4.5 w-4.5" />}
+          tone="green"
+        />
+        <StatCard
+          label="বাতিল (Rejected)"
+          value={toBengaliDigits(rejectedCount)}
+          icon={<XCircle className="h-4.5 w-4.5" />}
+          tone="red"
         />
       </div>
+
+      {/* Unified Search & Filter Toolbar */}
+      <TableToolbar
+        search={
+          <SearchInput
+            value={search}
+            onChange={(v) => {
+              setSearch(v);
+              setPage(1);
+            }}
+            placeholder="নাম, মোবাইল বা TrxID খুঁজুন..."
+          />
+        }
+        filters={
+          <FilterDropdown
+            label="অনুদান স্ট্যাটাস"
+            value={statusFilter}
+            onChange={(v) => {
+              setStatusFilter(v as "ALL" | DonationStatus);
+              setPage(1);
+            }}
+            options={[
+              { value: "ALL", label: "সব স্ট্যাটাস" },
+              { value: "PENDING", label: "Pending" },
+              { value: "APPROVED", label: "Approved" },
+              { value: "REJECTED", label: "Rejected" },
+            ]}
+          />
+        }
+      />
 
       {isLoading ? (
         <LoadingSkeleton rows={5} />
@@ -129,53 +185,61 @@ export default function DashboardDonationsPage() {
         />
       ) : (
         <>
-          {/* Mobile Card View */}
+          {/* Mobile Compact Record Cards */}
           <div className="space-y-3 md:hidden">
             {paginated.map((d) => (
               <div
                 key={d.id}
-                className="rounded-2xl border border-[#E8EAE5] bg-white p-4 shadow-[0_1px_2px_rgba(23,32,42,0.04)]"
+                className="rounded-[12px] border border-[#E8ECE8] bg-white p-4"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-[#334155]">
+                    <p className="truncate text-[14px] font-semibold text-[#202923]">
                       {d.donorName || "নাম প্রকাশে অনিচ্ছুক"}
                     </p>
-                    <p className="text-xs text-[#64748B]">{d.donorMobile}</p>
+                    <p className="text-[12px] text-[#69736D]">{d.donorMobile}</p>
                   </div>
-                  {d.status === "APPROVED" ? (
-                    <StatusBadge label="Approved" variant="success" />
-                  ) : d.status === "REJECTED" ? (
-                    <StatusBadge label="Rejected" variant="danger" />
-                  ) : (
-                    <StatusBadge label="Pending" variant="warning" />
-                  )}
+                  <StatusBadge
+                    label={
+                      d.status === "APPROVED"
+                        ? "Approved"
+                        : d.status === "REJECTED"
+                          ? "Rejected"
+                          : "Pending"
+                    }
+                    variant={
+                      d.status === "APPROVED"
+                        ? "success"
+                        : d.status === "REJECTED"
+                          ? "danger"
+                          : "warning"
+                    }
+                  />
                 </div>
 
-                <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-[#FAFAF7] p-3 text-xs">
+                <div className="mt-3 grid grid-cols-2 gap-2 rounded-[10px] border border-[#E8ECE8] bg-[#F8F9F7] p-2.5 text-[12px]">
                   <div>
-                    <p className="text-[#64748B]">পরিমাণ</p>
-                    <p className="font-bold text-[#009B55]">{formatBdt(Number(d.amount))}</p>
+                    <p className="text-[#69736D]">পরিমাণ</p>
+                    <p className="font-semibold tabular-nums text-[#028D47]">
+                      {formatBdt(Number(d.amount))}
+                    </p>
                   </div>
                   <div>
-                    <p className="text-[#64748B]">TrxID</p>
-                    <p className="truncate font-mono font-semibold text-[#334155]">
+                    <p className="text-[#69736D]">TrxID</p>
+                    <p className="truncate font-mono font-semibold text-[#202923]">
                       {d.transactionId}
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-3 flex items-center justify-between">
-                  <span className="text-xs text-[#64748B]">
+                  <span className="text-[12px] text-[#69736D]">
                     {formatBengaliDate(d.createdAt)}
                   </span>
                   <SecondaryButton
                     type="button"
-                    onClick={() => {
-                      setSelected(d);
-                      setAdminNotes(d.adminNotes ?? "");
-                    }}
-                    className="min-h-[40px] px-3 py-1.5 text-xs"
+                    onClick={() => openDetails(d)}
+                    className="min-h-[36px] px-3 py-1.5 text-[12px]"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     <span>বিস্তারিত</span>
@@ -185,133 +249,164 @@ export default function DashboardDonationsPage() {
             ))}
           </div>
 
-          {/* Desktop Table View */}
-          <div className="hidden overflow-x-auto rounded-2xl border border-[#E8EAE5] bg-white shadow-[0_1px_2px_rgba(23,32,42,0.04)] md:block">
-            <table className="w-full text-left text-sm">
+          {/* Desktop Clean White Table */}
+          <div className="hidden md:block">
+            <DataTable minWidth="min-w-[760px]">
               <thead>
-                <tr className="border-b border-[#E8EAE5] bg-[#FAFAF7] text-xs text-[#64748B]">
-                  <th className="px-4 py-3.5 font-semibold">দাতা</th>
-                  <th className="px-4 py-3.5 font-semibold">তহবিল ও মাধ্যম</th>
-                  <th className="px-4 py-3.5 font-semibold">পরিমাণ</th>
-                  <th className="px-4 py-3.5 font-semibold">TrxID</th>
-                  <th className="px-4 py-3.5 font-semibold">অবস্থা</th>
-                  <th className="px-4 py-3.5 font-semibold">তারিখ</th>
-                  <th className="px-4 py-3.5 text-right font-semibold">অ্যাকশন</th>
+                <tr className="border-b border-[#E8ECE8] bg-[#F7F8F6] text-[12px] font-semibold text-[#69736D]">
+                  <th className="px-4 py-3">দাতা</th>
+                  <th className="px-4 py-3">পেমেন্ট মাধ্যম ও তহবিল</th>
+                  <th className="px-4 py-3">TrxID</th>
+                  <th className="px-4 py-3 text-right">পরিমাণ</th>
+                  <th className="px-4 py-3">তারিখ</th>
+                  <th className="px-4 py-3">অবস্থা</th>
+                  <th className="px-4 py-3 text-right">অ্যাকশন</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8EAE5]/70">
+              <tbody className="divide-y divide-[#E8ECE8]">
                 {paginated.map((d) => (
-                  <tr key={d.id} className="hover:bg-[#FAFAF7]/60">
-                    <td className="px-4 py-3.5">
-                      <p className="font-semibold text-[#334155]">
+                  <tr key={d.id} className="transition-colors hover:bg-[#F5F7F4]">
+                    <td className="px-4 py-3">
+                      <p className="font-semibold text-[#202923]">
                         {d.donorName || "নাম প্রকাশে অনিচ্ছুক"}
                       </p>
-                      <p className="text-xs text-[#64748B]">{d.donorMobile}</p>
+                      <p className="text-[12px] text-[#69736D]">{d.donorMobile}</p>
                     </td>
-                    <td className="px-4 py-3.5 text-xs">
-                      <p className="font-semibold text-[#334155]">
-                        {d.fundTitle || "সাধারণ তহবিল"}
-                      </p>
-                      <p className="text-[#64748B]">
+                    <td className="px-4 py-3">
+                      <p className="font-medium text-[#202923]">{d.fundTitle || "সাধারণ তহবিল"}</p>
+                      <p className="text-[12px] text-[#69736D]">
                         {d.paymentMethodName || d.paymentMethodType} ({d.senderAccountNumber})
                       </p>
                     </td>
-                    <td className="px-4 py-3.5 font-bold text-[#009B55]">
-                      {formatBdt(Number(d.amount))}
-                    </td>
-                    <td className="px-4 py-3.5 font-mono text-xs text-[#334155]">
+                    <td className="px-4 py-3 font-mono text-[12px] text-[#202923]">
                       {d.transactionId}
                     </td>
-                    <td className="px-4 py-3.5">
-                      {d.status === "APPROVED" ? (
-                        <StatusBadge label="Approved" variant="success" />
-                      ) : d.status === "REJECTED" ? (
-                        <StatusBadge label="Rejected" variant="danger" />
-                      ) : (
-                        <StatusBadge label="Pending" variant="warning" />
-                      )}
+                    <td className="px-4 py-3 text-right font-semibold tabular-nums text-[#028D47]">
+                      {formatBdt(Number(d.amount))}
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#64748B]">
+                    <td className="px-4 py-3 text-[12px] text-[#69736D]">
                       {formatBengaliDate(d.createdAt)}
                     </td>
-                    <td className="px-4 py-3.5 text-right">
-                      <SecondaryButton
-                        type="button"
-                        onClick={() => {
-                          setSelected(d);
-                          setAdminNotes(d.adminNotes ?? "");
-                        }}
-                        className="min-h-[38px] px-3 py-1.5 text-xs"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        <span>দেখুন</span>
-                      </SecondaryButton>
+                    <td className="px-4 py-3">
+                      <StatusBadge
+                        label={
+                          d.status === "APPROVED"
+                            ? "Approved"
+                            : d.status === "REJECTED"
+                              ? "Rejected"
+                              : "Pending"
+                        }
+                        variant={
+                          d.status === "APPROVED"
+                            ? "success"
+                            : d.status === "REJECTED"
+                              ? "danger"
+                              : "warning"
+                        }
+                      />
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      <ActionMenu
+                        items={[
+                          {
+                            label: "বিস্তারিত দেখুন ও যাচাই",
+                            icon: <Eye className="h-3.5 w-3.5" />,
+                            onClick: () => openDetails(d),
+                          },
+                        ]}
+                      />
                     </td>
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </DataTable>
           </div>
 
-          <PaginationBar page={safePage} totalPages={totalPages} onPageChange={setPage} />
+          <PaginationBar
+            page={safePage}
+            totalPages={totalPages}
+            totalItems={filtered.length}
+            onPageChange={setPage}
+          />
         </>
       )}
 
-      <Modal
+      {/* Details Slide-Over Drawer */}
+      <DetailsDrawer
         open={Boolean(selected)}
         title="অনুদান বিস্তারিত ও যাচাই"
+        subtitle={selected ? `TrxID: ${selected.transactionId}` : undefined}
         onClose={() => setSelected(null)}
       >
         {selected ? (
-          <div className="space-y-4 text-sm">
-            <div className="grid gap-3 rounded-xl border border-[#E8EAE5] bg-[#FAFAF7] p-4 sm:grid-cols-2">
+          <div className="space-y-5 text-[13px]">
+            <div className="grid gap-3 rounded-[12px] border border-[#E8ECE8] bg-[#F8F9F7] p-4 sm:grid-cols-2">
               <div>
-                <p className="text-xs text-[#64748B]">দাতার নাম</p>
-                <p className="font-bold text-[#334155]">
+                <p className="text-[11.5px] text-[#69736D]">দাতার নাম</p>
+                <p className="mt-0.5 font-semibold text-[#202923]">
                   {selected.donorName || "নাম প্রকাশে অনিচ্ছুক"}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-[#64748B]">মোবাইল</p>
-                <p className="font-bold text-[#334155]">{selected.donorMobile}</p>
+                <p className="text-[11.5px] text-[#69736D]">মোবাইল নম্বর</p>
+                <p className="mt-0.5 font-semibold text-[#202923]">{selected.donorMobile}</p>
               </div>
               <div>
-                <p className="text-xs text-[#64748B]">পরিমাণ</p>
-                <p className="font-bold text-[#009B55]">{formatBdt(Number(selected.amount))}</p>
+                <p className="text-[11.5px] text-[#69736D]">পরিমাণ</p>
+                <p className="mt-0.5 font-semibold tabular-nums text-[#028D47]">
+                  {formatBdt(Number(selected.amount))}
+                </p>
               </div>
               <div>
-                <p className="text-xs text-[#64748B]">TrxID</p>
-                <p className="font-mono font-bold text-[#334155]">{selected.transactionId}</p>
+                <p className="text-[11.5px] text-[#69736D]">TrxID</p>
+                <p className="mt-0.5 font-mono font-semibold text-[#202923]">
+                  {selected.transactionId}
+                </p>
               </div>
               <div>
-                <p className="text-xs text-[#64748B]">প্রেরকের নম্বর</p>
-                <p className="font-semibold text-[#334155]">{selected.senderAccountNumber}</p>
+                <p className="text-[11.5px] text-[#69736D]">পেমেন্ট মাধ্যম ও নম্বর</p>
+                <p className="mt-0.5 font-medium text-[#202923]">
+                  {selected.paymentMethodName || selected.paymentMethodType} —{" "}
+                  {selected.senderAccountNumber}
+                </p>
               </div>
               <div>
-                <p className="text-xs text-[#64748B]">বর্তমান অবস্থা</p>
-                <p className="font-bold text-[#334155]">{selected.status}</p>
+                <p className="text-[11.5px] text-[#69736D]">জমার তারিখ ও অবস্থা</p>
+                <div className="mt-1 flex items-center gap-2">
+                  <StatusBadge
+                    label={selected.status}
+                    variant={
+                      selected.status === "APPROVED"
+                        ? "success"
+                        : selected.status === "REJECTED"
+                          ? "danger"
+                          : "warning"
+                    }
+                  />
+                  <span className="text-[11.5px] text-[#69736D]">
+                    {formatBengaliDate(selected.createdAt)}
+                  </span>
+                </div>
               </div>
             </div>
 
             {selected.donorNotes ? (
-              <div>
-                <p className="mb-1 text-xs font-semibold text-[#64748B]">দাতার নোট</p>
-                <p className="rounded-xl border border-[#E8EAE5] p-3 text-xs text-[#334155]">
-                  {selected.donorNotes}
-                </p>
+              <div className="rounded-[12px] border border-[#E8ECE8] bg-white p-4">
+                <p className="mb-1 text-[11.5px] font-semibold text-[#69736D]">দাতার মন্তব্য</p>
+                <p className="text-[13px] leading-relaxed text-[#202923]">{selected.donorNotes}</p>
               </div>
             ) : null}
 
             {selected.paymentScreenshotUrl ? (
-              <div>
-                <p className="mb-1 text-xs font-semibold text-[#64748B]">পেমেন্ট স্ক্রিনশট</p>
+              <div className="rounded-[12px] border border-[#E8ECE8] bg-white p-4">
+                <p className="mb-2 text-[11.5px] font-semibold text-[#69736D]">পেমেন্ট প্রমাণপত্র</p>
                 <a
                   href={selected.paymentScreenshotUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs font-semibold text-[#A50016] underline"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#780107] underline"
                 >
-                  স্ক্রিনশট দেখুন ↗
+                  সংযুক্ত স্ক্রিনশট দেখুন ↗
                 </a>
               </div>
             ) : null}
@@ -321,27 +416,22 @@ export default function DashboardDonationsPage() {
               rows={3}
               value={adminNotes}
               onChange={(e) => setAdminNotes(e.target.value)}
-              placeholder="ঐচ্ছিক নোট লিখুন..."
+              placeholder="যাচাই সংক্রান্ত নোট লিখুন..."
             />
 
-            <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
-              <PrimaryButton
+            <div className="flex flex-col-reverse gap-2 border-t border-[#E8ECE8] pt-4 sm:flex-row sm:justify-end">
+              <DangerButton
                 type="button"
                 disabled={submitting}
-                onClick={() => void handleStatusChange("REJECTED")}
+                onClick={() => setConfirmRejectOpen(true)}
               >
-                {submitting ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <XCircle className="h-4 w-4" />
-                )}
+                <XCircle className="h-4 w-4" />
                 <span>বাতিল (REJECT)</span>
-              </PrimaryButton>
-              <button
+              </DangerButton>
+              <SuccessButton
                 type="button"
                 disabled={submitting}
                 onClick={() => void handleStatusChange("APPROVED")}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#009B55] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#008046] disabled:opacity-60 cursor-pointer"
               >
                 {submitting ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -349,11 +439,21 @@ export default function DashboardDonationsPage() {
                   <CheckCircle2 className="h-4 w-4" />
                 )}
                 <span>অনুমোদন (APPROVE)</span>
-              </button>
+              </SuccessButton>
             </div>
           </div>
         ) : null}
-      </Modal>
+      </DetailsDrawer>
+
+      <ConfirmationDialog
+        open={confirmRejectOpen}
+        title="অনুদান বাতিল নিশ্চিত করুন"
+        description={`আপনি কি নিশ্চিতভাবে TrxID "${selected?.transactionId ?? ""}" অনুদানটি বাতিল (REJECT) করতে চান?`}
+        confirmLabel="বাতিল করুন"
+        loading={submitting}
+        onConfirm={() => void handleStatusChange("REJECTED")}
+        onClose={() => setConfirmRejectOpen(false)}
+      />
     </div>
   );
 }

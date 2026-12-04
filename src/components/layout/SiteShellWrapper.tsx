@@ -9,7 +9,7 @@ import { AosProvider } from "@/components/ui/AosProvider";
 
 export function SiteShellWrapper({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isDashboard = pathname?.startsWith("/dashboard") || pathname === "/login";
+  const isDashboard = pathname?.startsWith("/dashboard");
 
   if (isDashboard) {
     return <>{children}</>;

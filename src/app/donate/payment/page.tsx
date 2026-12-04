@@ -22,10 +22,10 @@ export default function DonatePaymentPage() {
         ]}
         eyebrow="STEP 2 OF 3 — PAYMENT INSTRUCTIONS"
         title="পেমেন্ট নির্দেশনা ও অনুদান নিশ্চিতকরণ"
-        description="আপনার পছন্দের পেমেন্ট মাধ্যম নির্বাচন করে নির্ধারিত নম্বরের তথ্য দেখুন এবং ট্রানজেকশন রেফারেন্স জমা দিন (লোকাল ডেমোনস্ট্রেশন মোড)।"
+        description="সহজ ২টি ধাপে আপনার অনুদান সম্পন্ন করুন — প্রথমে পেমেন্ট মাধ্যম নির্বাচন করে নির্ধারিত নম্বরে অর্থ পাঠান, এরপর ট্রানজেকশন তথ্য জমা দিন।"
       />
 
-      <section className="bg-white py-10 sm:py-14">
+      <section className="bg-white py-8 sm:py-12">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-6 lg:px-8">
           <PaymentWorkflowClient initialFunds={initialFunds} />
         </div>
