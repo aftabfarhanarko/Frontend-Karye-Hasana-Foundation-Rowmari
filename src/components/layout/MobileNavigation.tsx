@@ -10,11 +10,13 @@ import {
   Home,
   Image as ImageIcon,
   Layers,
+  LayoutDashboard,
+  LogIn,
+  LogOut,
   MapPin,
   Megaphone,
   Menu,
   Network,
-  User,
   Users,
   UsersRound,
   X,
@@ -24,12 +26,17 @@ import {
   SITE_BRAND,
   type SidebarIconKey,
 } from "@/constants/site";
+import type { AdminUser } from "@/lib/api/admin";
+import { getAdminAvatarUrl } from "@/hooks/useOptionalAdminSession";
+import { useLogoutAdminMutation } from "@/store/redux/kjfrApi";
 import { useUiStore } from "@/store/use-ui-store";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { cn } from "@/lib/utils/cn";
 
 interface MobileNavigationProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  admin?: AdminUser | null;
 }
 
 function SidebarIcon({
@@ -63,11 +70,23 @@ function SidebarIcon({
   }
 }
 
-export function MobileNavigation({ open, onOpenChange }: MobileNavigationProps) {
+export function MobileNavigation({ open, onOpenChange, admin = null }: MobileNavigationProps) {
   const pathname = usePathname();
   const locale = useUiStore((s) => s.locale);
   const setLocale = useUiStore((s) => s.setLocale);
+  const [logoutAdmin] = useLogoutAdminMutation();
   const isEnglish = locale === "en";
+  const avatarSrc = getAdminAvatarUrl(admin);
+
+  const handleLogout = async () => {
+    try {
+      await logoutAdmin().unwrap();
+    } catch {
+      // Clear local drawer regardless of network response
+    } finally {
+      onOpenChange(false);
+    }
+  };
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -215,23 +234,60 @@ export function MobileNavigation({ open, onOpenChange }: MobileNavigationProps) 
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
-              <Link
-                href="/account"
-                onClick={() => onOpenChange(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#E6B85C] bg-[#F3DF8E]/80 px-3 py-2.5 text-sm font-bold text-[#334155] transition-colors hover:bg-[#F3DF8E]"
-              >
-                <User className="h-4 w-4 text-[#334155]" aria-hidden="true" />
-                <span>{isEnglish ? "My Account" : "আমার অ্যাকাউন্ট"}</span>
-              </Link>
+            {admin ? (
+              <div className="space-y-2">
+                <Link
+                  href="/dashboard"
+                  onClick={() => onOpenChange(false)}
+                  className="flex items-center gap-3 rounded-lg border border-[#E8ECE8] bg-[#F8F9F7] px-3 py-2.5 transition-colors hover:border-[#780107] hover:bg-white"
+                >
+                  <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#E8ECE8] bg-white">
+                    <SafeImage
+                      key={avatarSrc}
+                      src={avatarSrc}
+                      fallbackSrc="/images/avatar-placeholder.svg"
+                      alt={admin.fullName}
+                      fill
+                      sizes="40px"
+                      className="object-cover object-top"
+                    />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-[#1F1F1F]">
+                      {admin.fullName}
+                    </p>
+                    <p className="truncate text-xs text-[#333333]">{admin.email}</p>
+                  </div>
+                </Link>
+                <div className="grid grid-cols-2 gap-2">
+                  <Link
+                    href="/dashboard"
+                    onClick={() => onOpenChange(false)}
+                    className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#780107] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#5D0105]"
+                  >
+                    <LayoutDashboard className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{isEnglish ? "Dashboard" : "ড্যাশবোর্ড"}</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => void handleLogout()}
+                    className="flex min-h-[42px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#E8ECE8] bg-white px-3 py-2 text-xs font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F9F7]"
+                  >
+                    <LogOut className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{isEnglish ? "Logout" : "লগআউট"}</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
               <Link
                 href="/login"
                 onClick={() => onOpenChange(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#A50016]/25 bg-[#A50016] px-3 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#8A0012]"
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#780107] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#5D0105]"
               >
+                <LogIn className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{isEnglish ? "Admin Login" : "অ্যাডমিন লগইন"}</span>
               </Link>
-            </div>
+            )}
           </div>
         </Dialog.Content>
       </Dialog.Portal>

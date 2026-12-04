@@ -11,6 +11,9 @@ export interface AdminUser {
   email: string;
   fullName: string;
   role: "SUPER_ADMIN";
+  avatarUrl?: string | null;
+  photoUrl?: string | null;
+  imageUrl?: string | null;
   isActive: boolean;
   lastLoginAt: string | null;
   createdAt: string;

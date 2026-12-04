@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DEMO_FINANCIAL_METRICS } from "@/data/financial.mock";
 import { getFinancialLedger, getFinancialSummary } from "@/lib/data";
 import { formatBdt } from "@/lib/utils/format";
 import { InternalPageHeader } from "@/components/shared/InternalPageHeader";
@@ -18,28 +19,11 @@ export default function FinancialReportsPage() {
   const summary = getFinancialSummary();
   const ledger = getFinancialLedger();
 
-  const metrics = [
-    {
-      label: "মোট প্রাপ্ত আয় ও অনুদান (নমুনা)",
-      value: formatBdt(summary.totalIncome),
-      tone: "text-[#028D47]",
-    },
-    {
-      label: "মোট মানবিক বিতরণ ও ব্যয় (নমুনা)",
-      value: formatBdt(summary.totalDisbursed),
-      tone: "text-[#780107]",
-    },
-    {
-      label: "বর্তমান তহবিল স্থিতি (নমুনা)",
-      value: formatBdt(summary.closingBalance),
-      tone: "text-[#1F1F1F]",
-    },
-    {
-      label: "কিস্তি ফেরত হার / পরিচালনা ব্যয়",
-      value: `${summary.qardRecoveryRate} / ${summary.adminExpenseRatio}`,
-      tone: "text-[#028D47]",
-    },
-  ];
+  const metrics = DEMO_FINANCIAL_METRICS.map((item) => ({
+    label: item.label,
+    value: formatBdt(item.amountBdt),
+    tone: item.tone === "primary" ? "text-[#780107]" : "text-[#028D47]",
+  }));
 
   return (
     <div className="bg-white text-[#1F1F1F]">

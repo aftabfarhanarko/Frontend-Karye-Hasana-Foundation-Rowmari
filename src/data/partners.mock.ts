@@ -8,6 +8,7 @@ export interface EditorialPartnerMock {
   name: string;
   shortDescription: string;
   monogram: string;
+  logoUrl: string;
 }
 
 export const DEMO_PARTNERS_HEADER = {
@@ -22,23 +23,27 @@ export const DEMO_PARTNERS: EditorialPartnerMock[] = [
     name: "রৌমারী শিক্ষা সহায়তা ফোরাম",
     shortDescription: "স্থানীয় প্রাথমিক ও মাধ্যমিক বিদ্যালয় সমন্বয় সহযোগী",
     monogram: "RS",
+    logoUrl: "/images/partners/partner-education.svg",
   },
   {
     id: "partner-2",
     name: "ব্রহ্মপুত্র চর উন্নয়ন নেটওয়ার্ক",
     shortDescription: "চরাঞ্চল দুর্যোগ প্রস্তুতি ও জরুরি ত্রাণ সমন্বয়",
     monogram: "BC",
+    logoUrl: "/images/partners/partner-riverine.svg",
   },
   {
     id: "partner-3",
     name: "কুড়িগ্রাম কমিউনিটি স্বাস্থ্য সেবা",
     shortDescription: "ভ্রাম্যমাণ মেডিকেল ক্যাম্প ও চক্ষু চিকিৎসা সহায়তা",
     monogram: "KH",
+    logoUrl: "/images/partners/partner-health.svg",
   },
   {
     id: "partner-4",
     name: "উত্তরাঞ্চল যুব স্বেচ্ছাসেবী সংঘ",
     shortDescription: "মাঠ পর্যায়ে জরিপ, স্বেচ্ছাসেবী ও বিতরণ সমন্বয়",
     monogram: "UY",
+    logoUrl: "/images/partners/partner-volunteer.svg",
   },
 ];

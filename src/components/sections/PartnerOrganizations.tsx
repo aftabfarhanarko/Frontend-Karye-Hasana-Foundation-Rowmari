@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { DEMO_PARTNERS, DEMO_PARTNERS_HEADER } from "@/data/partners.mock";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 
@@ -23,17 +24,19 @@ export function PartnerOrganizations() {
               key={partner.id}
               data-aos="fade-up"
               data-aos-delay={String(idx * 65)}
-              className="flex items-start gap-3.5 py-5 sm:rounded-[12px] sm:border sm:border-[#E8ECE8] sm:bg-white sm:p-5"
+              className="group flex items-start gap-3.5 py-5 transition-colors sm:rounded-[12px] sm:border sm:border-[#E8ECE8] sm:bg-white sm:p-5 sm:hover:border-[#780107]/35"
             >
-              {/* Neutral monogram logo placeholder */}
-              <div
-                aria-hidden="true"
-                className="font-en flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-[#E8ECE8] bg-[#F8F8F6] text-xs font-semibold tracking-wider text-[#780107]"
-              >
-                {partner.monogram}
+              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-[10px]">
+                <Image
+                  src={partner.logoUrl}
+                  alt={partner.name}
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 object-contain"
+                />
               </div>
               <div className="min-w-0">
-                <h3 className="text-[16px] font-semibold leading-snug text-[#1F1F1F]">
+                <h3 className="text-[16px] font-semibold leading-snug text-[#1F1F1F] transition-colors group-hover:text-[#780107]">
                   {partner.name}
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#333333]">

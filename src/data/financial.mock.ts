@@ -4,12 +4,13 @@
  */
 
 export interface FinancialMetricMock {
-  id: "cash-in" | "installment-collected" | "expense-disbursed" | "net-cash";
+  id: "permanent-balance" | "qard-capital" | "humanitarian-disbursed" | "disaster-relief";
+  numberBadge: string;
   label: string;
   amountBdt: number;
   prefix?: string;
   supportingText: string;
-  tone: "neutral" | "primary" | "accent";
+  tone: "primary" | "accent";
 }
 
 export const DEMO_FINANCIAL_HEADER = {
@@ -18,40 +19,43 @@ export const DEMO_FINANCIAL_HEADER = {
   subtitle: "সার্বিক ব্যালেন্স শিট ও মূল ক্যাশ — পূর্ণ স্বচ্ছতা ও জবাবদিহিতার সাথে পরিচালিত।",
   ctaLabel: "পূর্ণ আর্থিক প্রতিবেদন",
   ctaHref: "/financial-reports",
-  footnote: "* নমুনা সমন্বিত হিসাব (৩টি সক্রিয় তহবিলের ওপর ভিত্তি করে প্রদর্শিত ডেমোনস্ট্রেশন ডেটা)",
 } as const;
 
 export const DEMO_FINANCIAL_METRICS: FinancialMetricMock[] = [
   {
-    id: "cash-in",
-    label: "৩ ফান্ডের মোট ক্যাশ ইন",
-    amountBdt: 63500,
+    id: "permanent-balance",
+    numberBadge: "০১",
+    label: "বর্তমান অবশিষ্ট অর্থ (স্থায়ী তহবিল)",
+    amountBdt: 535000,
     prefix: "৳ ",
-    supportingText: "নমুনা তহবিল সংগ্রহ",
-    tone: "neutral",
-  },
-  {
-    id: "installment-collected",
-    label: "মোট কিস্তি আদায়",
-    amountBdt: 51998,
-    prefix: "+৳ ",
-    supportingText: "আবর্তনশীল আসল ফেরত",
+    supportingText: "স্থায়ী তহবিলের বর্তমান নিট স্থিতি",
     tone: "primary",
   },
   {
-    id: "expense-disbursed",
-    label: "মোট খরচ ও ঋণ বিতরণ",
-    amountBdt: 88996,
-    prefix: "−৳ ",
-    supportingText: "সরাসরি মাঠ পর্যায়ে ব্যয়",
+    id: "qard-capital",
+    numberBadge: "০২",
+    label: "মোট জমাকৃত মূলধন (কর্জে হাসানা তহবিলে অবদান)",
+    amountBdt: 1245000,
+    prefix: "৳ ",
+    supportingText: "কর্জে হাসানা আবর্তনশীল তহবিল",
     tone: "accent",
   },
   {
-    id: "net-cash",
-    label: "মোট অবশিষ্ট নেট ক্যাশ",
-    amountBdt: 63500 + 51998 - 88996,
+    id: "humanitarian-disbursed",
+    numberBadge: "০৩",
+    label: "মোট বিতরণকৃত অর্থ (সাধারণ মানবিক সহায়তা)",
+    amountBdt: 865000,
     prefix: "৳ ",
-    supportingText: "সমন্বিত স্থিতি",
+    supportingText: "শিক্ষা, চিকিৎসা ও জীবনমান উন্নয়ন ব্যয়",
     tone: "primary",
+  },
+  {
+    id: "disaster-relief",
+    numberBadge: "০৪",
+    label: "মোট দুর্যোগ সহায়তা",
+    amountBdt: 420000,
+    prefix: "৳ ",
+    supportingText: "বন্যা, শীতবস্ত্র ও জরুরি ত্রাণ সহায়তা",
+    tone: "accent",
   },
 ];

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDownToLine, ArrowRight, ArrowUpFromLine, Scale, Wallet } from "lucide-react";
+import { ArrowRight, Coins, HeartHandshake, Umbrella, Wallet } from "lucide-react";
 import {
   DEMO_FINANCIAL_HEADER,
   DEMO_FINANCIAL_METRICS,
@@ -10,16 +10,14 @@ import { CountUpNumber } from "@/components/ui/CountUpNumber";
 import { cn } from "@/lib/utils/cn";
 
 const ICON_MAP = {
-  "cash-in": Wallet,
-  "installment-collected": ArrowDownToLine,
-  "expense-disbursed": ArrowUpFromLine,
-  "net-cash": Scale,
+  "permanent-balance": Wallet,
+  "qard-capital": Coins,
+  "humanitarian-disbursed": HeartHandshake,
+  "disaster-relief": Umbrella,
 } as const;
 
-function getToneClasses(tone: FinancialMetricMock["tone"]) {
-  if (tone === "primary") return "text-[#780107]";
-  if (tone === "accent") return "text-[#028D47]";
-  return "text-[#1F1F1F]";
+function getToneText(tone: FinancialMetricMock["tone"]) {
+  return tone === "primary" ? "text-[#780107]" : "text-[#028D47]";
 }
 
 export function FinancialTransparency() {
@@ -47,52 +45,49 @@ export function FinancialTransparency() {
           </Link>
         </div>
 
-        {/* Clean 2x2 Mobile -> 4 Horizontal Desktop Metric Row with Thin Dividers */}
-        <div className="mt-8 grid grid-cols-2 border-y border-[#E8ECE8] lg:mt-10 lg:grid-cols-4">
+        {/* Open 4-column editorial layout matching the pillars divider design (no boxed cards) */}
+        <div
+          data-aos="fade-up"
+          data-aos-delay="120"
+          className="mt-10 grid grid-cols-1 divide-y divide-[#E8ECE8] border-t border-[#E8ECE8] pt-2 lg:mt-12 lg:grid-cols-4 lg:divide-x lg:divide-y-0 lg:pt-0"
+        >
           {DEMO_FINANCIAL_METRICS.map((metric, idx) => {
             const Icon = ICON_MAP[metric.id];
-            const isLeftColMobile = idx % 2 === 0;
-            const isBottomRowMobile = idx >= 2;
+            const indexLabel = `0${idx + 1}`;
             return (
               <div
                 key={metric.id}
-                data-aos="fade-up"
-                data-aos-delay={String(idx * 70)}
-                className={cn(
-                  "flex flex-col justify-between px-3 py-6 sm:px-6 sm:py-7 lg:px-7",
-                  isLeftColMobile ? "border-r border-[#E8ECE8] lg:border-r" : "lg:border-r lg:last:border-r-0",
-                  isBottomRowMobile ? "border-t border-[#E8ECE8] lg:border-t-0" : "",
-                )}
+                className="flex items-start gap-4 py-6 lg:px-6 lg:first:pl-0 lg:last:pr-0 lg:pt-8 lg:pb-2"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold leading-snug text-[#333333] sm:text-[13.5px]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[#E8ECE8] bg-[#F8F8F6] text-[#780107]">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <p className="font-en text-xs font-semibold text-[#028D47]">
+                    {indexLabel}
+                  </p>
+                  <h3 className="mt-0.5 text-[16px] font-semibold leading-snug text-[#1F1F1F]">
                     {metric.label}
-                  </span>
-                  <Icon
-                    className={cn("h-4 w-4 shrink-0", getToneClasses(metric.tone))}
-                    aria-hidden="true"
-                  />
+                  </h3>
+                  <p
+                    className={cn(
+                      "mt-2 text-[22px] font-semibold tracking-tight tabular-nums sm:text-[24px]",
+                      getToneText(metric.tone),
+                    )}
+                  >
+                    <CountUpNumber
+                      value={Math.abs(metric.amountBdt)}
+                      prefix={metric.prefix ?? "৳ "}
+                    />
+                  </p>
+                  <p className="mt-1 text-[13.5px] leading-[1.6] text-[#333333]">
+                    {metric.supportingText}
+                  </p>
                 </div>
-
-                <p
-                  className={cn(
-                    "mt-3 text-[22px] font-semibold tracking-tight tabular-nums sm:text-[30px] lg:text-[32px]",
-                    getToneClasses(metric.tone),
-                  )}
-                >
-                  <CountUpNumber
-                    value={Math.abs(metric.amountBdt)}
-                    prefix={metric.prefix ?? "৳ "}
-                  />
-                </p>
-
-                <p className="mt-1.5 text-xs text-[#333333]">{metric.supportingText}</p>
               </div>
             );
           })}
         </div>
-
-        <p className="mt-3.5 text-xs text-[#333333]">{DEMO_FINANCIAL_HEADER.footnote}</p>
       </div>
     </section>
   );

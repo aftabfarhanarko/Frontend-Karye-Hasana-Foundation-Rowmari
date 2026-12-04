@@ -46,9 +46,18 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { label: "হোম", href: "/" },
   { label: "আমাদের সম্পর্কে", href: "/about" },
   { label: "কার্যক্রম", href: "/activities" },
-  { label: "দানকারী সদস্য", href: "/donors" },
-  { label: "কমিটি", href: "/committee" },
+  { label: "কর্জে হাসানা", href: "/qard-hasana" },
   { label: "যোগাযোগ", href: "/contact" },
+];
+
+export const MORE_NAV_ITEMS: NavItem[] = [
+  { label: "আর্থিক প্রতিবেদন", href: "/financial-reports" },
+  { label: "দানকারী সদস্য", href: "/donors" },
+  { label: "কার্যনির্বাহী কমিটি", href: "/committee" },
+  { label: "সম্মানিত উপদেষ্টামণ্ডলী", href: "/advisors" },
+  { label: "উপকারভোগীর গল্প", href: "/beneficiary-stories" },
+  { label: "নোটিশ ও বিজ্ঞপ্তি", href: "/notices" },
+  { label: "কার্যক্রমের গ্যালারি", href: "/gallery" },
 ];
 
 export const MOBILE_SIDEBAR_ITEMS: SidebarNavItem[] = [
@@ -71,10 +80,22 @@ export const MOBILE_SIDEBAR_ITEMS: SidebarNavItem[] = [
   },
   { labelBn: "দানকারী সদস্য", labelEn: "Donor Members", href: "/donors", icon: "donor-users" },
   {
-    labelBn: "কার্যকরী কমিটি ও উপদেষ্টা",
-    labelEn: "Executive Committee & Advisors",
+    labelBn: "কার্যনির্বাহী কমিটি",
+    labelEn: "Executive Committee",
     href: "/committee",
     icon: "committee",
+  },
+  {
+    labelBn: "সম্মানিত উপদেষ্টামণ্ডলী",
+    labelEn: "Advisory Board",
+    href: "/advisors",
+    icon: "users",
+  },
+  {
+    labelBn: "উপকারভোগীর গল্প",
+    labelEn: "Beneficiary Stories",
+    href: "/beneficiary-stories",
+    icon: "layers",
   },
   { labelBn: "নোটিশ", labelEn: "Notices", href: "/notices", icon: "megaphone" },
   { labelBn: "কার্যক্রমের ছবি", labelEn: "Activity Gallery", href: "/gallery", icon: "image" },

@@ -66,12 +66,12 @@ export function HeroSection({ hero }: HeroSectionProps) {
           </p>
 
           {(hero.founderName || hero.founderTitle || hero.founderOrganization) && (
-            <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-xs text-slate-100 backdrop-blur-xs sm:text-sm">
+            <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-slate-100 sm:text-base">
               {hero.founderName ? (
                 <span className="font-bold text-white">{hero.founderName}</span>
               ) : null}
               {hero.founderName && (hero.founderTitle || hero.founderOrganization) ? (
-                <span aria-hidden="true" className="text-white/40">
+                <span aria-hidden="true" className="text-white/50">
                   •
                 </span>
               ) : null}
@@ -79,20 +79,25 @@ export function HeroSection({ hero }: HeroSectionProps) {
                 <span className="font-semibold text-[#4ADE80]">{hero.founderTitle}</span>
               ) : null}
               {hero.founderTitle && hero.founderOrganization ? (
-                <span aria-hidden="true" className="text-white/40">
+                <span aria-hidden="true" className="text-white/50">
                   •
                 </span>
               ) : null}
               {hero.founderOrganization ? (
                 <span className="text-slate-200">{hero.founderOrganization}</span>
               ) : null}
-            </div>
+            </p>
           )}
 
-          <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
-            <Button asChild variant="primary" size="lg" className="w-full shadow-md sm:w-auto">
+          <div className="flex flex-row items-center gap-2 pt-2 sm:gap-3">
+            <Button
+              asChild
+              variant="primary"
+              size="lg"
+              className="min-h-[44px] flex-1 px-2.5 text-[12px] shadow-md sm:min-h-[52px] sm:w-auto sm:flex-none sm:px-7 sm:text-base"
+            >
               <Link href="/donate">
-                <HeartHandshake className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <HeartHandshake className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
                 <span>অনুদান প্রদান করুন</span>
               </Link>
             </Button>
@@ -100,11 +105,11 @@ export function HeroSection({ hero }: HeroSectionProps) {
               asChild
               variant="outline"
               size="lg"
-              className="w-full border-white/35 bg-white/10 text-white backdrop-blur-xs hover:border-white/60 hover:bg-white/20 hover:text-white sm:w-auto"
+              className="min-h-[44px] flex-1 border-white/45 bg-transparent px-2.5 text-[12px] text-white transition-all duration-200 hover:border-white/75 hover:bg-white/15 hover:text-white hover:backdrop-blur-xs sm:min-h-[52px] sm:w-auto sm:flex-none sm:px-7 sm:text-base"
             >
               <Link href={hero.primaryCta?.href || "/about"}>
                 <span>আমাদের সম্পর্কে জানুন</span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
               </Link>
             </Button>
           </div>
