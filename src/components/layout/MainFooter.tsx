@@ -3,23 +3,26 @@ import Image from "next/image";
 import { SITE_BRAND } from "@/constants/site";
 
 const MENU_LINKS = [
+  { label: "হোম", href: "/" },
   { label: "আমাদের সম্পর্কে", href: "/about" },
   { label: "কার্যক্রমসমূহ", href: "/activities" },
-  { label: "ব্লগ", href: "/blog" },
-  { label: "গ্যালারি", href: "/gallery" },
+  { label: "উপকারভোগীর গল্প", href: "/beneficiary-stories" },
+  { label: "কার্যক্রমের গ্যালারি", href: "/gallery" },
 ] as const;
 
 const JOIN_LINKS = [
-  { label: "নিয়মিত দাতা সদস্য", href: "/donors" },
-  { label: "আজীবন দাতা সদস্য", href: "/donors#lifetime" },
-  { label: "স্বেচ্ছাসেবক", href: "/volunteer" },
-  { label: "ক্যারিয়ার", href: "/career" },
+  { label: "অনুদান প্রদান করুন", href: "/donate" },
+  { label: "কর্জে হাসানার আবেদন", href: "/qard-hasana" },
+  { label: "দানকারী সদস্য", href: "/donors" },
+  { label: "কার্যনির্বাহী কমিটি", href: "/committee" },
+  { label: "সম্মানিত উপদেষ্টামণ্ডলী", href: "/advisors" },
 ] as const;
 
 const OTHER_LINKS = [
-  { label: "যোগাযোগ", href: "/contact" },
-  { label: "পরিষেবার শর্তাবলী", href: "/terms" },
-  { label: "গোপনীয়তা নীতি", href: "/privacy" },
+  { label: "আর্থিক প্রতিবেদন", href: "/financial-reports" },
+  { label: "নোটিশ ও বিজ্ঞপ্তি", href: "/notices" },
+  { label: "যোগাযোগ ও ঠিকানা", href: "/contact" },
+  { label: "অ্যাডমিন লগইন", href: "/login" },
 ] as const;
 
 const SOCIALS = [
@@ -138,8 +141,14 @@ export function MainFooter() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 border-t border-white/10 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 text-center text-xs font-medium leading-relaxed text-white/80 sm:mt-12 sm:text-sm">
-          স্বত্ব © {currentYear} {SITE_BRAND.copyrightBn} - সর্ব স্বত্ব সংরক্ষিত।
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/10 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 text-center text-xs font-medium leading-relaxed text-white/80 sm:mt-12 sm:flex-row sm:text-left sm:text-sm">
+          <p>
+            স্বত্ব © {currentYear} {SITE_BRAND.copyrightBn} - সর্ব স্বত্ব সংরক্ষিত।
+          </p>
+          <p className="font-en text-white/75">
+            Developed by{" "}
+            <span className="font-semibold text-[#E8B95C]">Aftab Farhan Arko</span>
+          </p>
         </div>
       </div>
     </footer>
