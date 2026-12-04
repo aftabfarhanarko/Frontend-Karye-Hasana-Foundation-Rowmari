@@ -1,20 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --brand-primary: #078747;
-  --brand-primary-hover: #056b38;
-  --brand-secondary: #790208;
-  --brand-secondary-hover: #5e0207;
-  --brand-gold: #e6b85c;
-  --brand-warm-bg: #f8faf8;
+  --brand-primary: #a50016;
+  --brand-primary-hover: #8a0012;
+  --brand-secondary: #009b55;
+  --brand-secondary-hover: #008046;
   --brand-white: #ffffff;
-  --brand-text: #202923;
-  --brand-muted: #68746c;
-  --brand-border: #dce5df;
+  --brand-soft-bg: #fafaf7;
+  --brand-light-section: #f7f8f5;
+  --brand-card-bg: #ffffff;
+  --brand-text: #334155;
+  --brand-muted: #64748b;
+  --brand-border: #e8eae5;
 }
 
 @theme inline {
-  --color-background: var(--brand-warm-bg);
+  --color-background: var(--brand-white);
+  --color-soft-background: var(--brand-soft-bg);
+  --color-light-section: var(--brand-light-section);
   --color-foreground: var(--brand-text);
   --color-primary: var(--brand-primary);
   --color-primary-hover: var(--brand-primary-hover);
@@ -22,8 +25,8 @@
   --color-secondary-hover: var(--brand-secondary-hover);
   --color-muted-text: var(--brand-muted);
   --color-surface-border: var(--brand-border);
-  --font-sans: var(--font-inter), var(--font-bengali), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-inter), var(--font-bengali), system-ui, sans-serif;
+  --font-sans: var(--font-hind), var(--font-bengali), var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-hind), var(--font-bengali), var(--font-inter), system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -38,9 +41,9 @@ html {
 }
 
 body {
-  background-color: var(--brand-warm-bg);
+  background-color: var(--brand-white);
   color: var(--brand-text);
-  font-family: var(--font-inter), var(--font-bengali), system-ui, sans-serif;
+  font-family: var(--font-hind), var(--font-bengali), var(--font-inter), system-ui, sans-serif;
   line-height: 1.7;
   overflow-x: clip;
   text-rendering: optimizeLegibility;
@@ -63,12 +66,34 @@ body {
 }
 
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid #078747;
+  outline: 2px solid var(--brand-primary);
   outline-offset: 2px;
 }
 
-.editorial-pattern-bg {
-  background-image: url("/images/pattern-geometric.svg");
+.islamic-hero-bg {
+  background-color: #fafaf7;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.92), rgba(250, 250, 247, 0.82)),
+    url("/images/islamic-hero-bg.jpg");
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+}
+
+.islamic-pattern-bg {
+  background-color: #fafaf7;
+  background-image:
+    linear-gradient(rgba(250, 250, 247, 0.86), rgba(250, 250, 247, 0.86)),
+    url("/images/islamic-pattern-tile.jpg");
   background-repeat: repeat;
-  background-size: 96px 96px;
+  background-size: 360px 360px;
+}
+
+.editorial-pattern-bg {
+  background-color: #f7f8f5;
+  background-image:
+    linear-gradient(rgba(247, 248, 245, 0.88), rgba(247, 248, 245, 0.88)),
+    url("/images/islamic-pattern-tile.jpg");
+  background-repeat: repeat;
+  background-size: 340px 340px;
 }

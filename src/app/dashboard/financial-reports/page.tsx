@@ -235,10 +235,10 @@ export default function DashboardFinancialReportsPage() {
         />
       ) : (
         <>
-          <div className="overflow-x-auto rounded-2xl border border-[#E8EAED] bg-white shadow-[0_1px_2px_rgba(23,32,42,0.04)]">
+          <div className="overflow-x-auto rounded-2xl border border-[#E8EAE5] bg-white shadow-[0_1px_2px_rgba(23,32,42,0.04)]">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-[#E8EAED] bg-[#F7F8FA] text-xs text-[#687385]">
+                <tr className="border-b border-[#E8EAE5] bg-[#FAFAF7] text-xs text-[#64748B]">
                   <th className="px-4 py-3.5 font-semibold">তারিখ</th>
                   <th className="px-4 py-3.5 font-semibold">বিবরণ ও খাত</th>
                   <th className="px-4 py-3.5 font-semibold">ধরন</th>
@@ -247,13 +247,13 @@ export default function DashboardFinancialReportsPage() {
                   <th className="px-4 py-3.5 text-right font-semibold">অ্যাকশন</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8EAED]/70">
+              <tbody className="divide-y divide-[#E8EAE5]/70">
                 {paginated.map((e) => (
-                  <tr key={e.id} className="hover:bg-[#F7F8FA]/60">
-                    <td className="px-4 py-3 text-xs text-[#687385]">{e.date}</td>
+                  <tr key={e.id} className="hover:bg-[#FAFAF7]/60">
+                    <td className="px-4 py-3 text-xs text-[#64748B]">{e.date}</td>
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-[#17202A]">{e.title}</p>
-                      <p className="text-xs text-[#687385]">
+                      <p className="font-semibold text-[#334155]">{e.title}</p>
+                      <p className="text-xs text-[#64748B]">
                         {e.category} • {e.fundName}
                       </p>
                     </td>
@@ -263,17 +263,17 @@ export default function DashboardFinancialReportsPage() {
                         variant={e.type === "income" ? "success" : "danger"}
                       />
                     </td>
-                    <td className="px-4 py-3 font-bold text-[#17202A]">
+                    <td className="px-4 py-3 font-bold text-[#334155]">
                       {formatBdt(Number(e.amount))}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs text-[#687385]">{e.reference}</td>
+                    <td className="px-4 py-3 font-mono text-xs text-[#64748B]">{e.reference}</td>
                     <td className="px-4 py-3 text-right">
                       <div className="inline-flex gap-1.5">
                         <button
                           type="button"
                           onClick={() => openEdit(e)}
                           aria-label="সম্পাদনা"
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E8EAED] text-[#17202A] hover:bg-[#F7F8FA] cursor-pointer"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E8EAE5] text-[#334155] hover:bg-[#FAFAF7] cursor-pointer"
                         >
                           <Pencil className="h-4 w-4" />
                         </button>
@@ -281,7 +281,7 @@ export default function DashboardFinancialReportsPage() {
                           type="button"
                           onClick={() => setDeleteTarget(e)}
                           aria-label="মুছে ফেলুন"
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#B42332]/20 text-[#B42332] hover:bg-[#B42332]/5 cursor-pointer"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#A50016]/20 text-[#A50016] hover:bg-[#A50016]/5 cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -303,7 +303,7 @@ export default function DashboardFinancialReportsPage() {
       >
         <form onSubmit={handleSave} className="space-y-4">
           {formError ? (
-            <div className="rounded-xl border border-[#B42332]/25 bg-[#B42332]/5 px-3.5 py-2.5 text-xs font-semibold text-[#B42332]">
+            <div className="rounded-xl border border-[#A50016]/25 bg-[#A50016]/5 px-3.5 py-2.5 text-xs font-semibold text-[#A50016]">
               {formError}
             </div>
           ) : null}
@@ -359,7 +359,7 @@ export default function DashboardFinancialReportsPage() {
               onChange={(e) => setReference(e.target.value)}
             />
           </div>
-          <label className="flex min-h-[36px] items-center gap-2 text-xs font-semibold text-[#17202A]">
+          <label className="flex min-h-[36px] items-center gap-2 text-xs font-semibold text-[#334155]">
             <input
               type="checkbox"
               checked={isPublished}

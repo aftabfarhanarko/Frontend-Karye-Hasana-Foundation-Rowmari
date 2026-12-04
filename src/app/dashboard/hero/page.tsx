@@ -64,10 +64,10 @@ function HeroForm({ hero }: { hero: AdminHero | null }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-2xl border border-[#E8EAED] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)] sm:p-6"
+      className="space-y-5 rounded-2xl border border-[#E8EAE5] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)] sm:p-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8EAED] pb-4">
-        <span className="text-sm font-bold text-[#17202A]">হিরো ব্যানার কনফিগারেশন</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8EAE5] pb-4">
+        <span className="text-sm font-bold text-[#334155]">হিরো ব্যানার কনফিগারেশন</span>
         <div className="flex gap-2">
           <StatusBadge
             label={isActive ? "Active" : "Inactive"}
@@ -139,7 +139,7 @@ function HeroForm({ hero }: { hero: AdminHero | null }) {
         />
       </div>
 
-      <div className="flex flex-wrap gap-6 pt-1 text-xs font-semibold text-[#17202A]">
+      <div className="flex flex-wrap gap-6 pt-1 text-xs font-semibold text-[#334155]">
         <label className="flex min-h-[36px] items-center gap-2">
           <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} />
           সক্রিয় (Active)

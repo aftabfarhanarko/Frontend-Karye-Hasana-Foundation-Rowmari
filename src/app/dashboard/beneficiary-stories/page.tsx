@@ -223,7 +223,7 @@ export default function DashboardBeneficiaryStoriesPage() {
               {paginated.map((s) => (
                 <div
                   key={s.id}
-                  className="rounded-2xl border border-[#E8EAED] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)]"
+                  className="rounded-2xl border border-[#E8EAE5] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)]"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
@@ -232,16 +232,16 @@ export default function DashboardBeneficiaryStoriesPage() {
                         <img
                           src={s.coverImageUrl}
                           alt={s.title}
-                          className="h-12 w-12 shrink-0 rounded-xl border border-[#E8EAED] object-cover"
+                          className="h-12 w-12 shrink-0 rounded-xl border border-[#E8EAE5] object-cover"
                         />
                       ) : (
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E8EAED] bg-[#F7F8FA] text-[#687385]">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E8EAE5] bg-[#FAFAF7] text-[#64748B]">
                           <ImageIcon className="h-5 w-5" />
                         </div>
                       )}
                       <div className="min-w-0">
-                        <h3 className="truncate text-base font-bold text-[#17202A]">{s.title}</h3>
-                        <p className="truncate text-xs text-[#687385]">
+                        <h3 className="truncate text-base font-bold text-[#334155]">{s.title}</h3>
+                        <p className="truncate text-xs text-[#64748B]">
                           {s.beneficiaryName || "নাম গোপন"}{" "}
                           {s.assistanceInfo ? `• ${s.assistanceInfo}` : ""}
                         </p>
@@ -252,7 +252,7 @@ export default function DashboardBeneficiaryStoriesPage() {
                         type="button"
                         onClick={() => openEdit(s)}
                         aria-label="সম্পাদনা"
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8EAED] text-[#17202A] hover:bg-[#F7F8FA] cursor-pointer"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8EAE5] text-[#334155] hover:bg-[#FAFAF7] cursor-pointer"
                       >
                         <Pencil className="h-4 w-4" />
                       </button>
@@ -260,14 +260,14 @@ export default function DashboardBeneficiaryStoriesPage() {
                         type="button"
                         onClick={() => setDeleteTarget(s)}
                         aria-label="মুছে ফেলুন"
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#B42332]/20 text-[#B42332] hover:bg-[#B42332]/5 cursor-pointer"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#A50016]/20 text-[#A50016] hover:bg-[#A50016]/5 cursor-pointer"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
                   </div>
 
-                  <p className="mt-2.5 line-clamp-2 text-xs text-[#687385]">
+                  <p className="mt-2.5 line-clamp-2 text-xs text-[#64748B]">
                     {s.shortDescription}
                   </p>
 
@@ -286,19 +286,19 @@ export default function DashboardBeneficiaryStoriesPage() {
               ))}
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-2xl border border-[#E8EAED] bg-white shadow-[0_1px_2px_rgba(23,32,42,0.04)]">
+            <div className="overflow-x-auto rounded-2xl border border-[#E8EAE5] bg-white shadow-[0_1px_2px_rgba(23,32,42,0.04)]">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#E8EAED] bg-[#F7F8FA] text-xs text-[#687385]">
+                  <tr className="border-b border-[#E8EAE5] bg-[#FAFAF7] text-xs text-[#64748B]">
                     <th className="px-4 py-3.5 font-semibold">গল্প</th>
                     <th className="px-4 py-3.5 font-semibold">উপকারভোগী</th>
                     <th className="px-4 py-3.5 font-semibold">অবস্থা</th>
                     <th className="px-4 py-3.5 text-right font-semibold">অ্যাকশন</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E8EAED]/70">
+                <tbody className="divide-y divide-[#E8EAE5]/70">
                   {paginated.map((s) => (
-                    <tr key={s.id} className="hover:bg-[#F7F8FA]/60">
+                    <tr key={s.id} className="hover:bg-[#FAFAF7]/60">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
                           {s.coverImageUrl ? (
@@ -306,17 +306,17 @@ export default function DashboardBeneficiaryStoriesPage() {
                             <img
                               src={s.coverImageUrl}
                               alt={s.title}
-                              className="h-10 w-10 shrink-0 rounded-lg border border-[#E8EAED] object-cover"
+                              className="h-10 w-10 shrink-0 rounded-lg border border-[#E8EAE5] object-cover"
                             />
                           ) : (
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E8EAED] bg-[#F7F8FA] text-[#687385]">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E8EAE5] bg-[#FAFAF7] text-[#64748B]">
                               <ImageIcon className="h-4 w-4" />
                             </div>
                           )}
-                          <span className="font-semibold text-[#17202A]">{s.title}</span>
+                          <span className="font-semibold text-[#334155]">{s.title}</span>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-xs text-[#687385]">
+                      <td className="px-4 py-3 text-xs text-[#64748B]">
                         {s.beneficiaryName || "নাম গোপন"}
                       </td>
                       <td className="px-4 py-3">
@@ -337,7 +337,7 @@ export default function DashboardBeneficiaryStoriesPage() {
                             type="button"
                             onClick={() => openEdit(s)}
                             aria-label="সম্পাদনা"
-                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E8EAED] text-[#17202A] hover:bg-[#F7F8FA] cursor-pointer"
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E8EAE5] text-[#334155] hover:bg-[#FAFAF7] cursor-pointer"
                           >
                             <Pencil className="h-4 w-4" />
                           </button>
@@ -345,7 +345,7 @@ export default function DashboardBeneficiaryStoriesPage() {
                             type="button"
                             onClick={() => setDeleteTarget(s)}
                             aria-label="মুছে ফেলুন"
-                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#B42332]/20 text-[#B42332] hover:bg-[#B42332]/5 cursor-pointer"
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#A50016]/20 text-[#A50016] hover:bg-[#A50016]/5 cursor-pointer"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
@@ -369,7 +369,7 @@ export default function DashboardBeneficiaryStoriesPage() {
       >
         <form onSubmit={handleSave} className="space-y-4">
           {formError ? (
-            <div className="rounded-xl border border-[#B42332]/25 bg-[#B42332]/5 px-3.5 py-2.5 text-xs font-semibold text-[#B42332]">
+            <div className="rounded-xl border border-[#A50016]/25 bg-[#A50016]/5 px-3.5 py-2.5 text-xs font-semibold text-[#A50016]">
               {formError}
             </div>
           ) : null}
@@ -421,7 +421,7 @@ export default function DashboardBeneficiaryStoriesPage() {
             folder="beneficiary-stories"
           />
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#17202A]">
+          <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#334155]">
             <div className="w-28">
               <FormInput
                 label="Order"

@@ -177,19 +177,19 @@ export default function DashboardDonorsPage() {
             {paginated.map((d) => (
               <div
                 key={d.id}
-                className="rounded-2xl border border-[#E8EAED] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)]"
+                className="rounded-2xl border border-[#E8EAE5] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h3 className="truncate text-base font-bold text-[#17202A]">{d.name}</h3>
-                    <p className="text-xs font-semibold text-[#176B45]">{d.tier}</p>
+                    <h3 className="truncate text-base font-bold text-[#334155]">{d.name}</h3>
+                    <p className="text-xs font-semibold text-[#009B55]">{d.tier}</p>
                   </div>
                   <div className="flex shrink-0 gap-1.5">
                     <button
                       type="button"
                       onClick={() => openEdit(d)}
                       aria-label="সম্পাদনা"
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8EAED] text-[#17202A] hover:bg-[#F7F8FA] cursor-pointer"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8EAE5] text-[#334155] hover:bg-[#FAFAF7] cursor-pointer"
                     >
                       <Pencil className="h-4 w-4" />
                     </button>
@@ -197,13 +197,13 @@ export default function DashboardDonorsPage() {
                       type="button"
                       onClick={() => setDeleteTarget(d)}
                       aria-label="মুছে ফেলুন"
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#B42332]/20 text-[#B42332] hover:bg-[#B42332]/5 cursor-pointer"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#A50016]/20 text-[#A50016] hover:bg-[#A50016]/5 cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
-                <p className="mt-2 text-xs text-[#687385]">
+                <p className="mt-2 text-xs text-[#64748B]">
                   {d.contributionType} • {d.location} (সদস্য: {d.sinceYear})
                 </p>
                 <div className="mt-3">
@@ -226,7 +226,7 @@ export default function DashboardDonorsPage() {
       >
         <form onSubmit={handleSave} className="space-y-4">
           {formError ? (
-            <div className="rounded-xl border border-[#B42332]/25 bg-[#B42332]/5 px-3.5 py-2.5 text-xs font-semibold text-[#B42332]">
+            <div className="rounded-xl border border-[#A50016]/25 bg-[#A50016]/5 px-3.5 py-2.5 text-xs font-semibold text-[#A50016]">
               {formError}
             </div>
           ) : null}
@@ -272,7 +272,7 @@ export default function DashboardDonorsPage() {
               onChange={(e) => setDisplayOrder(Number(e.target.value))}
             />
           </div>
-          <label className="flex min-h-[36px] items-center gap-2 text-xs font-semibold text-[#17202A]">
+          <label className="flex min-h-[36px] items-center gap-2 text-xs font-semibold text-[#334155]">
             <input
               type="checkbox"
               checked={isPublished}

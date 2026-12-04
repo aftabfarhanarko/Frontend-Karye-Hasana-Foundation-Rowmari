@@ -25,17 +25,17 @@ export function SectionHeading({
     tone === "light"
       ? "text-white"
       : tone === "secondary"
-        ? "text-[#790208]"
-        : "text-[#032D23]";
+        ? "text-[#A50016]"
+        : "text-[#334155]";
 
-  const subtitleColor = tone === "light" ? "text-white/85" : "text-[#68746C]";
+  const subtitleColor = tone === "light" ? "text-white/85" : "text-[#64748B]";
 
   const eyebrowBg =
     tone === "light"
       ? "bg-white/15 text-[#E6B85C] border-white/25"
       : tone === "secondary"
-        ? "bg-[#790208]/10 text-[#790208] border-[#790208]/25"
-        : "bg-[#078747]/10 text-[#064B36] border-[#078747]/20";
+        ? "bg-[#A50016]/10 text-[#A50016] border-[#A50016]/25"
+        : "bg-[#009B55]/10 text-[#008046] border-[#009B55]/20";
 
   return (
     <div

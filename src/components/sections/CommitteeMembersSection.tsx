@@ -16,7 +16,7 @@ export function CommitteeMembersSection({ members }: CommitteeMembersSectionProp
   return (
     <section
       aria-label="কার্যনির্বাহী কমিটি ও নেতৃত্ব"
-      className="bg-[#F8FAF8] py-14 sm:py-20"
+      className="bg-[#FAFAF7] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-2.5 sm:px-6 lg:px-8">
         <SectionHeading
@@ -30,10 +30,10 @@ export function CommitteeMembersSection({ members }: CommitteeMembersSectionProp
             {visibleMembers.map((member) => (
               <article
                 key={member.id}
-                className="flex h-full flex-col items-center rounded-lg border border-[#DCE5DF] bg-white p-1.5 text-center shadow-xs transition-shadow hover:shadow-md sm:rounded-xl sm:p-3.5 lg:items-stretch lg:p-5 lg:text-left"
+                className="flex h-full flex-col items-center rounded-lg border border-[#E8EAE5] bg-white p-1.5 text-center shadow-xs transition-shadow hover:shadow-md sm:rounded-xl sm:p-3.5 lg:items-stretch lg:p-5 lg:text-left"
               >
                 <div className="flex flex-col items-center gap-1.5 sm:gap-2.5 lg:flex-row lg:items-center lg:gap-4">
-                  <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[#078747]/30 bg-[#F8FAF8] sm:h-14 sm:w-14 lg:h-16 lg:w-16 lg:border-2">
+                  <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[#009B55]/30 bg-[#FAFAF7] sm:h-14 sm:w-14 lg:h-16 lg:w-16 lg:border-2">
                     <SafeImage
                       src={member.imageUrl}
                       alt={member.fullName}
@@ -43,24 +43,24 @@ export function CommitteeMembersSection({ members }: CommitteeMembersSectionProp
                     />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="line-clamp-2 text-[10px] font-bold leading-tight text-[#202923] sm:text-sm lg:line-clamp-none lg:text-base lg:leading-snug">
+                    <h3 className="line-clamp-2 text-[10px] font-bold leading-tight text-[#334155] sm:text-sm lg:line-clamp-none lg:text-base lg:leading-snug">
                       {member.fullName}
                     </h3>
-                    <p className="mt-0.5 line-clamp-2 text-[9px] font-bold leading-tight text-[#078747] sm:text-xs">
+                    <p className="mt-0.5 line-clamp-2 text-[9px] font-bold leading-tight text-[#009B55] sm:text-xs">
                       {member.role}
                     </p>
-                    <p className="mt-0.5 hidden text-xs text-[#790208] lg:block">
+                    <p className="mt-0.5 hidden text-xs text-[#A50016] lg:block">
                       {member.department}
                     </p>
                   </div>
                 </div>
 
-                <p className="mt-4 hidden flex-1 text-sm leading-relaxed text-[#68746C] lg:block">
+                <p className="mt-4 hidden flex-1 text-sm leading-relaxed text-[#64748B] lg:block">
                   {member.bio}
                 </p>
 
                 {member.tenure ? (
-                  <p className="mt-4 hidden border-t border-[#DCE5DF] pt-3 text-xs font-medium text-[#68746C] lg:block">
+                  <p className="mt-4 hidden border-t border-[#E8EAE5] pt-3 text-xs font-medium text-[#64748B] lg:block">
                     মেয়াদ: {member.tenure}
                   </p>
                 ) : null}

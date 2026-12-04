@@ -18,17 +18,17 @@ export function FinancialLedgerClient({ items }: FinancialLedgerClientProps) {
   const filtered = items.filter((item) => (tab === "all" ? true : item.type === tab));
 
   return (
-    <div className="rounded-2xl border border-[#DCE5DF] bg-white p-5 shadow-xs sm:p-7">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DCE5DF] pb-4">
+    <div className="rounded-2xl border border-[#E8EAE5] bg-white p-5 shadow-xs sm:p-7">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E8EAE5] pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#078747]/12 text-[#078747]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#009B55]/12 text-[#009B55]">
             <FileSpreadsheet className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h2 className="text-lg font-extrabold text-[#202923] sm:text-xl">
+            <h2 className="text-lg font-extrabold text-[#334155] sm:text-xl">
               আয়-ব্যয়ের বিস্তারিত হিসাব তালিকা
             </h2>
-            <p className="text-xs text-[#68746C]">
+            <p className="text-xs text-[#64748B]">
               তহবিল ও ভাউচার রেফারেন্স অনুযায়ী সাম্প্রতিক অনুমোদিত লেনদেন
             </p>
           </div>
@@ -37,7 +37,7 @@ export function FinancialLedgerClient({ items }: FinancialLedgerClientProps) {
         <div
           role="tablist"
           aria-label="হিসাব ফিল্টার"
-          className="inline-flex rounded-lg border border-[#DCE5DF] bg-[#F8FAF8] p-1"
+          className="inline-flex rounded-lg border border-[#E8EAE5] bg-[#FAFAF7] p-1"
         >
           {[
             { key: "all", label: "সকল হিসাব" },
@@ -53,8 +53,8 @@ export function FinancialLedgerClient({ items }: FinancialLedgerClientProps) {
               className={cn(
                 "rounded-md px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm cursor-pointer",
                 tab === option.key
-                  ? "bg-[#078747] text-white shadow-2xs"
-                  : "text-[#68746C] hover:text-[#202923]",
+                  ? "bg-[#009B55] text-white shadow-2xs"
+                  : "text-[#64748B] hover:text-[#334155]",
               )}
             >
               {option.label}
@@ -64,7 +64,7 @@ export function FinancialLedgerClient({ items }: FinancialLedgerClientProps) {
       </div>
 
       {/* Desktop & Mobile clean responsive cards/list */}
-      <div className="mt-5 divide-y divide-[#DCE5DF]">
+      <div className="mt-5 divide-y divide-[#E8EAE5]">
         {filtered.map((item) => {
           const isIncome = item.type === "income";
           return (
@@ -77,8 +77,8 @@ export function FinancialLedgerClient({ items }: FinancialLedgerClientProps) {
                   className={cn(
                     "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
                     isIncome
-                      ? "bg-[#078747]/12 text-[#078747]"
-                      : "bg-[#790208]/10 text-[#790208]",
+                      ? "bg-[#009B55]/12 text-[#009B55]"
+                      : "bg-[#A50016]/10 text-[#A50016]",
                   )}
                 >
                   {isIncome ? (
@@ -93,33 +93,33 @@ export function FinancialLedgerClient({ items }: FinancialLedgerClientProps) {
                       className={cn(
                         "rounded px-2 py-0.5 text-[11px] font-bold",
                         isIncome
-                          ? "bg-[#078747]/12 text-[#078747]"
-                          : "bg-[#790208]/10 text-[#790208]",
+                          ? "bg-[#009B55]/12 text-[#009B55]"
+                          : "bg-[#A50016]/10 text-[#A50016]",
                       )}
                     >
                       {item.category}
                     </span>
-                    <span className="text-xs text-[#68746C]">
+                    <span className="text-xs text-[#64748B]">
                       {formatBengaliDate(item.date) ?? item.date}
                     </span>
                   </div>
-                  <h3 className="mt-1 text-sm font-bold text-[#202923] sm:text-base">
+                  <h3 className="mt-1 text-sm font-bold text-[#334155] sm:text-base">
                     {item.title}
                   </h3>
-                  <p className="mt-0.5 text-xs text-[#68746C]">
+                  <p className="mt-0.5 text-xs text-[#64748B]">
                     তহবিল: {item.fundName} • ভাউচার: {item.reference}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-dashed border-[#DCE5DF] pt-2 sm:block sm:border-0 sm:pt-0 sm:text-right">
-                <span className="text-xs text-[#68746C] sm:hidden">
+              <div className="flex items-center justify-between border-t border-dashed border-[#E8EAE5] pt-2 sm:block sm:border-0 sm:pt-0 sm:text-right">
+                <span className="text-xs text-[#64748B] sm:hidden">
                   {isIncome ? "জমা" : "ব্যয়"}
                 </span>
                 <p
                   className={cn(
                     "text-base font-extrabold tabular-nums sm:text-lg",
-                    isIncome ? "text-[#078747]" : "text-[#790208]",
+                    isIncome ? "text-[#009B55]" : "text-[#A50016]",
                   )}
                 >
                   {isIncome ? "+" : "-"} {formatBdt(item.amount)}

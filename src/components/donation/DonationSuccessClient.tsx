@@ -14,8 +14,8 @@ export function DonationSuccessClient() {
 
   if (!hasMounted) {
     return (
-      <div className="mx-auto max-w-2xl rounded-xl border border-[#DCE5DF] bg-white p-8 text-center">
-        <p className="text-sm text-[#68746C]">তথ্য লোড হচ্ছে...</p>
+      <div className="mx-auto max-w-2xl rounded-xl border border-[#E8EAE5] bg-white p-8 text-center">
+        <p className="text-sm text-[#64748B]">তথ্য লোড হচ্ছে...</p>
       </div>
     );
   }
@@ -23,9 +23,9 @@ export function DonationSuccessClient() {
   const submittedDate = formatBengaliDate(receipt?.submittedAt);
 
   return (
-    <div className="mx-auto max-w-2xl overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-sm">
-      <div className="bg-[#078747] px-6 py-8 text-center text-white sm:px-10">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#790208] shadow-md">
+    <div className="mx-auto max-w-2xl overflow-hidden rounded-xl border border-[#E8EAE5] bg-white shadow-sm">
+      <div className="bg-[#009B55] px-6 py-8 text-center text-white sm:px-10">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#A50016] shadow-md">
           <Clock className="h-8 w-8" aria-hidden="true" />
         </div>
         <span className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-white/15 px-3.5 py-1 text-xs font-bold text-white">
@@ -42,68 +42,68 @@ export function DonationSuccessClient() {
 
       <div className="p-6 sm:p-8">
         {receipt ? (
-          <dl className="divide-y divide-[#DCE5DF] rounded-xl border border-[#DCE5DF] bg-[#F8FAF8] px-5">
+          <dl className="divide-y divide-[#E8EAE5] rounded-xl border border-[#E8EAE5] bg-[#FAFAF7] px-5">
             {receipt.referenceCode ? (
               <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
-                <dt className="font-medium text-[#68746C]">রেফারেন্স নম্বর</dt>
-                <dd className="font-mono font-extrabold text-[#032D23]">
+                <dt className="font-medium text-[#64748B]">রেফারেন্স নম্বর</dt>
+                <dd className="font-mono font-extrabold text-[#334155]">
                   {receipt.referenceCode}
                 </dd>
               </div>
             ) : null}
             <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
-              <dt className="font-medium text-[#68746C]">তহবিল</dt>
-              <dd className="text-right font-bold text-[#032D23]">
+              <dt className="font-medium text-[#64748B]">তহবিল</dt>
+              <dd className="text-right font-bold text-[#334155]">
                 {receipt.donationFundTitle ?? "সাধারণ অনুদান তহবিল"}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
-              <dt className="font-medium text-[#68746C]">অনুদানের পরিমাণ</dt>
-              <dd className="text-lg font-extrabold text-[#790208]">
+              <dt className="font-medium text-[#64748B]">অনুদানের পরিমাণ</dt>
+              <dd className="text-lg font-extrabold text-[#A50016]">
                 {formatBdt(receipt.amount)}
               </dd>
             </div>
             {receipt.paymentMethodName ? (
               <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
-                <dt className="font-medium text-[#68746C]">পেমেন্ট মাধ্যম</dt>
-                <dd className="font-semibold text-[#202923]">
+                <dt className="font-medium text-[#64748B]">পেমেন্ট মাধ্যম</dt>
+                <dd className="font-semibold text-[#334155]">
                   {receipt.paymentMethodName}
                 </dd>
               </div>
             ) : null}
             {receipt.mobileNumberMasked ? (
               <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
-                <dt className="font-medium text-[#68746C]">মোবাইল নম্বর</dt>
-                <dd className="font-mono font-semibold text-[#202923]">
+                <dt className="font-medium text-[#64748B]">মোবাইল নম্বর</dt>
+                <dd className="font-mono font-semibold text-[#334155]">
                   {receipt.mobileNumberMasked}
                 </dd>
               </div>
             ) : null}
             <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
-              <dt className="font-medium text-[#68746C]">বর্তমান অবস্থা</dt>
-              <dd className="inline-flex items-center gap-1.5 rounded-md bg-[#064B36]/10 px-3 py-1 text-xs font-bold text-[#064B36]">
+              <dt className="font-medium text-[#64748B]">বর্তমান অবস্থা</dt>
+              <dd className="inline-flex items-center gap-1.5 rounded-md bg-[#008046]/10 px-3 py-1 text-xs font-bold text-[#008046]">
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>যাচাই অপেক্ষমাণ</span>
               </dd>
             </div>
             {submittedDate ? (
               <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
-                <dt className="font-medium text-[#68746C]">জমাদানের তারিখ</dt>
-                <dd className="font-medium text-[#202923]">{submittedDate}</dd>
+                <dt className="font-medium text-[#64748B]">জমাদানের তারিখ</dt>
+                <dd className="font-medium text-[#334155]">{submittedDate}</dd>
               </div>
             ) : null}
           </dl>
         ) : (
-          <div className="flex items-start gap-3 rounded-xl border border-[#064B36]/25 bg-[#064B36]/6 p-4 text-sm text-[#202923]">
-            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#064B36]" aria-hidden="true" />
+          <div className="flex items-start gap-3 rounded-xl border border-[#008046]/25 bg-[#008046]/6 p-4 text-sm text-[#334155]">
+            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#008046]" aria-hidden="true" />
             <p>
               সাম্প্রতিক কোনো অনুদান রসিদ পাওয়া যায়নি। নতুন অনুদান প্রদান করতে চাইলে নিচের বাটনে ক্লিক করুন।
             </p>
           </div>
         )}
 
-        <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-[#790208]/8 p-4 text-xs leading-relaxed text-[#202923] sm:text-sm">
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#790208]" aria-hidden="true" />
+        <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-[#A50016]/8 p-4 text-xs leading-relaxed text-[#334155] sm:text-sm">
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#A50016]" aria-hidden="true" />
           <p>
             নিরাপত্তা ও স্বচ্ছতার স্বার্থে প্রশাসনিক যাচাই সম্পন্ন না হওয়া পর্যন্ত কোনো অনুদান চূড়ান্তভাবে অনুমোদিত হিসেবে প্রদর্শিত হয় না।
           </p>

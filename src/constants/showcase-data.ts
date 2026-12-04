@@ -23,8 +23,8 @@ export const SHOWCASE_HERO: HeroContent = {
   headline: "কর্জে হাসানা ফাউন্ডেশন রৌমারী",
   description:
     "আল্লাহর সন্তুষ্টি অর্জন, মানবিক মূল্যবোধ প্রতিষ্ঠা এবং পারস্পরিক সহযোগিতার মনোভাব নিয়ে কর্জে হাসানা ফাউন্ডেশন রৌমারীর পথচলা।",
-  imageUrl: "/images/founder-portrait.jpg",
-  imageAlt: "জনাব, মোঃ শাহ আলম — প্রতিষ্ঠাতা ও চেয়ারম্যান, কর্জে হাসানা ফাউন্ডেশন রৌমারী",
+  imageUrl: "/images/hero-bg.jpg",
+  imageAlt: "কর্জে হাসানা ফাউন্ডেশন রৌমারী — মানবিক ও কল্যাণমূলক কার্যক্রম",
   founderName: "জনাব, মোঃ শাহ আলম",
   founderTitle: "প্রতিষ্ঠাতা ও চেয়ারম্যান",
   founderOrganization: "কর্জে হাসানা ফাউন্ডেশন রৌমারী",
@@ -408,7 +408,7 @@ export const SHOWCASE_COMMITTEE: CommitteeMember[] = [
     role: "প্রতিষ্ঠাতা ও চেয়ারম্যান",
     department: "কর্জে হাসানা ফাউন্ডেশন রৌমারী",
     bio: "আল্লাহর সন্তুষ্টি অর্জন, মানবিক মূল্যবোধ প্রতিষ্ঠা এবং পারস্পরিক সহযোগিতার মনোভাব নিয়ে কর্জে হাসানা ফাউন্ডেশন রৌমারীর প্রতিষ্ঠা ও সার্বিক নেতৃত্ব দিয়ে আসছেন।",
-    imageUrl: "/images/founder-portrait.jpg",
+    imageUrl: "/images/hero-founder-banner.jpg",
     tenure: "প্রতিষ্ঠাকাল থেকে চলমান",
   },
   {

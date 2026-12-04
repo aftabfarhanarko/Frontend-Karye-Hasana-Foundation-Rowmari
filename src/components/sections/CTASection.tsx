@@ -4,36 +4,30 @@ import { Button } from "@/components/ui/Button";
 
 export function CTASection() {
   return (
-    <section aria-label="যোগাযোগ ও অংশগ্রহণ" className="relative bg-white pt-6">
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#F8FAF8]"
-      />
-      <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-xl bg-[#078747] px-6 py-9 text-white shadow-lg sm:px-10 sm:py-12">
+    <section aria-label="যোগাযোগ ও অংশগ্রহণ" className="bg-white py-10 sm:py-14">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="islamic-hero-bg overflow-hidden rounded-2xl border border-[#E8EAE5] px-6 py-10 shadow-sm sm:px-10 sm:py-12">
           <div className="flex flex-col items-center justify-between gap-6 text-center lg:flex-row lg:text-left">
             <div className="max-w-xl">
-              <h2 className="text-xl font-extrabold leading-snug sm:text-2xl lg:text-3xl">
+              <span className="inline-flex items-center rounded-full border border-[#009B55]/25 bg-white px-3 py-1 text-xs font-semibold text-[#009B55]">
+                মানবতার কল্যাণে অংশ নিন
+              </span>
+              <h2 className="mt-3 text-xl font-extrabold leading-snug text-[#334155] sm:text-2xl lg:text-3xl">
                 মানবিক কার্যক্রমে যুক্ত হতে যোগাযোগ করুন
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-white/90 sm:text-base">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#64748B] sm:text-base">
                 দাতা সদস্য হতে, স্বেচ্ছাসেবক হিসেবে যোগ দিতে অথবা যেকোনো সহায়তার তথ্য জানতে আমাদের সাথে সরাসরি যোগাযোগ করুন।
               </p>
             </div>
 
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <Button asChild variant="secondary" size="lg" className="w-full sm:w-auto">
+              <Button asChild variant="primary" size="lg" className="w-full sm:w-auto">
                 <Link href="/donate">
                   <HeartHandshake className="h-4 w-4" aria-hidden="true" />
-                  <span>অনুদান দিন</span>
+                  <span>অনুদান প্রদান করুন</span>
                 </Link>
               </Button>
-              <Button
-                asChild
-                variant="white"
-                size="lg"
-                className="w-full text-[#078747] sm:w-auto"
-              >
+              <Button asChild variant="secondary" size="lg" className="w-full sm:w-auto">
                 <Link href="/contact">
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   <span>যোগাযোগ করুন</span>

@@ -43,15 +43,15 @@ export function MissionVisionSection() {
               return (
                 <div
                   key={pillar.title}
-                  className="flex flex-col items-center rounded-xl border border-[#DCE5DF] bg-[#F8FAF8] p-7 text-center shadow-xs transition-colors hover:border-[#064B36]/35"
+                  className="flex flex-col items-center rounded-xl border border-[#E8EAE5] bg-[#FAFAF7] p-7 text-center shadow-xs transition-colors hover:border-[#008046]/35"
                 >
-                  <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#E6B85C]/25 text-[#032D23]">
-                    <Icon className="h-7 w-7 text-[#064B36]" aria-hidden="true" />
+                  <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#E6B85C]/25 text-[#334155]">
+                    <Icon className="h-7 w-7 text-[#008046]" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-5 text-lg font-extrabold text-[#032D23]">
+                  <h3 className="mt-5 text-lg font-extrabold text-[#334155]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#68746C]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
                     {pillar.description}
                   </p>
                 </div>

@@ -13,19 +13,19 @@ interface PaymentMethodCardProps {
 const METHOD_ACCENTS: Record<string, { badge: string; ring: string }> = {
   bkash: {
     badge: "bg-[#E2136E]/10 text-[#E2136E] border-[#E2136E]/30",
-    ring: "border-[#790208] bg-[#790208]/[0.06] ring-2 ring-[#790208]/30",
+    ring: "border-[#A50016] bg-[#A50016]/[0.06] ring-2 ring-[#A50016]/30",
   },
   nagad: {
     badge: "bg-[#F15A22]/10 text-[#d84a16] border-[#F15A22]/30",
-    ring: "border-[#790208] bg-[#790208]/[0.06] ring-2 ring-[#790208]/30",
+    ring: "border-[#A50016] bg-[#A50016]/[0.06] ring-2 ring-[#A50016]/30",
   },
   rocket: {
     badge: "bg-[#8C3494]/10 text-[#8C3494] border-[#8C3494]/30",
-    ring: "border-[#790208] bg-[#790208]/[0.06] ring-2 ring-[#790208]/30",
+    ring: "border-[#A50016] bg-[#A50016]/[0.06] ring-2 ring-[#A50016]/30",
   },
   bank_transfer: {
-    badge: "bg-[#064B36]/10 text-[#064B36] border-[#064B36]/25",
-    ring: "border-[#790208] bg-[#790208]/[0.06] ring-2 ring-[#790208]/30",
+    badge: "bg-[#008046]/10 text-[#008046] border-[#008046]/25",
+    ring: "border-[#A50016] bg-[#A50016]/[0.06] ring-2 ring-[#A50016]/30",
   },
 };
 
@@ -35,8 +35,8 @@ export function PaymentMethodCard({
   onSelect,
 }: PaymentMethodCardProps) {
   const accent = METHOD_ACCENTS[method.code] ?? {
-    badge: "bg-[#064B36]/10 text-[#064B36] border-[#064B36]/25",
-    ring: "border-[#790208] bg-[#790208]/[0.06] ring-2 ring-[#790208]/30",
+    badge: "bg-[#008046]/10 text-[#008046] border-[#008046]/25",
+    ring: "border-[#A50016] bg-[#A50016]/[0.06] ring-2 ring-[#A50016]/30",
   };
   const isBank = method.code === "bank_transfer";
 
@@ -49,7 +49,7 @@ export function PaymentMethodCard({
         "flex min-h-[72px] w-full items-center justify-between gap-3 rounded-xl border p-4 text-left transition-all cursor-pointer",
         selected
           ? accent.ring
-          : "border-[#DCE5DF] bg-white hover:border-[#064B36]/40 hover:bg-[#F8FAF8]",
+          : "border-[#E8EAE5] bg-white hover:border-[#008046]/40 hover:bg-[#FAFAF7]",
       )}
     >
       <div className="flex min-w-0 items-center gap-3">
@@ -66,21 +66,21 @@ export function PaymentMethodCard({
           )}
         </div>
         <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-[#032D23] sm:text-base">
+          <p className="truncate text-sm font-bold text-[#334155] sm:text-base">
             {method.displayNameBn ?? method.name}
           </p>
           {method.accountType ? (
-            <p className="truncate text-xs text-[#68746C]">{method.accountType}</p>
+            <p className="truncate text-xs text-[#64748B]">{method.accountType}</p>
           ) : null}
         </div>
       </div>
 
       {selected ? (
-        <CheckCircle2 className="h-5 w-5 shrink-0 text-[#790208]" aria-hidden="true" />
+        <CheckCircle2 className="h-5 w-5 shrink-0 text-[#A50016]" aria-hidden="true" />
       ) : (
         <span
           aria-hidden="true"
-          className="h-5 w-5 shrink-0 rounded-full border-2 border-[#DCE5DF]"
+          className="h-5 w-5 shrink-0 rounded-full border-2 border-[#E8EAE5]"
         />
       )}
     </button>

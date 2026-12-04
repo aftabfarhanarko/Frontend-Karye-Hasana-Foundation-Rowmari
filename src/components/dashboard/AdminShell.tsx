@@ -104,8 +104,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   if (isCheckingAuth || isError || !admin) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F7F8FA]">
-        <div className="flex items-center gap-2.5 text-sm font-semibold text-[#B42332]">
+      <div className="flex min-h-screen items-center justify-center bg-[#FAFAF7]">
+        <div className="flex items-center gap-2.5 text-sm font-semibold text-[#A50016]">
           <Loader2 className="h-5 w-5 animate-spin" />
           <span>
             {isCheckingAuth ? "সেশন যাচাই হচ্ছে..." : "লগইন পেজে নেওয়া হচ্ছে..."}
@@ -134,12 +134,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
     <div className="flex h-full flex-col bg-white">
       <div
         className={cn(
-          "flex h-16 items-center border-b border-[#E8EAED] px-4",
+          "flex h-16 items-center border-b border-[#E8EAE5] px-4",
           collapsed && !isMobile ? "justify-center" : "justify-between",
         )}
       >
         <Link href="/dashboard" className="flex items-center gap-2.5 min-w-0">
-          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-[#E8EAED] bg-white p-0.5">
+          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-[#E8EAE5] bg-white p-0.5">
             <Image
               src="/images/logo.png"
               alt="KJFR Logo"
@@ -150,8 +150,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </div>
           {!collapsed || isMobile ? (
             <div className="min-w-0 leading-tight">
-              <p className="truncate text-sm font-bold text-[#17202A]">KJFR Admin</p>
-              <p className="truncate text-[11px] font-medium text-[#176B45]">
+              <p className="truncate text-sm font-bold text-[#334155]">KJFR Admin</p>
+              <p className="truncate text-[11px] font-medium text-[#009B55]">
                 SUPER_ADMIN
               </p>
             </div>
@@ -163,7 +163,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="মেনু বন্ধ করুন"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-[#687385] hover:bg-[#F7F8FA] cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-[#64748B] hover:bg-[#FAFAF7] cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -172,7 +172,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             type="button"
             onClick={() => setCollapsed((prev) => !prev)}
             aria-label={collapsed ? "সাইডবার বড় করুন" : "সাইডবার ছোট করুন"}
-            className="hidden h-9 w-9 items-center justify-center rounded-lg text-[#687385] hover:bg-[#F7F8FA] hover:text-[#17202A] lg:inline-flex cursor-pointer"
+            className="hidden h-9 w-9 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#FAFAF7] hover:text-[#334155] lg:inline-flex cursor-pointer"
           >
             {collapsed ? (
               <PanelLeftOpen className="h-4 w-4" />
@@ -200,8 +200,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 "flex min-h-[44px] items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold transition",
                 collapsed && !isMobile ? "justify-center px-2" : "",
                 active
-                  ? "bg-[#B42332] text-white shadow-xs"
-                  : "text-[#687385] hover:bg-[#F7F8FA] hover:text-[#17202A]",
+                  ? "bg-[#A50016] text-white shadow-xs"
+                  : "text-[#64748B] hover:bg-[#FAFAF7] hover:text-[#334155]",
               )}
             >
               <Icon className="h-4 w-4 shrink-0" />
@@ -211,18 +211,18 @@ export function AdminShell({ children }: { children: ReactNode }) {
         })}
       </nav>
 
-      <div className="border-t border-[#E8EAED] p-3">
+      <div className="border-t border-[#E8EAE5] p-3">
         {!collapsed || isMobile ? (
-          <div className="mb-2.5 rounded-xl bg-[#F7F8FA] px-3 py-2.5">
-            <p className="truncate text-xs font-bold text-[#17202A]">{admin.fullName}</p>
-            <p className="truncate text-[11px] text-[#687385]">{admin.email}</p>
+          <div className="mb-2.5 rounded-xl bg-[#FAFAF7] px-3 py-2.5">
+            <p className="truncate text-xs font-bold text-[#334155]">{admin.fullName}</p>
+            <p className="truncate text-[11px] text-[#64748B]">{admin.email}</p>
           </div>
         ) : null}
         <button
           type="button"
           onClick={() => void handleLogout()}
           title="লগআউট"
-          className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#B42332]/20 bg-[#B42332]/5 px-3 py-2 text-xs font-semibold text-[#B42332] transition hover:bg-[#B42332]/10 cursor-pointer"
+          className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#A50016]/20 bg-[#A50016]/5 px-3 py-2 text-xs font-semibold text-[#A50016] transition hover:bg-[#A50016]/10 cursor-pointer"
         >
           <LogOut className="h-4 w-4 shrink-0" />
           {!collapsed || isMobile ? <span>লগআউট</span> : null}
@@ -232,11 +232,11 @@ export function AdminShell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F7F8FA] text-[#17202A]">
+    <div className="min-h-screen overflow-x-hidden bg-[#FAFAF7] text-[#334155]">
       {/* Desktop Sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-30 hidden border-r border-[#E8EAED] bg-white transition-all duration-200 lg:block",
+          "fixed inset-y-0 left-0 z-30 hidden border-r border-[#E8EAE5] bg-white transition-all duration-200 lg:block",
           collapsed ? "w-20" : "w-64",
         )}
       >
@@ -247,11 +247,11 @@ export function AdminShell({ children }: { children: ReactNode }) {
       {mobileOpen ? (
         <div className="fixed inset-0 z-40 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-[#17202A]/45"
+            className="fixed inset-0 bg-[#334155]/45"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
-          <div className="relative z-50 w-72 max-w-[85vw] border-r border-[#E8EAED] bg-white shadow-xl">
+          <div className="relative z-50 w-60 max-w-[74vw] border-r border-[#E8EAE5] bg-white shadow-xl">
             {renderSidebar(true)}
           </div>
         </div>
@@ -259,22 +259,22 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
       {/* Main Content */}
       <div className={cn("transition-all duration-200", collapsed ? "lg:pl-20" : "lg:pl-64")}>
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-[#E8EAED] bg-white px-4 sm:px-6">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-[#E8EAE5] bg-white px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="ড্যাশবোর্ড মেনু খুলুন"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E8EAED] bg-white text-[#17202A] hover:bg-[#F7F8FA] lg:hidden cursor-pointer"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E8EAE5] bg-white text-[#334155] hover:bg-[#FAFAF7] lg:hidden cursor-pointer"
             >
               <Menu className="h-5 w-5" />
             </button>
 
             <div className="min-w-0">
-              <p className="hidden text-[11px] font-medium text-[#687385] sm:block">
+              <p className="hidden text-[11px] font-medium text-[#64748B] sm:block">
                 কর্জে হাসানা ফাউন্ডেশন রৌমারী
               </p>
-              <p className="truncate text-sm font-bold text-[#17202A] sm:text-base">
+              <p className="truncate text-sm font-bold text-[#334155] sm:text-base">
                 {currentNav.label}
               </p>
             </div>
@@ -285,15 +285,15 @@ export function AdminShell({ children }: { children: ReactNode }) {
               type="button"
               onClick={handleRefresh}
               aria-label="রিফ্রেশ"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E8EAED] bg-white px-3 py-1.5 text-xs font-semibold text-[#17202A] transition hover:bg-[#F7F8FA] cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E8EAE5] bg-white px-3 py-1.5 text-xs font-semibold text-[#334155] transition hover:bg-[#FAFAF7] cursor-pointer"
             >
-              <RefreshCw className="h-3.5 w-3.5 text-[#687385]" />
+              <RefreshCw className="h-3.5 w-3.5 text-[#64748B]" />
               <span className="hidden sm:inline">রিফ্রেশ</span>
             </button>
             <Link
               href="/"
               target="_blank"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#176B45]/25 bg-[#176B45]/5 px-3 py-1.5 text-xs font-semibold text-[#176B45] transition hover:bg-[#176B45]/10"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#009B55]/25 bg-[#009B55]/5 px-3 py-1.5 text-xs font-semibold text-[#009B55] transition hover:bg-[#009B55]/10"
             >
               <span className="hidden sm:inline">সাইট দেখুন</span>
               <ExternalLink className="h-3.5 w-3.5" />

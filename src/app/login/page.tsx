@@ -40,8 +40,8 @@ export default function AdminLoginPage() {
 
   if (isCheckingAuth || admin) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F7F8FA]">
-        <div className="flex items-center gap-2.5 text-sm font-semibold text-[#B42332]">
+      <div className="flex min-h-screen items-center justify-center bg-[#FAFAF7]">
+        <div className="flex items-center gap-2.5 text-sm font-semibold text-[#A50016]">
           <Loader2 className="h-5 w-5 animate-spin" />
           <span>{admin ? "ড্যাশবোর্ডে নেওয়া হচ্ছে..." : "সেশন যাচাই হচ্ছে..."}</span>
         </div>
@@ -50,10 +50,10 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F7F8FA] p-4">
-      <div className="w-full max-w-md rounded-2xl border border-[#E8EAED] bg-white p-6 shadow-sm sm:p-8">
+    <div className="flex min-h-screen items-center justify-center bg-[#FAFAF7] p-4">
+      <div className="w-full max-w-md rounded-2xl border border-[#E8EAE5] bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-6 text-center">
-          <div className="relative mx-auto mb-4 h-16 w-16 overflow-hidden rounded-2xl border border-[#E8EAED] bg-white p-1.5 shadow-xs">
+          <div className="relative mx-auto mb-4 h-16 w-16 overflow-hidden rounded-2xl border border-[#E8EAE5] bg-white p-1.5 shadow-xs">
             <Image
               src="/images/logo.png"
               alt="কর্জে হাসানা ফাউন্ডেশন রৌমারী লোগো"
@@ -63,21 +63,21 @@ export default function AdminLoginPage() {
               priority
             />
           </div>
-          <h1 className="text-xl font-bold text-[#17202A]">KJFR অ্যাডমিন লগইন</h1>
-          <p className="mt-1 text-xs font-medium text-[#687385]">
+          <h1 className="text-xl font-bold text-[#334155]">KJFR অ্যাডমিন লগইন</h1>
+          <p className="mt-1 text-xs font-medium text-[#64748B]">
             কর্জে হাসানা ফাউন্ডেশন রৌমারী — সুপার অ্যাডমিন প্যানেল
           </p>
         </div>
 
         {error ? (
-          <div className="mb-4 rounded-xl border border-[#B42332]/25 bg-[#B42332]/5 px-3.5 py-2.5 text-xs font-semibold text-[#B42332]">
+          <div className="mb-4 rounded-xl border border-[#A50016]/25 bg-[#A50016]/5 px-3.5 py-2.5 text-xs font-semibold text-[#A50016]">
             {error}
           </div>
         ) : null}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-[#17202A]">ইমেইল</label>
+            <label className="mb-1.5 block text-xs font-semibold text-[#334155]">ইমেইল</label>
             <input
               type="email"
               required
@@ -88,7 +88,7 @@ export default function AdminLoginPage() {
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-[#17202A]">পাসওয়ার্ড</label>
+            <label className="mb-1.5 block text-xs font-semibold text-[#334155]">পাসওয়ার্ড</label>
             <input
               type="password"
               required
@@ -104,10 +104,10 @@ export default function AdminLoginPage() {
           </PrimaryButton>
         </form>
 
-        <div className="mt-6 border-t border-[#E8EAED] pt-4 text-center">
+        <div className="mt-6 border-t border-[#E8EAE5] pt-4 text-center">
           <Link
             href="/"
-            className="text-xs font-semibold text-[#176B45] hover:underline"
+            className="text-xs font-semibold text-[#009B55] hover:underline"
           >
             ← মূল ওয়েবসাইটে ফিরে যান
           </Link>

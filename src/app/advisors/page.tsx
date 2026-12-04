@@ -17,13 +17,13 @@ export default function AdvisorsPage() {
 
   return (
     <>
-      <section className="border-b border-[#DCE5DF] bg-[#F8FAF8] py-10 sm:py-14">
+      <section className="border-b border-[#E8EAE5] bg-[#FAFAF7] py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <PageBreadcrumb items={[{ label: "উপদেষ্টামণ্ডলী" }]} />
-          <h1 className="mt-4 text-3xl font-extrabold text-[#078747] sm:text-4xl">
+          <h1 className="mt-4 text-3xl font-extrabold text-[#009B55] sm:text-4xl">
             সম্মানিত উপদেষ্টামণ্ডলী
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#68746C] sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#64748B] sm:text-base">
             আমাদের মানবিক প্রকল্প ও প্রাতিষ্ঠানিক স্বচ্ছতা পরিচালনায় সুচিন্তিত দিকনির্দেশনা প্রদানকারী সম্মানিত উপদেষ্টাবৃন্দ।
           </p>
         </div>

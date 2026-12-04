@@ -15,7 +15,7 @@ export default function DonatePaymentPage() {
 
   return (
     <>
-      <section className="border-b border-[#DCE5DF] bg-[#F8FAF8] py-9 sm:py-12">
+      <section className="border-b border-[#E8EAE5] bg-[#FAFAF7] py-9 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <PageBreadcrumb
             items={[
@@ -23,10 +23,10 @@ export default function DonatePaymentPage() {
               { label: "পেমেন্ট নির্দেশনা" },
             ]}
           />
-          <h1 className="mt-4 text-2xl font-extrabold text-[#078747] sm:text-3xl">
+          <h1 className="mt-4 text-2xl font-extrabold text-[#009B55] sm:text-3xl">
             পেমেন্ট নির্দেশনা ও অনুদান নিশ্চিতকরণ
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#68746C] sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm text-[#64748B] sm:text-base">
             আপনার পছন্দের পেমেন্ট মাধ্যম নির্বাচন করে নির্ধারিত নম্বরে টাকা পাঠান এবং নিচের ফর্মে ট্রানজেকশন আইডি জমা দিন।
           </p>
         </div>

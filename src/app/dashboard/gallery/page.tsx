@@ -175,31 +175,31 @@ export default function DashboardGalleryPage() {
             {paginated.map((item) => (
               <div
                 key={item.id}
-                className="overflow-hidden rounded-2xl border border-[#E8EAED] bg-white shadow-[0_1px_2px_rgba(23,32,42,0.04)]"
+                className="overflow-hidden rounded-2xl border border-[#E8EAE5] bg-white shadow-[0_1px_2px_rgba(23,32,42,0.04)]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={item.imageUrl}
                   alt={item.title}
-                  className="h-44 w-full object-cover bg-[#F7F8FA]"
+                  className="h-44 w-full object-cover bg-[#FAFAF7]"
                 />
                 <div className="p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <h3 className="truncate text-sm font-bold text-[#17202A]">{item.title}</h3>
-                      <p className="text-xs text-[#687385]">{item.category}</p>
+                      <h3 className="truncate text-sm font-bold text-[#334155]">{item.title}</h3>
+                      <p className="text-xs text-[#64748B]">{item.category}</p>
                     </div>
                     <StatusBadge
                       label={item.isPublished ? "Published" : "Draft"}
                       variant={item.isPublished ? "success" : "neutral"}
                     />
                   </div>
-                  <div className="mt-3 flex justify-end gap-1.5 border-t border-[#E8EAED] pt-3">
+                  <div className="mt-3 flex justify-end gap-1.5 border-t border-[#E8EAE5] pt-3">
                     <button
                       type="button"
                       onClick={() => openEdit(item)}
                       aria-label="সম্পাদনা"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E8EAED] text-[#17202A] hover:bg-[#F7F8FA] cursor-pointer"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E8EAE5] text-[#334155] hover:bg-[#FAFAF7] cursor-pointer"
                     >
                       <Pencil className="h-4 w-4" />
                     </button>
@@ -207,7 +207,7 @@ export default function DashboardGalleryPage() {
                       type="button"
                       onClick={() => setDeleteTarget(item)}
                       aria-label="মুছে ফেলুন"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#B42332]/20 text-[#B42332] hover:bg-[#B42332]/5 cursor-pointer"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#A50016]/20 text-[#A50016] hover:bg-[#A50016]/5 cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -227,7 +227,7 @@ export default function DashboardGalleryPage() {
       >
         <form onSubmit={handleSave} className="space-y-4">
           {formError ? (
-            <div className="rounded-xl border border-[#B42332]/25 bg-[#B42332]/5 px-3.5 py-2.5 text-xs font-semibold text-[#B42332]">
+            <div className="rounded-xl border border-[#A50016]/25 bg-[#A50016]/5 px-3.5 py-2.5 text-xs font-semibold text-[#A50016]">
               {formError}
             </div>
           ) : null}
@@ -260,7 +260,7 @@ export default function DashboardGalleryPage() {
                 onChange={(e) => setDisplayOrder(Number(e.target.value))}
               />
             </div>
-            <label className="mt-5 flex min-h-[36px] items-center gap-2 text-xs font-semibold text-[#17202A]">
+            <label className="mt-5 flex min-h-[36px] items-center gap-2 text-xs font-semibold text-[#334155]">
               <input
                 type="checkbox"
                 checked={isPublished}

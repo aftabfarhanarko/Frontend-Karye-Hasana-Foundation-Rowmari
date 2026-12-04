@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { ArrowRight, HeartHandshake, ShieldCheck } from "lucide-react";
 import type { HeroContent } from "@/types/api";
+import { Button } from "@/components/ui/Button";
 import { SafeImage } from "@/components/ui/SafeImage";
 
 interface HeroSectionProps {
@@ -7,85 +9,104 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ hero }: HeroSectionProps) {
+  const heroBgSrc =
+    hero.imageUrl && hero.imageUrl !== "/images/hero-founder-banner.jpg"
+      ? hero.imageUrl
+      : "/images/hero-bg.jpg";
+
   return (
     <section
       aria-label="প্রধান পরিচিতি"
-      className="bg-white py-4 sm:py-6 lg:py-8"
+      className="relative overflow-hidden bg-[#0F172A]"
     >
-      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-xl border border-[#DCE5DF] bg-gradient-to-r from-[#044F2E] via-[#066B3B] to-[#087E45] text-white shadow-md">
-          {/* Subtle atmospheric green glow matching outdoor foliage tone */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_30%,rgba(124,209,138,0.22),transparent_55%)]"
-          />
+      {/* Full-width Hero Background Image */}
+      <SafeImage
+        src={heroBgSrc}
+        fallbackSrc="/images/hero-bg.jpg"
+        alt={hero.imageAlt ?? hero.headline}
+        fill
+        preload
+        fetchPriority="high"
+        loading="eager"
+        sizes="100vw"
+        className="object-cover object-center"
+      />
 
-          {/* Founder portrait anchored on the right side with seamless left-edge fade */}
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-[46%] sm:w-[44%] md:w-[40%] lg:w-[36%]">
-            <div className="relative h-full w-full [mask-image:linear-gradient(to_right,transparent_0%,black_24%)]">
-              <SafeImage
-                src={hero.imageUrl}
-                fallbackSrc="/images/founder-portrait.jpg"
-                alt={hero.imageAlt ?? hero.headline}
-                fill
-                preload
-                fetchPriority="high"
-                loading="eager"
-                sizes="(max-width: 640px) 48vw, (max-width: 1024px) 42vw, 460px"
-                className="object-cover object-top"
-              />
+      {/* Readable Left-to-Right Gradient Scrim */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-[#0F172A]/92 via-[#0F172A]/72 to-[#0F172A]/25"
+      />
+
+      {/* Subtle Islamic Geometric Pattern Accent on Left */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 w-1/2 opacity-[0.06]"
+        style={{
+          backgroundImage: "url('/images/islamic-pattern-tile.jpg')",
+          backgroundSize: "320px 320px",
+          backgroundRepeat: "repeat",
+        }}
+      />
+
+      {/* Overlaid Content */}
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-14 pt-28 sm:px-6 sm:pb-20 sm:pt-32 lg:px-8 lg:pb-36 lg:pt-40">
+        <div className="max-w-2xl space-y-5">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-xs">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#4ADE80]" aria-hidden="true" />
+            <span>অলাভজনক ও মানবকল্যাণমূলক ইসলামি ফাউন্ডেশন</span>
+          </span>
+
+          <h1 className="text-2xl font-extrabold leading-[1.28] tracking-tight text-white sm:text-4xl lg:text-5xl">
+            {hero.headline}
+          </h1>
+
+          <p className="max-w-xl text-sm leading-[1.8] text-slate-200 sm:text-base lg:text-[1.0625rem]">
+            {hero.description}
+          </p>
+
+          {(hero.founderName || hero.founderTitle || hero.founderOrganization) && (
+            <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-xs text-slate-100 backdrop-blur-xs sm:text-sm">
+              {hero.founderName ? (
+                <span className="font-bold text-white">{hero.founderName}</span>
+              ) : null}
+              {hero.founderName && (hero.founderTitle || hero.founderOrganization) ? (
+                <span aria-hidden="true" className="text-white/40">
+                  •
+                </span>
+              ) : null}
+              {hero.founderTitle ? (
+                <span className="font-semibold text-[#4ADE80]">{hero.founderTitle}</span>
+              ) : null}
+              {hero.founderTitle && hero.founderOrganization ? (
+                <span aria-hidden="true" className="text-white/40">
+                  •
+                </span>
+              ) : null}
+              {hero.founderOrganization ? (
+                <span className="text-slate-200">{hero.founderOrganization}</span>
+              ) : null}
             </div>
-          </div>
+          )}
 
-          {/* Foreground copy and bottom CTA bar */}
-          <div className="relative z-10 flex min-h-[340px] flex-col justify-between p-4 sm:min-h-[420px] sm:p-8 lg:min-h-[470px] lg:p-12">
-            <div className="max-w-[58%] sm:max-w-[58%] lg:max-w-[60%] pt-2 sm:pt-4">
-              <h1 className="text-[1.25rem] font-extrabold leading-[1.3] tracking-tight text-white sm:text-3xl lg:text-[2.65rem]">
-                {hero.headline}
-              </h1>
-
-              <p className="mt-3 text-[0.8125rem] leading-[1.65] text-white/95 sm:mt-4 sm:text-base lg:max-w-xl lg:text-[1.0625rem]">
-                {hero.description}
-              </p>
-
-              {(hero.founderName || hero.founderTitle || hero.founderOrganization) && (
-                <>
-                  <div
-                    aria-hidden="true"
-                    className="my-3.5 h-px w-full max-w-[260px] bg-white/35 sm:my-5 sm:max-w-sm"
-                  />
-
-                  <div className="space-y-0.5 sm:space-y-1">
-                    {hero.founderName ? (
-                      <p className="text-[0.9375rem] font-bold leading-snug text-white sm:text-xl lg:text-[1.35rem]">
-                        {hero.founderName}
-                      </p>
-                    ) : null}
-                    {hero.founderTitle ? (
-                      <p className="text-[0.75rem] font-medium leading-snug text-white/90 sm:text-sm lg:text-base">
-                        {hero.founderTitle}
-                      </p>
-                    ) : null}
-                    {hero.founderOrganization ? (
-                      <p className="text-[0.75rem] font-medium leading-snug text-white/85 sm:text-sm lg:text-base">
-                        {hero.founderOrganization}
-                      </p>
-                    ) : null}
-                  </div>
-                </>
-              )}
-            </div>
-
-            {hero.primaryCta ? (
-              <div className="mt-5 pt-1 sm:mt-8">
-                <Link
-                  href={hero.primaryCta.href}
-                  className="inline-flex h-11 w-full items-center justify-center rounded-lg border border-white/25 bg-[#078747] px-6 text-sm font-bold text-white shadow-sm transition-colors duration-200 hover:bg-[#056B38] sm:h-12 sm:w-auto sm:min-w-[210px] sm:text-base"
-                >
-                  {hero.primaryCta.label}
-                </Link>
-              </div>
-            ) : null}
+          <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+            <Button asChild variant="primary" size="lg" className="w-full shadow-md sm:w-auto">
+              <Link href="/donate">
+                <HeartHandshake className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>অনুদান প্রদান করুন</span>
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="w-full border-white/35 bg-white/10 text-white backdrop-blur-xs hover:border-white/60 hover:bg-white/20 hover:text-white sm:w-auto"
+            >
+              <Link href={hero.primaryCta?.href || "/about"}>
+                <span>আমাদের সম্পর্কে জানুন</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
         </div>
       </div>

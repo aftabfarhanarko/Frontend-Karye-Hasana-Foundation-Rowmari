@@ -134,14 +134,14 @@ export default function DashboardDonationsPage() {
             {paginated.map((d) => (
               <div
                 key={d.id}
-                className="rounded-2xl border border-[#E8EAED] bg-white p-4 shadow-[0_1px_2px_rgba(23,32,42,0.04)]"
+                className="rounded-2xl border border-[#E8EAE5] bg-white p-4 shadow-[0_1px_2px_rgba(23,32,42,0.04)]"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-[#17202A]">
+                    <p className="truncate text-sm font-bold text-[#334155]">
                       {d.donorName || "নাম প্রকাশে অনিচ্ছুক"}
                     </p>
-                    <p className="text-xs text-[#687385]">{d.donorMobile}</p>
+                    <p className="text-xs text-[#64748B]">{d.donorMobile}</p>
                   </div>
                   {d.status === "APPROVED" ? (
                     <StatusBadge label="Approved" variant="success" />
@@ -152,21 +152,21 @@ export default function DashboardDonationsPage() {
                   )}
                 </div>
 
-                <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-[#F7F8FA] p-3 text-xs">
+                <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-[#FAFAF7] p-3 text-xs">
                   <div>
-                    <p className="text-[#687385]">পরিমাণ</p>
-                    <p className="font-bold text-[#176B45]">{formatBdt(Number(d.amount))}</p>
+                    <p className="text-[#64748B]">পরিমাণ</p>
+                    <p className="font-bold text-[#009B55]">{formatBdt(Number(d.amount))}</p>
                   </div>
                   <div>
-                    <p className="text-[#687385]">TrxID</p>
-                    <p className="truncate font-mono font-semibold text-[#17202A]">
+                    <p className="text-[#64748B]">TrxID</p>
+                    <p className="truncate font-mono font-semibold text-[#334155]">
                       {d.transactionId}
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-3 flex items-center justify-between">
-                  <span className="text-xs text-[#687385]">
+                  <span className="text-xs text-[#64748B]">
                     {formatBengaliDate(d.createdAt)}
                   </span>
                   <SecondaryButton
@@ -186,10 +186,10 @@ export default function DashboardDonationsPage() {
           </div>
 
           {/* Desktop Table View */}
-          <div className="hidden overflow-x-auto rounded-2xl border border-[#E8EAED] bg-white shadow-[0_1px_2px_rgba(23,32,42,0.04)] md:block">
+          <div className="hidden overflow-x-auto rounded-2xl border border-[#E8EAE5] bg-white shadow-[0_1px_2px_rgba(23,32,42,0.04)] md:block">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-[#E8EAED] bg-[#F7F8FA] text-xs text-[#687385]">
+                <tr className="border-b border-[#E8EAE5] bg-[#FAFAF7] text-xs text-[#64748B]">
                   <th className="px-4 py-3.5 font-semibold">দাতা</th>
                   <th className="px-4 py-3.5 font-semibold">তহবিল ও মাধ্যম</th>
                   <th className="px-4 py-3.5 font-semibold">পরিমাণ</th>
@@ -199,27 +199,27 @@ export default function DashboardDonationsPage() {
                   <th className="px-4 py-3.5 text-right font-semibold">অ্যাকশন</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8EAED]/70">
+              <tbody className="divide-y divide-[#E8EAE5]/70">
                 {paginated.map((d) => (
-                  <tr key={d.id} className="hover:bg-[#F7F8FA]/60">
+                  <tr key={d.id} className="hover:bg-[#FAFAF7]/60">
                     <td className="px-4 py-3.5">
-                      <p className="font-semibold text-[#17202A]">
+                      <p className="font-semibold text-[#334155]">
                         {d.donorName || "নাম প্রকাশে অনিচ্ছুক"}
                       </p>
-                      <p className="text-xs text-[#687385]">{d.donorMobile}</p>
+                      <p className="text-xs text-[#64748B]">{d.donorMobile}</p>
                     </td>
                     <td className="px-4 py-3.5 text-xs">
-                      <p className="font-semibold text-[#17202A]">
+                      <p className="font-semibold text-[#334155]">
                         {d.fundTitle || "সাধারণ তহবিল"}
                       </p>
-                      <p className="text-[#687385]">
+                      <p className="text-[#64748B]">
                         {d.paymentMethodName || d.paymentMethodType} ({d.senderAccountNumber})
                       </p>
                     </td>
-                    <td className="px-4 py-3.5 font-bold text-[#176B45]">
+                    <td className="px-4 py-3.5 font-bold text-[#009B55]">
                       {formatBdt(Number(d.amount))}
                     </td>
-                    <td className="px-4 py-3.5 font-mono text-xs text-[#17202A]">
+                    <td className="px-4 py-3.5 font-mono text-xs text-[#334155]">
                       {d.transactionId}
                     </td>
                     <td className="px-4 py-3.5">
@@ -231,7 +231,7 @@ export default function DashboardDonationsPage() {
                         <StatusBadge label="Pending" variant="warning" />
                       )}
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#687385]">
+                    <td className="px-4 py-3.5 text-xs text-[#64748B]">
                       {formatBengaliDate(d.createdAt)}
                     </td>
                     <td className="px-4 py-3.5 text-right">
@@ -264,39 +264,39 @@ export default function DashboardDonationsPage() {
       >
         {selected ? (
           <div className="space-y-4 text-sm">
-            <div className="grid gap-3 rounded-xl border border-[#E8EAED] bg-[#F7F8FA] p-4 sm:grid-cols-2">
+            <div className="grid gap-3 rounded-xl border border-[#E8EAE5] bg-[#FAFAF7] p-4 sm:grid-cols-2">
               <div>
-                <p className="text-xs text-[#687385]">দাতার নাম</p>
-                <p className="font-bold text-[#17202A]">
+                <p className="text-xs text-[#64748B]">দাতার নাম</p>
+                <p className="font-bold text-[#334155]">
                   {selected.donorName || "নাম প্রকাশে অনিচ্ছুক"}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-[#687385]">মোবাইল</p>
-                <p className="font-bold text-[#17202A]">{selected.donorMobile}</p>
+                <p className="text-xs text-[#64748B]">মোবাইল</p>
+                <p className="font-bold text-[#334155]">{selected.donorMobile}</p>
               </div>
               <div>
-                <p className="text-xs text-[#687385]">পরিমাণ</p>
-                <p className="font-bold text-[#176B45]">{formatBdt(Number(selected.amount))}</p>
+                <p className="text-xs text-[#64748B]">পরিমাণ</p>
+                <p className="font-bold text-[#009B55]">{formatBdt(Number(selected.amount))}</p>
               </div>
               <div>
-                <p className="text-xs text-[#687385]">TrxID</p>
-                <p className="font-mono font-bold text-[#17202A]">{selected.transactionId}</p>
+                <p className="text-xs text-[#64748B]">TrxID</p>
+                <p className="font-mono font-bold text-[#334155]">{selected.transactionId}</p>
               </div>
               <div>
-                <p className="text-xs text-[#687385]">প্রেরকের নম্বর</p>
-                <p className="font-semibold text-[#17202A]">{selected.senderAccountNumber}</p>
+                <p className="text-xs text-[#64748B]">প্রেরকের নম্বর</p>
+                <p className="font-semibold text-[#334155]">{selected.senderAccountNumber}</p>
               </div>
               <div>
-                <p className="text-xs text-[#687385]">বর্তমান অবস্থা</p>
-                <p className="font-bold text-[#17202A]">{selected.status}</p>
+                <p className="text-xs text-[#64748B]">বর্তমান অবস্থা</p>
+                <p className="font-bold text-[#334155]">{selected.status}</p>
               </div>
             </div>
 
             {selected.donorNotes ? (
               <div>
-                <p className="mb-1 text-xs font-semibold text-[#687385]">দাতার নোট</p>
-                <p className="rounded-xl border border-[#E8EAED] p-3 text-xs text-[#17202A]">
+                <p className="mb-1 text-xs font-semibold text-[#64748B]">দাতার নোট</p>
+                <p className="rounded-xl border border-[#E8EAE5] p-3 text-xs text-[#334155]">
                   {selected.donorNotes}
                 </p>
               </div>
@@ -304,12 +304,12 @@ export default function DashboardDonationsPage() {
 
             {selected.paymentScreenshotUrl ? (
               <div>
-                <p className="mb-1 text-xs font-semibold text-[#687385]">পেমেন্ট স্ক্রিনশট</p>
+                <p className="mb-1 text-xs font-semibold text-[#64748B]">পেমেন্ট স্ক্রিনশট</p>
                 <a
                   href={selected.paymentScreenshotUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs font-semibold text-[#B42332] underline"
+                  className="text-xs font-semibold text-[#A50016] underline"
                 >
                   স্ক্রিনশট দেখুন ↗
                 </a>
@@ -341,7 +341,7 @@ export default function DashboardDonationsPage() {
                 type="button"
                 disabled={submitting}
                 onClick={() => void handleStatusChange("APPROVED")}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#176B45] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#125536] disabled:opacity-60 cursor-pointer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#009B55] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#008046] disabled:opacity-60 cursor-pointer"
               >
                 {submitting ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

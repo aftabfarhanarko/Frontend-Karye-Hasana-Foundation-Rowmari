@@ -87,9 +87,9 @@ export default function DashboardSecurityPage() {
         description="সক্রিয় অ্যাডমিন সেশন এবং সিস্টেমের নিরাপত্তা অডিট লগ পর্যবেক্ষণ করুন।"
       />
 
-      <section className="rounded-2xl border border-[#E8EAED] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)]">
-        <h2 className="mb-4 flex items-center gap-2 text-base font-bold text-[#17202A]">
-          <ShieldCheck className="h-5 w-5 text-[#176B45]" />
+      <section className="rounded-2xl border border-[#E8EAE5] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)]">
+        <h2 className="mb-4 flex items-center gap-2 text-base font-bold text-[#334155]">
+          <ShieldCheck className="h-5 w-5 text-[#009B55]" />
           <span>সক্রিয় সেশনসমূহ</span>
         </h2>
 
@@ -107,16 +107,16 @@ export default function DashboardSecurityPage() {
             {sessions.map((s) => (
               <div
                 key={s.id}
-                className="flex flex-col justify-between gap-3 rounded-xl border border-[#E8EAED] bg-[#F7F8FA] p-3.5 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-3 rounded-xl border border-[#E8EAE5] bg-[#FAFAF7] p-3.5 sm:flex-row sm:items-center"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate text-xs font-bold text-[#17202A]">
+                    <p className="truncate text-xs font-bold text-[#334155]">
                       {s.userAgent || "Unknown Device"}
                     </p>
                     {s.isCurrent ? <StatusBadge label="Current" variant="success" /> : null}
                   </div>
-                  <p className="mt-1 text-xs text-[#687385]">
+                  <p className="mt-1 text-xs text-[#64748B]">
                     IP: {s.ipAddress || "Unknown"} • তৈরি: {formatBengaliDate(s.createdAt)}
                   </p>
                 </div>
@@ -125,7 +125,7 @@ export default function DashboardSecurityPage() {
                   <button
                     type="button"
                     onClick={() => setRevokeTarget(s)}
-                    className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#B42332]/25 bg-white px-3 py-1.5 text-xs font-semibold text-[#B42332] hover:bg-[#B42332]/5 cursor-pointer"
+                    className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#A50016]/25 bg-white px-3 py-1.5 text-xs font-semibold text-[#A50016] hover:bg-[#A50016]/5 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     <span>Revoke</span>
@@ -137,9 +137,9 @@ export default function DashboardSecurityPage() {
         )}
       </section>
 
-      <section className="rounded-2xl border border-[#E8EAED] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)]">
+      <section className="rounded-2xl border border-[#E8EAE5] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)]">
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="text-base font-bold text-[#17202A]">সাম্প্রতিক অডিট লগ</h2>
+          <h2 className="text-base font-bold text-[#334155]">সাম্প্রতিক অডিট লগ</h2>
           <SearchInput
             value={search}
             onChange={(v) => {
@@ -165,10 +165,10 @@ export default function DashboardSecurityPage() {
               {paginatedLogs.map((log) => (
                 <div
                   key={log.id}
-                  className="rounded-xl border border-[#E8EAED] bg-[#F7F8FA] p-3 text-xs"
+                  className="rounded-xl border border-[#E8EAE5] bg-[#FAFAF7] p-3 text-xs"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate font-mono font-bold text-[#17202A]">
+                    <span className="truncate font-mono font-bold text-[#334155]">
                       {log.action}
                     </span>
                     <StatusBadge
@@ -176,10 +176,10 @@ export default function DashboardSecurityPage() {
                       variant={log.status === "SUCCESS" ? "success" : "danger"}
                     />
                   </div>
-                  <p className="mt-1 text-[#687385]">
+                  <p className="mt-1 text-[#64748B]">
                     {log.resourceType || "—"} • IP: {log.ipAddress || "—"}
                   </p>
-                  <p className="mt-0.5 text-[#687385]">{formatBengaliDate(log.createdAt)}</p>
+                  <p className="mt-0.5 text-[#64748B]">{formatBengaliDate(log.createdAt)}</p>
                 </div>
               ))}
             </div>
@@ -187,7 +187,7 @@ export default function DashboardSecurityPage() {
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#E8EAED] text-[#687385]">
+                  <tr className="border-b border-[#E8EAE5] text-[#64748B]">
                     <th className="py-2.5 pr-4 font-semibold">Action</th>
                     <th className="py-2.5 pr-4 font-semibold">Resource</th>
                     <th className="py-2.5 pr-4 font-semibold">Status</th>
@@ -195,21 +195,21 @@ export default function DashboardSecurityPage() {
                     <th className="py-2.5 font-semibold">Time</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E8EAED]/70">
+                <tbody className="divide-y divide-[#E8EAE5]/70">
                   {paginatedLogs.map((log) => (
-                    <tr key={log.id} className="hover:bg-[#F7F8FA]/60">
-                      <td className="py-3 pr-4 font-mono font-semibold text-[#17202A]">
+                    <tr key={log.id} className="hover:bg-[#FAFAF7]/60">
+                      <td className="py-3 pr-4 font-mono font-semibold text-[#334155]">
                         {log.action}
                       </td>
-                      <td className="py-3 pr-4 text-[#687385]">{log.resourceType || "—"}</td>
+                      <td className="py-3 pr-4 text-[#64748B]">{log.resourceType || "—"}</td>
                       <td className="py-3 pr-4">
                         <StatusBadge
                           label={log.status}
                           variant={log.status === "SUCCESS" ? "success" : "danger"}
                         />
                       </td>
-                      <td className="py-3 pr-4 text-[#687385]">{log.ipAddress || "—"}</td>
-                      <td className="py-3 text-[#687385]">{formatBengaliDate(log.createdAt)}</td>
+                      <td className="py-3 pr-4 text-[#64748B]">{log.ipAddress || "—"}</td>
+                      <td className="py-3 text-[#64748B]">{formatBengaliDate(log.createdAt)}</td>
                     </tr>
                   ))}
                 </tbody>

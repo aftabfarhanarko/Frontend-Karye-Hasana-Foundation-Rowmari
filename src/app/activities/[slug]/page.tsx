@@ -52,7 +52,7 @@ export default async function ActivityDetailPage({ params }: ActivityDetailPageP
 
   return (
     <>
-      <section className="border-b border-[#DCE5DF] bg-[#F8FAF8] py-10 sm:py-12">
+      <section className="border-b border-[#E8EAE5] bg-[#FAFAF7] py-10 sm:py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <PageBreadcrumb
             items={[
@@ -62,33 +62,33 @@ export default async function ActivityDetailPage({ params }: ActivityDetailPageP
           />
           <div className="mt-4 flex flex-wrap items-center gap-2">
             {activity.category ? (
-              <span className="rounded-md bg-[#790208] px-3 py-1 text-xs font-bold text-white">
+              <span className="rounded-md bg-[#A50016] px-3 py-1 text-xs font-bold text-white">
                 {activity.category}
               </span>
             ) : null}
-            <span className="rounded-md bg-[#078747] px-3 py-1 text-xs font-bold text-white">
+            <span className="rounded-md bg-[#009B55] px-3 py-1 text-xs font-bold text-white">
               {activity.status === "ongoing" ? "চলমান" : activity.status}
             </span>
           </div>
-          <h1 className="mt-3 text-2xl font-extrabold leading-snug text-[#202923] sm:text-4xl">
+          <h1 className="mt-3 text-2xl font-extrabold leading-snug text-[#334155] sm:text-4xl">
             {activity.title}
           </h1>
-          <div className="mt-4 flex flex-wrap gap-5 text-xs text-[#68746C] sm:text-sm">
+          <div className="mt-4 flex flex-wrap gap-5 text-xs text-[#64748B] sm:text-sm">
             {activity.location ? (
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-[#790208]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[#A50016]" aria-hidden="true" />
                 {activity.location}
               </span>
             ) : null}
             {activity.beneficiaryCount ? (
               <span className="inline-flex items-center gap-1.5">
-                <Users className="h-4 w-4 text-[#078747]" aria-hidden="true" />
+                <Users className="h-4 w-4 text-[#009B55]" aria-hidden="true" />
                 {toBengaliDigits(activity.beneficiaryCount)}+ উপকারভোগী
               </span>
             ) : null}
             {formattedDate ? (
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-4 w-4 text-[#078747]" aria-hidden="true" />
+                <Calendar className="h-4 w-4 text-[#009B55]" aria-hidden="true" />
                 শুরু: {formattedDate}
               </span>
             ) : null}
@@ -98,8 +98,8 @@ export default async function ActivityDetailPage({ params }: ActivityDetailPageP
 
       <article className="py-10 sm:py-14">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white shadow-sm">
-            <div className="relative aspect-[16/9] w-full bg-[#F8FAF8]">
+          <div className="overflow-hidden rounded-2xl border border-[#E8EAE5] bg-white shadow-sm">
+            <div className="relative aspect-[16/9] w-full bg-[#FAFAF7]">
               <SafeImage
                 src={activity.coverImageUrl}
                 alt={activity.title}
@@ -112,17 +112,17 @@ export default async function ActivityDetailPage({ params }: ActivityDetailPageP
             </div>
 
             <div className="p-6 sm:p-10">
-              <p className="text-base font-semibold leading-relaxed text-[#032D23] sm:text-lg">
+              <p className="text-base font-semibold leading-relaxed text-[#334155] sm:text-lg">
                 {activity.shortDescription}
               </p>
 
-              <div className="mt-6 space-y-4 text-sm leading-relaxed text-[#202923] sm:text-base">
+              <div className="mt-6 space-y-4 text-sm leading-relaxed text-[#334155] sm:text-base">
                 {paragraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#DCE5DF] pt-6">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#E8EAE5] pt-6">
                 <Button asChild variant="outline" size="md">
                   <Link href="/activities">
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />

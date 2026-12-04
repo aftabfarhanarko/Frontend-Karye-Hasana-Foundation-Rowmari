@@ -32,8 +32,8 @@ export function NoticesBoardClient({ notices }: NoticesBoardClientProps) {
             className={cn(
               "min-h-[40px] rounded-lg border px-4 py-1.5 text-xs font-bold transition-colors sm:text-sm cursor-pointer",
               selectedCategory === cat
-                ? "border-[#078747] bg-[#078747] text-white"
-                : "border-[#DCE5DF] bg-white text-[#202923] hover:border-[#078747]/40 hover:text-[#078747]",
+                ? "border-[#009B55] bg-[#009B55] text-white"
+                : "border-[#E8EAE5] bg-white text-[#334155] hover:border-[#009B55]/40 hover:text-[#009B55]",
             )}
           >
             {cat}
@@ -47,42 +47,42 @@ export function NoticesBoardClient({ notices }: NoticesBoardClientProps) {
             key={notice.id}
             className={cn(
               "rounded-2xl border bg-white p-5 shadow-xs transition-shadow hover:shadow-md sm:p-7",
-              notice.isPinned ? "border-[#790208]/35 bg-[#FFFDFB]" : "border-[#DCE5DF]",
+              notice.isPinned ? "border-[#A50016]/35 bg-[#FFFDFB]" : "border-[#E8EAE5]",
             )}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 {notice.isPinned ? (
-                  <span className="inline-flex items-center gap-1 rounded-md bg-[#790208] px-2.5 py-1 text-xs font-bold text-white">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#A50016] px-2.5 py-1 text-xs font-bold text-white">
                     <Pin className="h-3 w-3" aria-hidden="true" />
                     গুরুত্বপূর্ণ বিজ্ঞপ্তি
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 rounded-md bg-[#078747]/12 px-2.5 py-1 text-xs font-bold text-[#078747]">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#009B55]/12 px-2.5 py-1 text-xs font-bold text-[#009B55]">
                     <Megaphone className="h-3 w-3" aria-hidden="true" />
                     {notice.category}
                   </span>
                 )}
                 {notice.isPinned ? (
-                  <span className="rounded-md bg-[#078747]/10 px-2.5 py-1 text-xs font-semibold text-[#078747]">
+                  <span className="rounded-md bg-[#009B55]/10 px-2.5 py-1 text-xs font-semibold text-[#009B55]">
                     {notice.category}
                   </span>
                 ) : null}
               </div>
 
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#68746C]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B]">
                 <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
                 {formatBengaliDate(notice.publishedAt) ?? notice.publishedAt}
               </span>
             </div>
 
-            <h2 className="mt-3 text-lg font-extrabold leading-snug text-[#202923] sm:text-xl">
+            <h2 className="mt-3 text-lg font-extrabold leading-snug text-[#334155] sm:text-xl">
               {notice.title}
             </h2>
-            <p className="mt-2 text-sm font-medium leading-relaxed text-[#202923]/90">
+            <p className="mt-2 text-sm font-medium leading-relaxed text-[#334155]/90">
               {notice.summary}
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-[#68746C]">{notice.details}</p>
+            <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{notice.details}</p>
 
             {notice.actionHref && notice.actionLabel ? (
               <div className="mt-4 pt-2">

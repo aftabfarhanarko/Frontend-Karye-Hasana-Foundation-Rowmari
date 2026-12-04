@@ -19,7 +19,7 @@ export function DonationFundStoriesSection({ funds }: DonationFundStoriesSection
 
   if (funds.length === 0) {
     return (
-      <section aria-label="অনুদান তহবিলসমূহ" className="bg-[#F8FAF8] py-14 sm:py-20">
+      <section aria-label="অনুদান তহবিলসমূহ" className="bg-[#FAFAF7] py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading title="অনুদান তহবিলসমূহ" />
           <div className="mt-8">
@@ -44,7 +44,7 @@ export function DonationFundStoriesSection({ funds }: DonationFundStoriesSection
   return (
     <section
       aria-label="অনুদান তহবিলসমূহ"
-      className="editorial-pattern-bg bg-[#F8FAF8] py-14 sm:py-20"
+      className="editorial-pattern-bg bg-[#FAFAF7] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -54,8 +54,8 @@ export function DonationFundStoriesSection({ funds }: DonationFundStoriesSection
         />
 
         <MotionReveal>
-          <div className="mt-10 overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-sm">
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F8FAF8] sm:aspect-[21/9]">
+          <div className="mt-10 overflow-hidden rounded-xl border border-[#E8EAE5] bg-white shadow-sm">
+            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#FAFAF7] sm:aspect-[21/9]">
               <SafeImage
                 src={activeFund.imageUrl ?? "/images/story-growth-fund.jpg"}
                 fallbackSrc="/images/story-growth-fund.jpg"
@@ -72,17 +72,17 @@ export function DonationFundStoriesSection({ funds }: DonationFundStoriesSection
                   type="button"
                   onClick={handlePrev}
                   aria-label="পূর্ববর্তী তহবিল"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#DCE5DF] bg-[#F8FAF8] text-[#032D23] transition-colors hover:border-[#064B36] hover:bg-white cursor-pointer"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E8EAE5] bg-[#FAFAF7] text-[#334155] transition-colors hover:border-[#008046] hover:bg-white cursor-pointer"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
 
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-xl font-extrabold text-[#032D23] sm:text-2xl">
+                  <h3 className="text-xl font-extrabold text-[#334155] sm:text-2xl">
                     {activeFund.title}
                   </h3>
                   {activeFund.description ?? activeFund.shortDescription ? (
-                    <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#68746C] sm:text-base">
+                    <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#64748B] sm:text-base">
                       {activeFund.description ?? activeFund.shortDescription}
                     </p>
                   ) : null}
@@ -92,7 +92,7 @@ export function DonationFundStoriesSection({ funds }: DonationFundStoriesSection
                   type="button"
                   onClick={handleNext}
                   aria-label="পরবর্তী তহবিল"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#DCE5DF] bg-[#F8FAF8] text-[#032D23] transition-colors hover:border-[#064B36] hover:bg-white cursor-pointer"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E8EAE5] bg-[#FAFAF7] text-[#334155] transition-colors hover:border-[#008046] hover:bg-white cursor-pointer"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>

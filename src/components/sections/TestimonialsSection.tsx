@@ -25,22 +25,22 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
             {testimonials.map((item) => (
               <blockquote
                 key={item.id}
-                className="flex h-full flex-col justify-between rounded-xl border border-[#DCE5DF] bg-[#F8FAF8] p-6"
+                className="flex h-full flex-col justify-between rounded-xl border border-[#E8EAE5] bg-[#FAFAF7] p-6"
               >
                 <div>
                   <Quote
-                    className="h-7 w-7 text-[#064B36]/35"
+                    className="h-7 w-7 text-[#008046]/35"
                     aria-hidden="true"
                   />
-                  <p className="mt-3 text-sm leading-relaxed text-[#202923] sm:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-[#334155] sm:text-base">
                     “{item.quote}”
                   </p>
                 </div>
 
-                <footer className="mt-5 border-t border-[#DCE5DF] pt-4">
-                  <p className="text-sm font-bold text-[#032D23]">{item.authorName}</p>
-                  <p className="text-xs font-medium text-[#790208]">{item.authorRole}</p>
-                  <p className="text-xs text-[#68746C]">{item.location}</p>
+                <footer className="mt-5 border-t border-[#E8EAE5] pt-4">
+                  <p className="text-sm font-bold text-[#334155]">{item.authorName}</p>
+                  <p className="text-xs font-medium text-[#A50016]">{item.authorRole}</p>
+                  <p className="text-xs text-[#64748B]">{item.location}</p>
                 </footer>
               </blockquote>
             ))}

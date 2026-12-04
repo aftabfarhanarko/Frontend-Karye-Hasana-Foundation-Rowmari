@@ -28,7 +28,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
               {partners.map((partner) => (
                 <div
                   key={partner.id}
-                  className="flex items-center gap-3.5 rounded-xl border border-[#DCE5DF] bg-[#F8FAF8] px-4 py-4 transition-colors hover:border-[#790208]/35"
+                  className="flex items-center gap-3.5 rounded-xl border border-[#E8EAE5] bg-[#FAFAF7] px-4 py-4 transition-colors hover:border-[#A50016]/35"
                 >
                   {partner.logoUrl ? (
                     <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-white p-1">
@@ -41,16 +41,16 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
                       />
                     </div>
                   ) : (
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#790208]/10 text-[#064B36]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#A50016]/10 text-[#008046]">
                       <Building2 className="h-5 w-5" aria-hidden="true" />
                     </div>
                   )}
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-[#032D23] leading-snug">
+                    <p className="text-sm font-bold text-[#334155] leading-snug">
                       {partner.name}
                     </p>
                     {partner.description ? (
-                      <p className="mt-0.5 text-xs text-[#68746C] line-clamp-2">
+                      <p className="mt-0.5 text-xs text-[#64748B] line-clamp-2">
                         {partner.description}
                       </p>
                     ) : null}

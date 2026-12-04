@@ -17,7 +17,7 @@ export function FundraisingCampaignsSection({
   return (
     <section
       aria-label="সক্রিয় তহবিল সংগ্রহ ক্যাম্পেইন"
-      className="bg-[#F8FAF8] py-14 sm:py-20"
+      className="bg-[#FAFAF7] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -37,9 +37,9 @@ export function FundraisingCampaignsSection({
               return (
                 <article
                   key={campaign.id}
-                  className="flex h-full flex-col overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs transition-shadow hover:shadow-md"
+                  className="flex h-full flex-col overflow-hidden rounded-xl border border-[#E8EAE5] bg-white shadow-xs transition-shadow hover:shadow-md"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8FAF8]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#FAFAF7]">
                     <SafeImage
                       src={campaign.imageUrl}
                       alt={campaign.title}
@@ -47,25 +47,25 @@ export function FundraisingCampaignsSection({
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover"
                     />
-                    <span className="absolute top-3 left-3 rounded-md bg-[#790208] px-3 py-1 text-xs font-semibold text-white">
+                    <span className="absolute top-3 left-3 rounded-md bg-[#A50016] px-3 py-1 text-xs font-semibold text-white">
                       {campaign.category}
                     </span>
                   </div>
 
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <h3 className="text-lg font-bold leading-snug text-[#032D23]">
+                    <h3 className="text-lg font-bold leading-snug text-[#334155]">
                       {campaign.title}
                     </h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-[#68746C]">
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-[#64748B]">
                       {campaign.summary}
                     </p>
 
-                    <div className="mt-5 space-y-2 border-t border-[#DCE5DF] pt-4">
+                    <div className="mt-5 space-y-2 border-t border-[#E8EAE5] pt-4">
                       <div className="flex items-center justify-between text-xs font-semibold">
-                        <span className="text-[#078747]">
+                        <span className="text-[#009B55]">
                           সংগৃহীত: {formatBdt(campaign.raisedAmount)}
                         </span>
-                        <span className="text-[#68746C]">
+                        <span className="text-[#64748B]">
                           লক্ষ্য: {formatBdt(campaign.targetAmount)}
                         </span>
                       </div>
@@ -76,20 +76,20 @@ export function FundraisingCampaignsSection({
                         aria-valuemin={0}
                         aria-valuemax={100}
                         aria-label={`${campaign.title} অগ্রগতি`}
-                        className="h-2.5 w-full overflow-hidden rounded-full bg-[#F8FAF8]"
+                        className="h-2.5 w-full overflow-hidden rounded-full bg-[#FAFAF7]"
                       >
                         <div
-                          className="h-full rounded-full bg-[#078747]"
+                          className="h-full rounded-full bg-[#009B55]"
                           style={{ width: `${progress}%` }}
                         />
                       </div>
 
-                      <div className="flex items-center justify-between text-xs text-[#68746C]">
+                      <div className="flex items-center justify-between text-xs text-[#64748B]">
                         <span className="inline-flex items-center gap-1">
-                          <Users className="h-3.5 w-3.5 text-[#790208]" aria-hidden="true" />
+                          <Users className="h-3.5 w-3.5 text-[#A50016]" aria-hidden="true" />
                           {toBengaliDigits(campaign.supporterCount)} জন দাতা
                         </span>
-                        <span className="font-bold text-[#078747]">
+                        <span className="font-bold text-[#009B55]">
                           {toBengaliDigits(progress)}% সম্পন্ন
                         </span>
                       </div>

@@ -53,7 +53,7 @@ export function OngoingActivitiesSection({ activities }: OngoingActivitiesSectio
 
         <MotionReveal>
           {/* Editorial Collage + Interactive Activity Showcase Card matching screenshot */}
-          <div className="mt-10 overflow-hidden rounded-xl border border-[#DCE5DF] bg-[#F8FAF8] shadow-xs">
+          <div className="mt-10 overflow-hidden rounded-xl border border-[#E8EAE5] bg-[#FAFAF7] shadow-xs">
             <div className="grid grid-cols-1 lg:grid-cols-12">
               {/* Visual Collage / Featured Image */}
               <div className="relative p-4 sm:p-6 lg:col-span-6">
@@ -92,7 +92,7 @@ export function OngoingActivitiesSection({ activities }: OngoingActivitiesSectio
               <div className="flex flex-col justify-between bg-white p-6 sm:p-8 lg:col-span-6">
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center rounded-md bg-[#064B36]/10 px-3 py-1 text-xs font-bold text-[#064B36]">
+                    <span className="inline-flex items-center rounded-md bg-[#008046]/10 px-3 py-1 text-xs font-bold text-[#008046]">
                       {active.category ?? "চলমান কার্যক্রম"}
                     </span>
 
@@ -101,7 +101,7 @@ export function OngoingActivitiesSection({ activities }: OngoingActivitiesSectio
                         type="button"
                         onClick={handlePrev}
                         aria-label="পূর্ববর্তী কার্যক্রম"
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#DCE5DF] bg-white text-[#032D23] transition-colors hover:border-[#064B36] hover:bg-[#F8FAF8] cursor-pointer"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E8EAE5] bg-white text-[#334155] transition-colors hover:border-[#008046] hover:bg-[#FAFAF7] cursor-pointer"
                       >
                         <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -109,31 +109,31 @@ export function OngoingActivitiesSection({ activities }: OngoingActivitiesSectio
                         type="button"
                         onClick={handleNext}
                         aria-label="পরবর্তী কার্যক্রম"
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#DCE5DF] bg-white text-[#032D23] transition-colors hover:border-[#064B36] hover:bg-[#F8FAF8] cursor-pointer"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E8EAE5] bg-white text-[#334155] transition-colors hover:border-[#008046] hover:bg-[#FAFAF7] cursor-pointer"
                       >
                         <ChevronRight className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
 
-                  <h3 className="mt-4 text-xl font-extrabold leading-snug text-[#032D23] sm:text-2xl">
+                  <h3 className="mt-4 text-xl font-extrabold leading-snug text-[#334155] sm:text-2xl">
                     {active.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[#68746C] sm:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-[#64748B] sm:text-base">
                     {active.shortDescription}
                   </p>
 
-                  <div className="mt-5 flex flex-wrap gap-4 border-t border-[#DCE5DF] pt-4 text-xs font-medium text-[#68746C]">
+                  <div className="mt-5 flex flex-wrap gap-4 border-t border-[#E8EAE5] pt-4 text-xs font-medium text-[#64748B]">
                     {active.location ? (
                       <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="h-4 w-4 text-[#064B36]" aria-hidden="true" />
+                        <MapPin className="h-4 w-4 text-[#008046]" aria-hidden="true" />
                         {active.location}
                       </span>
                     ) : null}
                     {active.beneficiaryCount ? (
                       <span className="inline-flex items-center gap-1.5">
-                        <Users className="h-4 w-4 text-[#790208]" aria-hidden="true" />
+                        <Users className="h-4 w-4 text-[#A50016]" aria-hidden="true" />
                         {toBengaliDigits(active.beneficiaryCount)}+ উপকারভোগী
                       </span>
                     ) : null}
@@ -157,8 +157,8 @@ export function OngoingActivitiesSection({ activities }: OngoingActivitiesSectio
                         aria-label={`কার্যক্রম ${idx + 1}: ${item.title}`}
                         className={`h-2 rounded-full transition-all cursor-pointer ${
                           idx === safeIndex
-                            ? "w-6 bg-[#790208]"
-                            : "w-2 bg-[#DCE5DF] hover:bg-[#064B36]/40"
+                            ? "w-6 bg-[#A50016]"
+                            : "w-2 bg-[#E8EAE5] hover:bg-[#008046]/40"
                         }`}
                       />
                     ))}

@@ -20,7 +20,7 @@ export function DonationImpactSection({ stories }: DonationImpactSectionProps) {
       className="bg-white py-14 sm:py-18"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-[#790208]/15 bg-[#FDF6F6] px-5 py-10 sm:px-10 sm:py-14">
+        <div className="rounded-3xl border border-[#A50016]/15 bg-[#FDF6F6] px-5 py-10 sm:px-10 sm:py-14">
           <SectionHeading
             eyebrow="বাস্তব পরিবর্তন"
             title="আমাদের কার্যক্রমের মাধ্যমে পরিবর্তন"

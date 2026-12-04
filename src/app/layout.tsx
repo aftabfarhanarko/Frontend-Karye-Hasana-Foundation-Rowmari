@@ -1,9 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_Bengali } from "next/font/google";
+import { Hind_Siliguri, Inter, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { SiteShellWrapper } from "@/components/layout/SiteShellWrapper";
 import { SITE_BRAND, SITE_URL } from "@/constants/site";
+
+const hindSiliguri = Hind_Siliguri({
+  subsets: ["bengali"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-hind",
+  display: "swap",
+});
 
 const notoSansBengali = Noto_Sans_Bengali({
   subsets: ["bengali"],
@@ -22,7 +29,7 @@ const inter = Inter({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#064B36",
+  themeColor: "#A50016",
 };
 
 export const metadata: Metadata = {
@@ -73,12 +80,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="bn"
-      className={`${notoSansBengali.variable} ${inter.variable} h-full antialiased`}
+      className={`${hindSiliguri.variable} ${notoSansBengali.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F8FAF8] text-[#202923]">
+      <body className="min-h-full flex flex-col bg-white text-[#334155]">
         <a
           href="#main-content"
-          className="visually-hidden focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-[#064B36] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+          className="visually-hidden focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-[#A50016] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
         >
           মূল বিষয়বস্তুতে যান
         </a>

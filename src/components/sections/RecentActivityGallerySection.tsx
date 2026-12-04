@@ -39,7 +39,7 @@ export function RecentActivityGallerySection({
             {items.map((item) => (
               <figure
                 key={item.id}
-                className="group overflow-hidden rounded-xl border border-[#DCE5DF] bg-[#F8FAF8]"
+                className="group overflow-hidden rounded-xl border border-[#E8EAE5] bg-[#FAFAF7]"
               >
                 <div className="relative aspect-[16/11] w-full overflow-hidden">
                   <SafeImage
@@ -49,16 +49,16 @@ export function RecentActivityGallerySection({
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
-                  <span className="absolute top-3 left-3 rounded-md bg-white/95 px-2.5 py-1 text-xs font-bold text-[#064B36]">
+                  <span className="absolute top-3 left-3 rounded-md bg-white/95 px-2.5 py-1 text-xs font-bold text-[#008046]">
                     {item.category}
                   </span>
                 </div>
                 <figcaption className="p-4 sm:p-5">
-                  <h3 className="text-base font-bold text-[#032D23]">{item.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#68746C] sm:text-sm">
+                  <h3 className="text-base font-bold text-[#334155]">{item.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#64748B] sm:text-sm">
                     {item.caption}
                   </p>
-                  <p className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-[#790208]">
+                  <p className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-[#A50016]">
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{item.location}</span>
                   </p>

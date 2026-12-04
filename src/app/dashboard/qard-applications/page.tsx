@@ -123,10 +123,10 @@ export default function DashboardQardApplicationsPage() {
         />
       ) : (
         <>
-          <div className="overflow-x-auto rounded-2xl border border-[#E8EAED] bg-white shadow-[0_1px_2px_rgba(23,32,42,0.04)]">
+          <div className="overflow-x-auto rounded-2xl border border-[#E8EAE5] bg-white shadow-[0_1px_2px_rgba(23,32,42,0.04)]">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-[#E8EAED] bg-[#F7F8FA] text-xs text-[#687385]">
+                <tr className="border-b border-[#E8EAE5] bg-[#FAFAF7] text-xs text-[#64748B]">
                   <th className="px-4 py-3.5 font-semibold">আবেদনকারী</th>
                   <th className="px-4 py-3.5 font-semibold">উদ্দেশ্য</th>
                   <th className="px-4 py-3.5 font-semibold">চাহিত পরিমাণ</th>
@@ -135,17 +135,17 @@ export default function DashboardQardApplicationsPage() {
                   <th className="px-4 py-3.5 text-right font-semibold">অ্যাকশন</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8EAED]/70">
+              <tbody className="divide-y divide-[#E8EAE5]/70">
                 {paginated.map((item) => (
-                  <tr key={item.id} className="hover:bg-[#F7F8FA]/60">
+                  <tr key={item.id} className="hover:bg-[#FAFAF7]/60">
                     <td className="px-4 py-3.5">
-                      <p className="font-semibold text-[#17202A]">{item.applicantName}</p>
-                      <p className="text-xs text-[#687385]">
+                      <p className="font-semibold text-[#334155]">{item.applicantName}</p>
+                      <p className="text-xs text-[#64748B]">
                         {item.mobileNumber} • {item.referenceCode}
                       </p>
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#687385]">{item.purposeCategory}</td>
-                    <td className="px-4 py-3.5 font-bold text-[#176B45]">
+                    <td className="px-4 py-3.5 text-xs text-[#64748B]">{item.purposeCategory}</td>
+                    <td className="px-4 py-3.5 font-bold text-[#009B55]">
                       {formatBdt(Number(item.requestedAmount))}
                     </td>
                     <td className="px-4 py-3.5">
@@ -157,7 +157,7 @@ export default function DashboardQardApplicationsPage() {
                         <StatusBadge label="Pending" variant="warning" />
                       )}
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#687385]">
+                    <td className="px-4 py-3.5 text-xs text-[#64748B]">
                       {formatBengaliDate(item.createdAt)}
                     </td>
                     <td className="px-4 py-3.5 text-right">
@@ -189,28 +189,28 @@ export default function DashboardQardApplicationsPage() {
       >
         {selected ? (
           <div className="space-y-4 text-sm">
-            <div className="grid gap-3 rounded-xl border border-[#E8EAED] bg-[#F7F8FA] p-4 sm:grid-cols-2">
+            <div className="grid gap-3 rounded-xl border border-[#E8EAE5] bg-[#FAFAF7] p-4 sm:grid-cols-2">
               <div>
-                <p className="text-xs text-[#687385]">আবেদনকারী</p>
-                <p className="font-bold text-[#17202A]">{selected.applicantName}</p>
+                <p className="text-xs text-[#64748B]">আবেদনকারী</p>
+                <p className="font-bold text-[#334155]">{selected.applicantName}</p>
               </div>
               <div>
-                <p className="text-xs text-[#687385]">মোবাইল</p>
-                <p className="font-bold text-[#17202A]">{selected.mobileNumber}</p>
+                <p className="text-xs text-[#64748B]">মোবাইল</p>
+                <p className="font-bold text-[#334155]">{selected.mobileNumber}</p>
               </div>
               <div>
-                <p className="text-xs text-[#687385]">চাহিত পরিমাণ</p>
-                <p className="font-bold text-[#176B45]">
+                <p className="text-xs text-[#64748B]">চাহিত পরিমাণ</p>
+                <p className="font-bold text-[#009B55]">
                   {formatBdt(Number(selected.requestedAmount))}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-[#687385]">উদ্দেশ্য</p>
-                <p className="font-semibold text-[#17202A]">{selected.purposeCategory}</p>
+                <p className="text-xs text-[#64748B]">উদ্দেশ্য</p>
+                <p className="font-semibold text-[#334155]">{selected.purposeCategory}</p>
               </div>
               <div className="sm:col-span-2">
-                <p className="text-xs text-[#687385]">ঠিকানা</p>
-                <p className="font-medium text-[#17202A]">{selected.address}</p>
+                <p className="text-xs text-[#64748B]">ঠিকানা</p>
+                <p className="font-medium text-[#334155]">{selected.address}</p>
               </div>
             </div>
 
@@ -234,7 +234,7 @@ export default function DashboardQardApplicationsPage() {
                 type="button"
                 disabled={submitting}
                 onClick={() => void handleStatus("APPROVED")}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#176B45] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#125536] disabled:opacity-60 cursor-pointer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#009B55] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#008046] disabled:opacity-60 cursor-pointer"
               >
                 {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
                 <span>অনুমোদন (APPROVE)</span>

@@ -99,32 +99,32 @@ export function QardApplicationFormClient() {
 
   if (submittedRef) {
     return (
-      <div className="rounded-2xl border border-[#078747]/30 bg-white p-6 shadow-sm sm:p-8">
+      <div className="rounded-2xl border border-[#009B55]/30 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-col items-center text-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#078747]/12 text-[#078747]">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#009B55]/12 text-[#009B55]">
             <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
           </div>
-          <h2 className="mt-4 text-2xl font-extrabold text-[#202923]">
+          <h2 className="mt-4 text-2xl font-extrabold text-[#334155]">
             কর্জে হাসানার আবেদন গৃহীত হয়েছে
           </h2>
-          <p className="mt-2 max-w-md text-sm leading-relaxed text-[#68746C]">
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-[#64748B]">
             আমাদের মাঠ পর্যায়ের যাচাই কমিটি আপনার তথ্য পর্যালোচনা করে পরবর্তী ৩ কার্যদিবসের মধ্যে আপনার সাথে যোগাযোগ করবে।
           </p>
 
-          <div className="mt-6 w-full max-w-md rounded-xl border border-[#DCE5DF] bg-[#F8FAF8] p-4 text-left text-sm">
+          <div className="mt-6 w-full max-w-md rounded-xl border border-[#E8EAE5] bg-[#FAFAF7] p-4 text-left text-sm">
             <div className="flex items-center justify-between py-1">
-              <span className="text-[#68746C]">ট্র্যাকিং নম্বর</span>
-              <span className="font-mono font-bold text-[#078747]">{submittedRef}</span>
+              <span className="text-[#64748B]">ট্র্যাকিং নম্বর</span>
+              <span className="font-mono font-bold text-[#009B55]">{submittedRef}</span>
             </div>
             {submittedAmount ? (
-              <div className="flex items-center justify-between border-t border-[#DCE5DF] py-1.5">
-                <span className="text-[#68746C]">আবেদিত পরিমাণ</span>
-                <span className="font-bold text-[#202923]">{formatBdt(submittedAmount)}</span>
+              <div className="flex items-center justify-between border-t border-[#E8EAE5] py-1.5">
+                <span className="text-[#64748B]">আবেদিত পরিমাণ</span>
+                <span className="font-bold text-[#334155]">{formatBdt(submittedAmount)}</span>
               </div>
             ) : null}
-            <div className="flex items-center justify-between border-t border-[#DCE5DF] py-1.5">
-              <span className="text-[#68746C]">বর্তমান অবস্থা</span>
-              <span className="rounded bg-[#E6B85C]/30 px-2 py-0.5 text-xs font-bold text-[#202923]">
+            <div className="flex items-center justify-between border-t border-[#E8EAE5] py-1.5">
+              <span className="text-[#64748B]">বর্তমান অবস্থা</span>
+              <span className="rounded bg-[#E6B85C]/30 px-2 py-0.5 text-xs font-bold text-[#334155]">
                 যাচাইয়ের অপেক্ষায়
               </span>
             </div>
@@ -145,16 +145,16 @@ export function QardApplicationFormClient() {
   }
 
   return (
-    <div className="rounded-2xl border border-[#DCE5DF] bg-white p-6 shadow-sm sm:p-8">
+    <div className="rounded-2xl border border-[#E8EAE5] bg-white p-6 shadow-sm sm:p-8">
       <div className="flex items-center gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#078747]/12 text-[#078747]">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#009B55]/12 text-[#009B55]">
           <HandCoins className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
-          <h2 id={headingId} className="text-xl font-extrabold text-[#202923] sm:text-2xl">
+          <h2 id={headingId} className="text-xl font-extrabold text-[#334155] sm:text-2xl">
             অনলাইন কর্জে হাসানা আবেদন ফরম
           </h2>
-          <p className="text-xs text-[#68746C] sm:text-sm">
+          <p className="text-xs text-[#64748B] sm:text-sm">
             সঠিক তথ্য দিয়ে ফরমটি পূরণ করুন — সম্পূর্ণ সুদমুক্ত ও কোনো প্রক্রিয়াকরণ ফি নেই।
           </p>
         </div>
@@ -168,8 +168,8 @@ export function QardApplicationFormClient() {
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor={nameId} className="mb-1.5 block text-sm font-bold text-[#202923]">
-              আবেদনকারীর পূর্ণ নাম <span className="text-[#790208]">*</span>
+            <label htmlFor={nameId} className="mb-1.5 block text-sm font-bold text-[#334155]">
+              আবেদনকারীর পূর্ণ নাম <span className="text-[#A50016]">*</span>
             </label>
             <input
               id={nameId}
@@ -178,20 +178,20 @@ export function QardApplicationFormClient() {
               aria-invalid={errors.applicantName ? "true" : undefined}
               {...register("applicantName")}
               className={cn(
-                "min-h-[48px] w-full rounded-lg border bg-[#F8FAF8] px-4 py-2.5 text-base text-[#202923] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#078747]",
-                errors.applicantName ? "border-[#790208]" : "border-[#DCE5DF]",
+                "min-h-[48px] w-full rounded-lg border bg-[#FAFAF7] px-4 py-2.5 text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#009B55]",
+                errors.applicantName ? "border-[#A50016]" : "border-[#E8EAE5]",
               )}
             />
             {errors.applicantName ? (
-              <p role="alert" className="mt-1 text-xs font-semibold text-[#790208]">
+              <p role="alert" className="mt-1 text-xs font-semibold text-[#A50016]">
                 {errors.applicantName.message}
               </p>
             ) : null}
           </div>
 
           <div>
-            <label htmlFor={mobileId} className="mb-1.5 block text-sm font-bold text-[#202923]">
-              মোবাইল নম্বর <span className="text-[#790208]">*</span>
+            <label htmlFor={mobileId} className="mb-1.5 block text-sm font-bold text-[#334155]">
+              মোবাইল নম্বর <span className="text-[#A50016]">*</span>
             </label>
             <input
               id={mobileId}
@@ -201,12 +201,12 @@ export function QardApplicationFormClient() {
               aria-invalid={errors.mobileNumber ? "true" : undefined}
               {...register("mobileNumber")}
               className={cn(
-                "min-h-[48px] w-full rounded-lg border bg-[#F8FAF8] px-4 py-2.5 text-base text-[#202923] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#078747]",
-                errors.mobileNumber ? "border-[#790208]" : "border-[#DCE5DF]",
+                "min-h-[48px] w-full rounded-lg border bg-[#FAFAF7] px-4 py-2.5 text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#009B55]",
+                errors.mobileNumber ? "border-[#A50016]" : "border-[#E8EAE5]",
               )}
             />
             {errors.mobileNumber ? (
-              <p role="alert" className="mt-1 text-xs font-semibold text-[#790208]">
+              <p role="alert" className="mt-1 text-xs font-semibold text-[#A50016]">
                 {errors.mobileNumber.message}
               </p>
             ) : null}
@@ -215,8 +215,8 @@ export function QardApplicationFormClient() {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor={nidId} className="mb-1.5 block text-sm font-bold text-[#202923]">
-              জাতীয় পরিচয়পত্র (NID) নম্বর <span className="text-[#790208]">*</span>
+            <label htmlFor={nidId} className="mb-1.5 block text-sm font-bold text-[#334155]">
+              জাতীয় পরিচয়পত্র (NID) নম্বর <span className="text-[#A50016]">*</span>
             </label>
             <input
               id={nidId}
@@ -226,20 +226,20 @@ export function QardApplicationFormClient() {
               aria-invalid={errors.nidNumber ? "true" : undefined}
               {...register("nidNumber")}
               className={cn(
-                "min-h-[48px] w-full rounded-lg border bg-[#F8FAF8] px-4 py-2.5 text-base text-[#202923] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#078747]",
-                errors.nidNumber ? "border-[#790208]" : "border-[#DCE5DF]",
+                "min-h-[48px] w-full rounded-lg border bg-[#FAFAF7] px-4 py-2.5 text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#009B55]",
+                errors.nidNumber ? "border-[#A50016]" : "border-[#E8EAE5]",
               )}
             />
             {errors.nidNumber ? (
-              <p role="alert" className="mt-1 text-xs font-semibold text-[#790208]">
+              <p role="alert" className="mt-1 text-xs font-semibold text-[#A50016]">
                 {errors.nidNumber.message}
               </p>
             ) : null}
           </div>
 
           <div>
-            <label htmlFor={purposeId} className="mb-1.5 block text-sm font-bold text-[#202923]">
-              সহায়তার খাত <span className="text-[#790208]">*</span>
+            <label htmlFor={purposeId} className="mb-1.5 block text-sm font-bold text-[#334155]">
+              সহায়তার খাত <span className="text-[#A50016]">*</span>
             </label>
             <Controller
               name="purposeCategory"
@@ -249,7 +249,7 @@ export function QardApplicationFormClient() {
                   <SelectTrigger
                     id={purposeId}
                     aria-invalid={errors.purposeCategory ? "true" : undefined}
-                    className="bg-[#F8FAF8]"
+                    className="bg-[#FAFAF7]"
                   >
                     <SelectValue placeholder="খাত নির্বাচন করুন" />
                   </SelectTrigger>
@@ -267,7 +267,7 @@ export function QardApplicationFormClient() {
               )}
             />
             {errors.purposeCategory ? (
-              <p role="alert" className="mt-1 text-xs font-semibold text-[#790208]">
+              <p role="alert" className="mt-1 text-xs font-semibold text-[#A50016]">
                 {errors.purposeCategory.message}
               </p>
             ) : null}
@@ -276,8 +276,8 @@ export function QardApplicationFormClient() {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor={amountId} className="mb-1.5 block text-sm font-bold text-[#202923]">
-              কাঙ্ক্ষিত পরিমাণ (৳ ২,০০০ — ৫০,০০০) <span className="text-[#790208]">*</span>
+            <label htmlFor={amountId} className="mb-1.5 block text-sm font-bold text-[#334155]">
+              কাঙ্ক্ষিত পরিমাণ (৳ ২,০০০ — ৫০,০০০) <span className="text-[#A50016]">*</span>
             </label>
             <input
               id={amountId}
@@ -287,20 +287,20 @@ export function QardApplicationFormClient() {
               aria-invalid={errors.requestedAmount ? "true" : undefined}
               {...register("requestedAmount")}
               className={cn(
-                "min-h-[48px] w-full rounded-lg border bg-[#F8FAF8] px-4 py-2.5 text-base text-[#202923] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#078747]",
-                errors.requestedAmount ? "border-[#790208]" : "border-[#DCE5DF]",
+                "min-h-[48px] w-full rounded-lg border bg-[#FAFAF7] px-4 py-2.5 text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#009B55]",
+                errors.requestedAmount ? "border-[#A50016]" : "border-[#E8EAE5]",
               )}
             />
             {errors.requestedAmount ? (
-              <p role="alert" className="mt-1 text-xs font-semibold text-[#790208]">
+              <p role="alert" className="mt-1 text-xs font-semibold text-[#A50016]">
                 {errors.requestedAmount.message}
               </p>
             ) : null}
           </div>
 
           <div>
-            <label htmlFor={addressId} className="mb-1.5 block text-sm font-bold text-[#202923]">
-              বর্তমান ঠিকানা (গ্রাম, ওয়ার্ড, ইউনিয়ন) <span className="text-[#790208]">*</span>
+            <label htmlFor={addressId} className="mb-1.5 block text-sm font-bold text-[#334155]">
+              বর্তমান ঠিকানা (গ্রাম, ওয়ার্ড, ইউনিয়ন) <span className="text-[#A50016]">*</span>
             </label>
             <input
               id={addressId}
@@ -309,12 +309,12 @@ export function QardApplicationFormClient() {
               aria-invalid={errors.address ? "true" : undefined}
               {...register("address")}
               className={cn(
-                "min-h-[48px] w-full rounded-lg border bg-[#F8FAF8] px-4 py-2.5 text-base text-[#202923] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#078747]",
-                errors.address ? "border-[#790208]" : "border-[#DCE5DF]",
+                "min-h-[48px] w-full rounded-lg border bg-[#FAFAF7] px-4 py-2.5 text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#009B55]",
+                errors.address ? "border-[#A50016]" : "border-[#E8EAE5]",
               )}
             />
             {errors.address ? (
-              <p role="alert" className="mt-1 text-xs font-semibold text-[#790208]">
+              <p role="alert" className="mt-1 text-xs font-semibold text-[#A50016]">
                 {errors.address.message}
               </p>
             ) : null}
@@ -323,8 +323,8 @@ export function QardApplicationFormClient() {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor={guarantorNameId} className="mb-1.5 block text-sm font-bold text-[#202923]">
-              স্থানীয় জামিনদারের নাম <span className="text-[#790208]">*</span>
+            <label htmlFor={guarantorNameId} className="mb-1.5 block text-sm font-bold text-[#334155]">
+              স্থানীয় জামিনদারের নাম <span className="text-[#A50016]">*</span>
             </label>
             <input
               id={guarantorNameId}
@@ -333,12 +333,12 @@ export function QardApplicationFormClient() {
               aria-invalid={errors.guarantorName ? "true" : undefined}
               {...register("guarantorName")}
               className={cn(
-                "min-h-[48px] w-full rounded-lg border bg-[#F8FAF8] px-4 py-2.5 text-base text-[#202923] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#078747]",
-                errors.guarantorName ? "border-[#790208]" : "border-[#DCE5DF]",
+                "min-h-[48px] w-full rounded-lg border bg-[#FAFAF7] px-4 py-2.5 text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#009B55]",
+                errors.guarantorName ? "border-[#A50016]" : "border-[#E8EAE5]",
               )}
             />
             {errors.guarantorName ? (
-              <p role="alert" className="mt-1 text-xs font-semibold text-[#790208]">
+              <p role="alert" className="mt-1 text-xs font-semibold text-[#A50016]">
                 {errors.guarantorName.message}
               </p>
             ) : null}
@@ -347,9 +347,9 @@ export function QardApplicationFormClient() {
           <div>
             <label
               htmlFor={guarantorMobileId}
-              className="mb-1.5 block text-sm font-bold text-[#202923]"
+              className="mb-1.5 block text-sm font-bold text-[#334155]"
             >
-              জামিনদারের মোবাইল নম্বর <span className="text-[#790208]">*</span>
+              জামিনদারের মোবাইল নম্বর <span className="text-[#A50016]">*</span>
             </label>
             <input
               id={guarantorMobileId}
@@ -359,12 +359,12 @@ export function QardApplicationFormClient() {
               aria-invalid={errors.guarantorMobile ? "true" : undefined}
               {...register("guarantorMobile")}
               className={cn(
-                "min-h-[48px] w-full rounded-lg border bg-[#F8FAF8] px-4 py-2.5 text-base text-[#202923] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#078747]",
-                errors.guarantorMobile ? "border-[#790208]" : "border-[#DCE5DF]",
+                "min-h-[48px] w-full rounded-lg border bg-[#FAFAF7] px-4 py-2.5 text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#009B55]",
+                errors.guarantorMobile ? "border-[#A50016]" : "border-[#E8EAE5]",
               )}
             />
             {errors.guarantorMobile ? (
-              <p role="alert" className="mt-1 text-xs font-semibold text-[#790208]">
+              <p role="alert" className="mt-1 text-xs font-semibold text-[#A50016]">
                 {errors.guarantorMobile.message}
               </p>
             ) : null}
@@ -372,8 +372,8 @@ export function QardApplicationFormClient() {
         </div>
 
         <div>
-          <label htmlFor={descId} className="mb-1.5 block text-sm font-bold text-[#202923]">
-            প্রয়োজন ও পরিশোধ পরিকল্পনার বিবরণ <span className="text-[#790208]">*</span>
+          <label htmlFor={descId} className="mb-1.5 block text-sm font-bold text-[#334155]">
+            প্রয়োজন ও পরিশোধ পরিকল্পনার বিবরণ <span className="text-[#A50016]">*</span>
           </label>
           <textarea
             id={descId}
@@ -382,12 +382,12 @@ export function QardApplicationFormClient() {
             aria-invalid={errors.description ? "true" : undefined}
             {...register("description")}
             className={cn(
-              "w-full rounded-lg border bg-[#F8FAF8] px-4 py-3 text-base text-[#202923] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#078747]",
-              errors.description ? "border-[#790208]" : "border-[#DCE5DF]",
+              "w-full rounded-lg border bg-[#FAFAF7] px-4 py-3 text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#009B55]",
+              errors.description ? "border-[#A50016]" : "border-[#E8EAE5]",
             )}
           />
           {errors.description ? (
-            <p role="alert" className="mt-1 text-xs font-semibold text-[#790208]">
+            <p role="alert" className="mt-1 text-xs font-semibold text-[#A50016]">
               {errors.description.message}
             </p>
           ) : null}

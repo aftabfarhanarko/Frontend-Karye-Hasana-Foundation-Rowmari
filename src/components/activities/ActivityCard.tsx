@@ -12,28 +12,28 @@ interface ActivityCardProps {
 const STATUS_LABELS: Record<string, { label: string; className: string }> = {
   ongoing: {
     label: "চলমান কার্যক্রম",
-    className: "bg-[#790208]/12 text-[#790208] border-[#790208]/25",
+    className: "bg-[#A50016]/12 text-[#A50016] border-[#A50016]/25",
   },
   upcoming: {
     label: "আসন্ন কার্যক্রম",
-    className: "bg-[#064B36]/10 text-[#064B36] border-[#064B36]/25",
+    className: "bg-[#008046]/10 text-[#008046] border-[#008046]/25",
   },
   completed: {
     label: "সম্পন্ন",
-    className: "bg-[#68746C]/15 text-[#202923] border-[#68746C]/30",
+    className: "bg-[#64748B]/15 text-[#334155] border-[#64748B]/30",
   },
 };
 
 export function ActivityCard({ activity }: ActivityCardProps) {
   const statusInfo = STATUS_LABELS[activity.status] ?? {
     label: activity.status || "চলমান",
-    className: "bg-[#790208]/12 text-[#790208] border-[#790208]/25",
+    className: "bg-[#A50016]/12 text-[#A50016] border-[#A50016]/25",
   };
   const formattedDate = formatBengaliDate(activity.startDate);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#064B36]/35 hover:shadow-md">
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8FAF8]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E8EAE5] bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#008046]/35 hover:shadow-md">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#FAFAF7]">
         <SafeImage
           src={activity.coverImageUrl}
           alt={activity.title}
@@ -52,35 +52,35 @@ export function ActivityCard({ activity }: ActivityCardProps) {
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         {activity.category ? (
-          <p className="text-xs font-bold text-[#064B36]">{activity.category}</p>
+          <p className="text-xs font-bold text-[#008046]">{activity.category}</p>
         ) : null}
 
-        <h3 className="mt-1.5 text-lg font-bold leading-snug text-[#032D23] transition-colors group-hover:text-[#064B36]">
+        <h3 className="mt-1.5 text-lg font-bold leading-snug text-[#334155] transition-colors group-hover:text-[#008046]">
           <Link href={`/activities/${activity.slug}`} className="focus:outline-none">
             {activity.title}
           </Link>
         </h3>
 
-        <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-[#68746C]">
+        <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-[#64748B]">
           {activity.shortDescription}
         </p>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-[#DCE5DF] pt-3.5 text-xs text-[#68746C]">
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-[#E8EAE5] pt-3.5 text-xs text-[#64748B]">
           {activity.location ? (
             <span className="inline-flex items-center gap-1">
-              <MapPin className="h-3.5 w-3.5 text-[#064B36]" aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 text-[#008046]" aria-hidden="true" />
               {activity.location}
             </span>
           ) : null}
           {activity.beneficiaryCount ? (
             <span className="inline-flex items-center gap-1">
-              <Users className="h-3.5 w-3.5 text-[#790208]" aria-hidden="true" />
+              <Users className="h-3.5 w-3.5 text-[#A50016]" aria-hidden="true" />
               {toBengaliDigits(activity.beneficiaryCount)}+ উপকারভোগী
             </span>
           ) : null}
           {formattedDate ? (
             <span className="inline-flex items-center gap-1">
-              <Calendar className="h-3.5 w-3.5 text-[#064B36]" aria-hidden="true" />
+              <Calendar className="h-3.5 w-3.5 text-[#008046]" aria-hidden="true" />
               {formattedDate}
             </span>
           ) : null}

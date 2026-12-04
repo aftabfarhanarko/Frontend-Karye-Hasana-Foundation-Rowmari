@@ -58,16 +58,16 @@ export function MemberAccountClient() {
   return (
     <div className="space-y-8">
       {/* Lookup card */}
-      <div className="rounded-2xl border border-[#DCE5DF] bg-white p-6 shadow-xs sm:p-8">
+      <div className="rounded-2xl border border-[#E8EAE5] bg-white p-6 shadow-xs sm:p-8">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E6B85C]/30 text-[#202923]">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E6B85C]/30 text-[#334155]">
             <UserCheck className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h2 className="text-xl font-extrabold text-[#202923]">
+            <h2 className="text-xl font-extrabold text-[#334155]">
               দাতা রশিদ ও কর্জে হাসানা স্ট্যাটাস যাচাই
             </h2>
-            <p className="text-xs text-[#68746C] sm:text-sm">
+            <p className="text-xs text-[#64748B] sm:text-sm">
               আপনার মোবাইল নম্বর অথবা রেফারেন্স কোড দিয়ে সাম্প্রতিক তথ্য যাচাই করুন
             </p>
           </div>
@@ -80,7 +80,7 @@ export function MemberAccountClient() {
             onChange={(e) => setLookupInput(e.target.value)}
             placeholder="যেমন: 017XXXXXXXX অথবা QH-2026-..."
             aria-label="মোবাইল নম্বর বা রেফারেন্স কোড"
-            className="min-h-[48px] flex-1 rounded-lg border border-[#DCE5DF] bg-[#F8FAF8] px-4 py-2.5 text-base text-[#202923] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#078747]"
+            className="min-h-[48px] flex-1 rounded-lg border border-[#E8EAE5] bg-[#FAFAF7] px-4 py-2.5 text-base text-[#334155] focus:bg-white focus-visible:outline-2 focus-visible:outline-[#009B55]"
           />
           <Button type="submit" variant="primary" size="md">
             <Search className="h-4 w-4" aria-hidden="true" />
@@ -91,9 +91,9 @@ export function MemberAccountClient() {
         {lookupResult ? (
           <div
             role="status"
-            className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#078747]/25 bg-[#078747]/8 p-4 text-sm font-medium text-[#202923]"
+            className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#009B55]/25 bg-[#009B55]/8 p-4 text-sm font-medium text-[#334155]"
           >
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#078747]" aria-hidden="true" />
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#009B55]" aria-hidden="true" />
             <span>{lookupResult}</span>
           </div>
         ) : null}
@@ -101,13 +101,13 @@ export function MemberAccountClient() {
 
       {/* Session summary cards */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-[#DCE5DF] bg-white p-6 shadow-xs">
-          <div className="flex items-center justify-between gap-2 border-b border-[#DCE5DF] pb-3">
-            <div className="flex items-center gap-2 text-[#078747]">
+        <div className="rounded-2xl border border-[#E8EAE5] bg-white p-6 shadow-xs">
+          <div className="flex items-center justify-between gap-2 border-b border-[#E8EAE5] pb-3">
+            <div className="flex items-center gap-2 text-[#009B55]">
               <ReceiptText className="h-5 w-5" aria-hidden="true" />
-              <h3 className="text-lg font-extrabold text-[#202923]">সাম্প্রতিক অনুদান রশিদ</h3>
+              <h3 className="text-lg font-extrabold text-[#334155]">সাম্প্রতিক অনুদান রশিদ</h3>
             </div>
-            <Link href="/donate" className="text-xs font-bold text-[#078747] hover:underline">
+            <Link href="/donate" className="text-xs font-bold text-[#009B55] hover:underline">
               নতুন অনুদান দিন
             </Link>
           </div>
@@ -115,32 +115,32 @@ export function MemberAccountClient() {
           {receipt ? (
             <div className="mt-4 space-y-2.5 text-sm">
               <div className="flex justify-between">
-                <span className="text-[#68746C]">রেফারেন্স নম্বর</span>
-                <span className="font-mono font-bold text-[#078747]">
+                <span className="text-[#64748B]">রেফারেন্স নম্বর</span>
+                <span className="font-mono font-bold text-[#009B55]">
                   {receipt.referenceCode ?? receipt.id}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#68746C]">তহবিল</span>
-                <span className="font-semibold text-[#202923]">
+                <span className="text-[#64748B]">তহবিল</span>
+                <span className="font-semibold text-[#334155]">
                   {receipt.donationFundTitle ?? "সাধারণ তহবিল"}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#68746C]">পরিমাণ</span>
-                <span className="font-extrabold text-[#078747]">{formatBdt(receipt.amount)}</span>
+                <span className="text-[#64748B]">পরিমাণ</span>
+                <span className="font-extrabold text-[#009B55]">{formatBdt(receipt.amount)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#68746C]">তারিখ</span>
-                <span className="text-[#202923]">
+                <span className="text-[#64748B]">তারিখ</span>
+                <span className="text-[#334155]">
                   {formatBengaliDate(receipt.submittedAt) ?? receipt.submittedAt}
                 </span>
               </div>
             </div>
           ) : (
-            <div className="mt-5 rounded-xl bg-[#F8FAF8] p-5 text-center">
-              <HeartHandshake className="mx-auto h-8 w-8 text-[#078747]/70" aria-hidden="true" />
-              <p className="mt-2 text-sm text-[#68746C]">
+            <div className="mt-5 rounded-xl bg-[#FAFAF7] p-5 text-center">
+              <HeartHandshake className="mx-auto h-8 w-8 text-[#009B55]/70" aria-hidden="true" />
+              <p className="mt-2 text-sm text-[#64748B]">
                 এই সেশনে এখনো কোনো অনুদান রশিদ সংরক্ষিত নেই।
               </p>
               <div className="mt-4">
@@ -152,28 +152,28 @@ export function MemberAccountClient() {
           )}
         </div>
 
-        <div className="rounded-2xl border border-[#DCE5DF] bg-white p-6 shadow-xs">
-          <div className="flex items-center justify-between gap-2 border-b border-[#DCE5DF] pb-3">
-            <div className="flex items-center gap-2 text-[#790208]">
+        <div className="rounded-2xl border border-[#E8EAE5] bg-white p-6 shadow-xs">
+          <div className="flex items-center justify-between gap-2 border-b border-[#E8EAE5] pb-3">
+            <div className="flex items-center gap-2 text-[#A50016]">
               <HandCoins className="h-5 w-5" aria-hidden="true" />
-              <h3 className="text-lg font-extrabold text-[#202923]">কর্জে হাসানা আবেদন তালিকা</h3>
+              <h3 className="text-lg font-extrabold text-[#334155]">কর্জে হাসানা আবেদন তালিকা</h3>
             </div>
-            <Link href="/qard-hasana" className="text-xs font-bold text-[#078747] hover:underline">
+            <Link href="/qard-hasana" className="text-xs font-bold text-[#009B55] hover:underline">
               আবেদন করুন
             </Link>
           </div>
 
           {qardApplications.length > 0 ? (
-            <ul className="mt-4 divide-y divide-[#DCE5DF] text-sm">
+            <ul className="mt-4 divide-y divide-[#E8EAE5] text-sm">
               {qardApplications.map((app) => (
                 <li key={app.referenceCode} className="py-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#202923]">{app.applicantName}</span>
-                    <span className="rounded bg-[#E6B85C]/30 px-2 py-0.5 text-xs font-bold text-[#202923]">
+                    <span className="font-bold text-[#334155]">{app.applicantName}</span>
+                    <span className="rounded bg-[#E6B85C]/30 px-2 py-0.5 text-xs font-bold text-[#334155]">
                       {app.status}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-[#68746C]">
+                  <p className="mt-1 text-xs text-[#64748B]">
                     কোড: <span className="font-mono font-semibold">{app.referenceCode}</span> •{" "}
                     {app.purposeCategory} • {formatBdt(app.requestedAmount)}
                   </p>
@@ -181,9 +181,9 @@ export function MemberAccountClient() {
               ))}
             </ul>
           ) : (
-            <div className="mt-5 rounded-xl bg-[#F8FAF8] p-5 text-center">
-              <HandCoins className="mx-auto h-8 w-8 text-[#790208]/70" aria-hidden="true" />
-              <p className="mt-2 text-sm text-[#68746C]">
+            <div className="mt-5 rounded-xl bg-[#FAFAF7] p-5 text-center">
+              <HandCoins className="mx-auto h-8 w-8 text-[#A50016]/70" aria-hidden="true" />
+              <p className="mt-2 text-sm text-[#64748B]">
                 এই সেশনে এখনো কোনো কর্জে হাসানা আবেদন জমা দেওয়া হয়নি।
               </p>
               <div className="mt-4">

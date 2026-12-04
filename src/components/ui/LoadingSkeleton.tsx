@@ -17,7 +17,7 @@ export function LoadingSkeleton({
         role="status"
         aria-label="হিরো সেকশন লোড হচ্ছে"
         className={cn(
-          "h-[460px] w-full animate-pulse rounded-2xl bg-[#078747]/15",
+          "h-[460px] w-full animate-pulse rounded-2xl bg-[#009B55]/15",
           className,
         )}
       />
@@ -31,10 +31,10 @@ export function LoadingSkeleton({
         aria-label="ফর্ম লোড হচ্ছে"
         className={cn("space-y-4 rounded-xl bg-white/80 p-6", className)}
       >
-        <div className="h-5 w-40 animate-pulse rounded bg-[#68746C]/20" />
-        <div className="h-12 w-full animate-pulse rounded-lg bg-[#68746C]/15" />
-        <div className="h-12 w-full animate-pulse rounded-lg bg-[#68746C]/15" />
-        <div className="h-12 w-full animate-pulse rounded-lg bg-[#790208]/25" />
+        <div className="h-5 w-40 animate-pulse rounded bg-[#64748B]/20" />
+        <div className="h-12 w-full animate-pulse rounded-lg bg-[#64748B]/15" />
+        <div className="h-12 w-full animate-pulse rounded-lg bg-[#64748B]/15" />
+        <div className="h-12 w-full animate-pulse rounded-lg bg-[#A50016]/25" />
       </div>
     );
   }
@@ -49,7 +49,7 @@ export function LoadingSkeleton({
         {Array.from({ length: 4 }).map((_, index) => (
           <div
             key={index}
-            className="h-32 animate-pulse rounded-xl border border-[#DCE5DF] bg-white p-5"
+            className="h-32 animate-pulse rounded-xl border border-[#E8EAE5] bg-white p-5"
           />
         ))}
       </div>
@@ -59,12 +59,12 @@ export function LoadingSkeleton({
   if (variant === "detail") {
     return (
       <div role="status" aria-label="বিস্তারিত তথ্য লোড হচ্ছে" className={cn("space-y-6", className)}>
-        <div className="h-8 w-2/3 animate-pulse rounded-lg bg-[#68746C]/20" />
-        <div className="aspect-[16/9] w-full animate-pulse rounded-2xl bg-[#68746C]/15" />
+        <div className="h-8 w-2/3 animate-pulse rounded-lg bg-[#64748B]/20" />
+        <div className="aspect-[16/9] w-full animate-pulse rounded-2xl bg-[#64748B]/15" />
         <div className="space-y-3">
-          <div className="h-4 w-full animate-pulse rounded bg-[#68746C]/15" />
-          <div className="h-4 w-5/6 animate-pulse rounded bg-[#68746C]/15" />
-          <div className="h-4 w-4/6 animate-pulse rounded bg-[#68746C]/15" />
+          <div className="h-4 w-full animate-pulse rounded bg-[#64748B]/15" />
+          <div className="h-4 w-5/6 animate-pulse rounded bg-[#64748B]/15" />
+          <div className="h-4 w-4/6 animate-pulse rounded bg-[#64748B]/15" />
         </div>
       </div>
     );
@@ -79,13 +79,13 @@ export function LoadingSkeleton({
       {Array.from({ length: count }).map((_, index) => (
         <div
           key={index}
-          className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white p-4 shadow-xs"
+          className="overflow-hidden rounded-xl border border-[#E8EAE5] bg-white p-4 shadow-xs"
         >
-          <div className="aspect-[16/10] w-full animate-pulse rounded-lg bg-[#68746C]/15" />
+          <div className="aspect-[16/10] w-full animate-pulse rounded-lg bg-[#64748B]/15" />
           <div className="mt-4 space-y-2.5">
-            <div className="h-5 w-3/4 animate-pulse rounded bg-[#68746C]/20" />
-            <div className="h-4 w-full animate-pulse rounded bg-[#68746C]/15" />
-            <div className="h-4 w-2/3 animate-pulse rounded bg-[#68746C]/15" />
+            <div className="h-5 w-3/4 animate-pulse rounded bg-[#64748B]/20" />
+            <div className="h-4 w-full animate-pulse rounded bg-[#64748B]/15" />
+            <div className="h-4 w-2/3 animate-pulse rounded bg-[#64748B]/15" />
           </div>
         </div>
       ))}
