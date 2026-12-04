@@ -31,7 +31,7 @@ export function SectionHeader({
         className,
       )}
     >
-      <p className="font-en text-xs font-semibold uppercase tracking-[0.14em] text-[#028D47]">
+      <p className="font-en text-xs font-semibold uppercase tracking-[0.14em] text-[#780107]">
         {label}
       </p>
       <h2 className="text-[26px] font-semibold leading-[1.26] tracking-tight text-[#202923] sm:text-[34px] lg:text-[38px]">

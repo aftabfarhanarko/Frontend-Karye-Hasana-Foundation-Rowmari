@@ -17,8 +17,8 @@ const ICON_MAP = {
 } as const;
 
 function getToneClasses(tone: FinancialMetricMock["tone"]) {
-  if (tone === "primary") return "text-[#028D47]";
-  if (tone === "accent") return "text-[#780107]";
+  if (tone === "primary") return "text-[#780107]";
+  if (tone === "accent") return "text-[#028D47]";
   return "text-[#202923]";
 }
 
@@ -40,7 +40,7 @@ export function FinancialTransparency() {
           />
           <Link
             href={DEMO_FINANCIAL_HEADER.ctaHref}
-            className="inline-flex min-h-[44px] w-fit shrink-0 items-center gap-2 rounded-[10px] border border-[#E8ECE8] bg-white px-4 py-2 text-sm font-semibold text-[#028D47] transition-colors hover:border-[#028D47] hover:bg-[#F8F8F6]"
+            className="inline-flex min-h-[44px] w-fit shrink-0 items-center gap-2 rounded-[10px] border border-[#E8ECE8] bg-white px-4 py-2 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F8F6]"
           >
             <span>{DEMO_FINANCIAL_HEADER.ctaLabel}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -48,11 +48,7 @@ export function FinancialTransparency() {
         </div>
 
         {/* Clean 2x2 Mobile -> 4 Horizontal Desktop Metric Row with Thin Dividers */}
-        <div
-          data-aos="fade-up"
-          data-aos-delay="80"
-          className="mt-8 grid grid-cols-2 border-y border-[#E8ECE8] lg:mt-10 lg:grid-cols-4"
-        >
+        <div className="mt-8 grid grid-cols-2 border-y border-[#E8ECE8] lg:mt-10 lg:grid-cols-4">
           {DEMO_FINANCIAL_METRICS.map((metric, idx) => {
             const Icon = ICON_MAP[metric.id];
             const isLeftColMobile = idx % 2 === 0;
@@ -60,6 +56,8 @@ export function FinancialTransparency() {
             return (
               <div
                 key={metric.id}
+                data-aos="fade-up"
+                data-aos-delay={String(idx * 70)}
                 className={cn(
                   "flex flex-col justify-between px-3 py-6 sm:px-6 sm:py-7 lg:px-7",
                   isLeftColMobile ? "border-r border-[#E8ECE8] lg:border-r" : "lg:border-r lg:last:border-r-0",

@@ -10,10 +10,11 @@ export function AosProvider() {
 
   useEffect(() => {
     AOS.init({
-      duration: 620,
+      duration: 760,
       easing: "ease-out-cubic",
       once: true,
-      offset: 40,
+      offset: 36,
+      anchorPlacement: "top-bottom",
       disable: () =>
         typeof window !== "undefined" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -21,7 +22,10 @@ export function AosProvider() {
   }, []);
 
   useEffect(() => {
-    AOS.refresh();
+    const id = window.requestAnimationFrame(() => {
+      AOS.refreshHard();
+    });
+    return () => window.cancelAnimationFrame(id);
   }, [pathname]);
 
   return null;

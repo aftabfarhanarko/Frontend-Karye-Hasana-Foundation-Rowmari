@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import AOS from "aos";
 import { ArrowRight, Calendar } from "lucide-react";
 import { DEMO_NEWS_HEADER, DEMO_NEWS_UPDATES } from "@/data/news.mock";
 import { SectionHeader } from "@/components/shared/SectionHeader";
@@ -17,6 +18,10 @@ export function NewsUpdates() {
     selectedCategory === "সকল"
       ? DEMO_NEWS_UPDATES
       : DEMO_NEWS_UPDATES.filter((item) => item.category === selectedCategory);
+
+  useEffect(() => {
+    AOS.refresh();
+  }, [selectedCategory]);
 
   const [featured, ...supporting] = filtered;
 
@@ -47,8 +52,8 @@ export function NewsUpdates() {
                   className={cn(
                     "min-h-[38px] cursor-pointer rounded-[10px] border px-3.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm",
                     isActive
-                      ? "border-[#028D47] bg-[#028D47] text-white"
-                      : "border-[#E8ECE8] bg-white text-[#6B756F] hover:border-[#028D47]/50 hover:text-[#202923]",
+                      ? "border-[#780107] bg-[#780107] text-white"
+                      : "border-[#E8ECE8] bg-white text-[#6B756F] hover:border-[#780107]/50 hover:text-[#202923]",
                   )}
                 >
                   {cat}
@@ -75,16 +80,16 @@ export function NewsUpdates() {
 
               <div className="mt-5 space-y-2.5">
                 <div className="flex flex-wrap items-center gap-3 text-xs">
-                  <span className="font-semibold text-[#028D47]">
+                  <span className="font-semibold text-[#780107]">
                     {featured.category}
                   </span>
                   <span className="inline-flex items-center gap-1 text-[#6B756F]">
-                    <Calendar className="h-3.5 w-3.5 text-[#780107]" aria-hidden="true" />
+                    <Calendar className="h-3.5 w-3.5 text-[#028D47]" aria-hidden="true" />
                     {featured.dateLabel}
                   </span>
                 </div>
 
-                <h3 className="text-[20px] font-semibold leading-[1.35] text-[#202923] transition-colors group-hover:text-[#028D47] sm:text-[24px]">
+                <h3 className="text-[20px] font-semibold leading-[1.35] text-[#202923] transition-colors group-hover:text-[#780107] sm:text-[24px]">
                   <Link href={featured.href}>{featured.headline}</Link>
                 </h3>
 
@@ -95,7 +100,7 @@ export function NewsUpdates() {
                 <div className="pt-1">
                   <Link
                     href={featured.href}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#028D47] hover:text-[#780107]"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#780107] hover:text-[#028D47]"
                   >
                     <span>বিস্তারিত পড়ুন</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -116,16 +121,16 @@ export function NewsUpdates() {
                   className={idx === 0 ? "py-6 first:pt-6 lg:first:pt-0" : "py-6"}
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold text-[#028D47]">
+                    <span className="font-semibold text-[#780107]">
                       {article.category}
                     </span>
                     <span className="inline-flex items-center gap-1 text-[#6B756F]">
-                      <Calendar className="h-3.5 w-3.5 text-[#780107]" aria-hidden="true" />
+                      <Calendar className="h-3.5 w-3.5 text-[#028D47]" aria-hidden="true" />
                       {article.dateLabel}
                     </span>
                   </div>
 
-                  <h3 className="mt-2.5 text-[18px] font-semibold leading-[1.38] text-[#202923] hover:text-[#028D47]">
+                  <h3 className="mt-2.5 text-[18px] font-semibold leading-[1.38] text-[#202923] hover:text-[#780107]">
                     <Link href={article.href}>{article.headline}</Link>
                   </h3>
 
@@ -135,7 +140,7 @@ export function NewsUpdates() {
 
                   <Link
                     href={article.href}
-                    className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#028D47] hover:text-[#780107]"
+                    className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#780107] hover:text-[#028D47]"
                   >
                     <span>বিস্তারিত পড়ুন</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -146,7 +151,7 @@ export function NewsUpdates() {
               <div className="pt-5">
                 <Link
                   href={DEMO_NEWS_HEADER.viewAllHref}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-[#E8ECE8] bg-white px-4 py-2 text-sm font-semibold text-[#028D47] transition-colors hover:border-[#028D47] hover:bg-[#F8F8F6]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-[#E8ECE8] bg-white px-4 py-2 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F8F6]"
                 >
                   <span>{DEMO_NEWS_HEADER.viewAllLabel}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

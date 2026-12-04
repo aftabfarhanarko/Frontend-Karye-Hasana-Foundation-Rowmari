@@ -9,19 +9,19 @@ export function MissionVisionValues() {
       number: "০১",
       title: "আমাদের লক্ষ্য",
       description: FOUNDATION_MISSION_VISION.missionText,
-      accent: "text-[#028D47]",
+      accent: "text-[#780107]",
     },
     {
       number: "০২",
       title: "আমাদের স্বপ্ন",
       description: FOUNDATION_MISSION_VISION.visionText,
-      accent: "text-[#780107]",
+      accent: "text-[#028D47]",
     },
     {
       number: "০৩",
       title: FOUNDATION_MISSION_VISION.commitmentTitle,
       description: FOUNDATION_MISSION_VISION.commitmentText,
-      accent: "text-[#028D47]",
+      accent: "text-[#780107]",
     },
   ];
 
@@ -40,14 +40,12 @@ export function MissionVisionValues() {
         </div>
 
         {/* Three Editorial Columns Separated by Thin Dividers (Zero Colored Cards) */}
-        <div
-          data-aos="fade-up"
-          data-aos-delay="80"
-          className="mt-8 grid grid-cols-1 divide-y divide-[#E8ECE8] border-t border-[#E8ECE8] lg:mt-10 lg:grid-cols-3 lg:divide-x lg:divide-y-0 lg:border-b"
-        >
-          {pillars.map((pillar) => (
+        <div className="mt-8 grid grid-cols-1 divide-y divide-[#E8ECE8] border-t border-[#E8ECE8] lg:mt-10 lg:grid-cols-3 lg:divide-x lg:divide-y-0 lg:border-b">
+          {pillars.map((pillar, idx) => (
             <div
               key={pillar.number}
+              data-aos="fade-up"
+              data-aos-delay={String(idx * 80)}
               className="py-7 lg:px-8 lg:py-9 lg:first:pl-0 lg:last:pr-0"
             >
               <p

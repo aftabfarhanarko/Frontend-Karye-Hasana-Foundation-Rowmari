@@ -25,7 +25,7 @@ export function OngoingActivities() {
           />
           <Link
             href={DEMO_ACTIVITIES_HEADER.ctaHref}
-            className="inline-flex min-h-[44px] w-fit shrink-0 items-center gap-2 rounded-[10px] border border-[#E8ECE8] bg-white px-4 py-2 text-sm font-semibold text-[#028D47] transition-colors hover:border-[#028D47] hover:bg-[#F8F8F6]"
+            className="inline-flex min-h-[44px] w-fit shrink-0 items-center gap-2 rounded-[10px] border border-[#E8ECE8] bg-white px-4 py-2 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F8F6]"
           >
             <span>{DEMO_ACTIVITIES_HEADER.ctaLabel}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -53,16 +53,16 @@ export function OngoingActivities() {
 
               <div className="mt-4 flex flex-1 flex-col">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold text-[#028D47]">
+                  <span className="font-semibold text-[#780107]">
                     {activity.category}
                   </span>
                   <span className="inline-flex items-center gap-1 text-[#6B756F]">
-                    <Calendar className="h-3.5 w-3.5 text-[#780107]" aria-hidden="true" />
+                    <Calendar className="h-3.5 w-3.5 text-[#028D47]" aria-hidden="true" />
                     {activity.dateLabel}
                   </span>
                 </div>
 
-                <h3 className="mt-2 text-[19px] font-semibold leading-[1.35] text-[#202923] transition-colors group-hover:text-[#028D47]">
+                <h3 className="mt-2 text-[19px] font-semibold leading-[1.35] text-[#202923] transition-colors group-hover:text-[#780107]">
                   <Link href={`/activities/${activity.slug}`}>{activity.title}</Link>
                 </h3>
 
@@ -72,11 +72,11 @@ export function OngoingActivities() {
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E8ECE8] pt-3 text-xs text-[#6B756F]">
                   <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5 text-[#028D47]" aria-hidden="true" />
+                    <MapPin className="h-3.5 w-3.5 text-[#780107]" aria-hidden="true" />
                     {activity.location}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <Users className="h-3.5 w-3.5 text-[#780107]" aria-hidden="true" />
+                    <Users className="h-3.5 w-3.5 text-[#028D47]" aria-hidden="true" />
                     {activity.beneficiarySummary}
                   </span>
                 </div>

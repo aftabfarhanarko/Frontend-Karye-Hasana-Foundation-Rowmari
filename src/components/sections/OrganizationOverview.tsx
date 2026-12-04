@@ -32,14 +32,14 @@ export function OrganizationOverview() {
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <Link
                 href={DEMO_ORGANIZATION_OVERVIEW.learnMoreHref}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#028D47] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#027239]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#780107] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5D0105]"
               >
                 <span>{DEMO_ORGANIZATION_OVERVIEW.learnMoreLabel}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
 
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6B756F] sm:text-sm">
-                <MapPin className="h-4 w-4 text-[#780107]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[#028D47]" aria-hidden="true" />
                 {DEMO_ORGANIZATION_OVERVIEW.captionLocation}
               </span>
             </div>
@@ -68,11 +68,11 @@ export function OrganizationOverview() {
                 key={area.id}
                 className="flex items-start gap-4 py-6 lg:px-7 lg:first:pl-0 lg:last:pr-0 lg:pt-8 lg:pb-2"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[#E8ECE8] bg-[#F8F8F6] text-[#028D47]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[#E8ECE8] bg-[#F8F8F6] text-[#780107]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-en text-xs font-semibold text-[#780107]">
+                  <p className="font-en text-xs font-semibold text-[#028D47]">
                     {idx === 0 ? "01" : idx === 1 ? "02" : "03"}
                   </p>
                   <h3 className="mt-0.5 text-[18px] font-semibold text-[#202923]">

@@ -22,7 +22,10 @@ export function MainFooter() {
 
   return (
     <footer className="border-t border-[#E8ECE8] bg-[#F8F8F6] text-[#202923]">
-      <div className="mx-auto max-w-[1240px] px-5 pt-12 pb-8 sm:px-6 sm:pt-14 lg:px-8">
+      <div
+        data-aos="fade-up"
+        className="mx-auto max-w-[1240px] px-5 pt-12 pb-8 sm:px-6 sm:pt-14 lg:px-8"
+      >
         <div className="grid grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* COLUMN 01 — ORGANIZATION */}
           <div className="space-y-3.5 lg:col-span-4">
@@ -46,14 +49,14 @@ export function MainFooter() {
               {SITE_BRAND.descriptionBn}
             </p>
             <p className="flex items-start gap-2 text-xs text-[#6B756F]">
-              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#028D47]" aria-hidden="true" />
+              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#780107]" aria-hidden="true" />
               <span>{SITE_BRAND.addressBn}</span>
             </p>
           </div>
 
           {/* COLUMN 02 — ABOUT */}
           <div className="lg:col-span-2">
-            <h3 className="font-en text-xs font-semibold uppercase tracking-[0.12em] text-[#028D47]">
+            <h3 className="font-en text-xs font-semibold uppercase tracking-[0.12em] text-[#780107]">
               ABOUT
             </h3>
             <p className="mt-1 text-sm font-semibold text-[#202923]">প্রতিষ্ঠান পরিচিতি</p>
@@ -62,7 +65,7 @@ export function MainFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-block py-0.5 text-[#6B756F] transition-colors hover:text-[#028D47]"
+                    className="inline-block py-0.5 text-[#6B756F] transition-colors hover:text-[#780107]"
                   >
                     {link.label}
                   </Link>
@@ -73,7 +76,7 @@ export function MainFooter() {
 
           {/* COLUMN 03 — SUPPORT */}
           <div className="lg:col-span-3">
-            <h3 className="font-en text-xs font-semibold uppercase tracking-[0.12em] text-[#028D47]">
+            <h3 className="font-en text-xs font-semibold uppercase tracking-[0.12em] text-[#780107]">
               SUPPORT
             </h3>
             <p className="mt-1 text-sm font-semibold text-[#202923]">সহায়তা ও স্বচ্ছতা</p>
@@ -82,7 +85,7 @@ export function MainFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-block py-0.5 text-[#6B756F] transition-colors hover:text-[#028D47]"
+                    className="inline-block py-0.5 text-[#6B756F] transition-colors hover:text-[#780107]"
                   >
                     {link.label}
                   </Link>
@@ -93,28 +96,28 @@ export function MainFooter() {
 
           {/* COLUMN 04 — CONTACT */}
           <div className="lg:col-span-3">
-            <h3 className="font-en text-xs font-semibold uppercase tracking-[0.12em] text-[#028D47]">
+            <h3 className="font-en text-xs font-semibold uppercase tracking-[0.12em] text-[#780107]">
               CONTACT
             </h3>
             <p className="mt-1 text-sm font-semibold text-[#202923]">যোগাযোগ</p>
             <ul className="mt-3.5 space-y-2.5 text-[14px] text-[#6B756F]">
               <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 shrink-0 text-[#028D47]" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-[#780107]" aria-hidden="true" />
                 <a
                   href={`tel:${SITE_BRAND.phone.replace(/\s+/g, "")}`}
-                  className="hover:text-[#028D47]"
+                  className="hover:text-[#780107]"
                 >
                   {SITE_BRAND.phone}
                 </a>
               </li>
               <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 shrink-0 text-[#028D47]" aria-hidden="true" />
-                <a href={`mailto:${SITE_BRAND.email}`} className="hover:text-[#028D47]">
+                <Mail className="h-4 w-4 shrink-0 text-[#780107]" aria-hidden="true" />
+                <a href={`mailto:${SITE_BRAND.email}`} className="hover:text-[#780107]">
                   {SITE_BRAND.email}
                 </a>
               </li>
               <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#780107]" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#028D47]" aria-hidden="true" />
                 <span>{SITE_BRAND.addressBn}</span>
               </li>
             </ul>
@@ -123,7 +126,7 @@ export function MainFooter() {
               <Link
                 href="/contact"
                 aria-label="ফেসবুক"
-                className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#E8ECE8] bg-white text-[#202923] transition-colors hover:border-[#028D47] hover:text-[#028D47]"
+                className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#E8ECE8] bg-white text-[#202923] transition-colors hover:border-[#780107] hover:text-[#780107]"
               >
                 <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V5c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2V11H7.5v3h2.7v8h3.3z" />
@@ -155,10 +158,10 @@ export function MainFooter() {
             © {currentYear} {SITE_BRAND.copyrightBn}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link href="/financial-reports" className="hover:text-[#028D47]">
+            <Link href="/financial-reports" className="hover:text-[#780107]">
               আর্থিক স্বচ্ছতা নীতি
             </Link>
-            <Link href="/qard-hasana" className="hover:text-[#028D47]">
+            <Link href="/qard-hasana" className="hover:text-[#780107]">
               কর্জে হাসানা শর্তাবলি
             </Link>
             <span className="font-en">{SITE_BRAND.fullNameEn}</span>

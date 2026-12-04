@@ -21,7 +21,7 @@ export function DonorsRecognition() {
           />
           <Link
             href={DEMO_DONORS_HEADER.ctaHref}
-            className="inline-flex min-h-[44px] w-fit shrink-0 items-center gap-2 rounded-[10px] border border-[#E8ECE8] bg-white px-4 py-2 text-sm font-semibold text-[#028D47] transition-colors hover:border-[#028D47] hover:bg-[#F8F8F6]"
+            className="inline-flex min-h-[44px] w-fit shrink-0 items-center gap-2 rounded-[10px] border border-[#E8ECE8] bg-white px-4 py-2 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F8F6]"
           >
             <span>{DEMO_DONORS_HEADER.ctaLabel}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -29,14 +29,12 @@ export function DonorsRecognition() {
         </div>
 
         {/* Compact Editorial 3-Column Donor Directory */}
-        <div
-          data-aos="fade-up"
-          data-aos-delay="80"
-          className="mt-8 grid grid-cols-1 gap-x-8 border-t border-[#E8ECE8] md:grid-cols-2 lg:mt-10 lg:grid-cols-3"
-        >
-          {DEMO_DONOR_RECOGNITION.map((donor) => (
+        <div className="mt-8 grid grid-cols-1 gap-x-8 border-t border-[#E8ECE8] md:grid-cols-2 lg:mt-10 lg:grid-cols-3">
+          {DEMO_DONOR_RECOGNITION.map((donor, idx) => (
             <div
               key={donor.id}
+              data-aos="fade-up"
+              data-aos-delay={String(idx * 55)}
               className="flex flex-col justify-between gap-2.5 border-b border-[#E8ECE8] py-5"
             >
               <div className="flex items-center justify-between gap-2 text-xs">

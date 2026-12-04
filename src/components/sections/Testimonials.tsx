@@ -50,7 +50,7 @@ export function Testimonials() {
               <p className="text-sm font-semibold text-[#202923]">
                 {activeMobile.authorName}
               </p>
-              <p className="text-xs font-medium text-[#028D47]">
+              <p className="text-xs font-medium text-[#780107]">
                 {activeMobile.roleOrRelationship}
               </p>
               <p className="text-xs text-[#6B756F]">{activeMobile.location}</p>
@@ -67,7 +67,7 @@ export function Testimonials() {
                 type="button"
                 onClick={handlePrev}
                 aria-label="পূর্ববর্তী মতামত"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[10px] border border-[#E8ECE8] bg-white text-[#202923] hover:border-[#028D47] hover:text-[#028D47]"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[10px] border border-[#E8ECE8] bg-white text-[#202923] hover:border-[#780107] hover:text-[#780107]"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -75,7 +75,7 @@ export function Testimonials() {
                 type="button"
                 onClick={handleNext}
                 aria-label="পরবর্তী মতামত"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[10px] border border-[#E8ECE8] bg-white text-[#202923] hover:border-[#028D47] hover:text-[#028D47]"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[10px] border border-[#E8ECE8] bg-white text-[#202923] hover:border-[#780107] hover:text-[#780107]"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -97,7 +97,7 @@ export function Testimonials() {
               <p className="text-base font-semibold text-[#202923]">
                 {featured.authorName}
               </p>
-              <p className="mt-0.5 text-xs font-semibold text-[#028D47]">
+              <p className="mt-0.5 text-xs font-semibold text-[#780107]">
                 {featured.roleOrRelationship}
               </p>
               <p className="mt-0.5 text-xs text-[#6B756F]">{featured.location}</p>

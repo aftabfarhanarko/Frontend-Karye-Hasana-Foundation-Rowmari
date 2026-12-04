@@ -66,7 +66,7 @@ export function ActiveCampaigns() {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href={`/donate?fund=${featured.fundId}`}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#028D47] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#027239]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#780107] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5D0105]"
                 >
                   <span>এই ক্যাম্পেইনে অনুদান দিন</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -119,7 +119,7 @@ export function ActiveCampaigns() {
 
                   <Link
                     href={`/donate?fund=${campaign.fundId}`}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#028D47] transition-colors hover:text-[#780107]"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#780107] transition-colors hover:text-[#028D47]"
                   >
                     <span>অনুদান দিন</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />

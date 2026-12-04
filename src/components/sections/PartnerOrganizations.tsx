@@ -17,20 +17,18 @@ export function PartnerOrganizations() {
         </div>
 
         {/* Minimal 1-col mobile | 2-col laptop | 4-col desktop directory */}
-        <div
-          data-aos="fade-up"
-          data-aos-delay="80"
-          className="mt-8 grid grid-cols-1 divide-y divide-[#E8ECE8] border-y border-[#E8ECE8] sm:grid-cols-2 sm:divide-y-0 sm:gap-6 sm:border-y-0 lg:mt-10 lg:grid-cols-4"
-        >
-          {DEMO_PARTNERS.map((partner) => (
+        <div className="mt-8 grid grid-cols-1 divide-y divide-[#E8ECE8] border-y border-[#E8ECE8] sm:grid-cols-2 sm:divide-y-0 sm:gap-6 sm:border-y-0 lg:mt-10 lg:grid-cols-4">
+          {DEMO_PARTNERS.map((partner, idx) => (
             <div
               key={partner.id}
+              data-aos="fade-up"
+              data-aos-delay={String(idx * 65)}
               className="flex items-start gap-3.5 py-5 sm:rounded-[12px] sm:border sm:border-[#E8ECE8] sm:bg-white sm:p-5"
             >
               {/* Neutral monogram logo placeholder */}
               <div
                 aria-hidden="true"
-                className="font-en flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-[#E8ECE8] bg-[#F8F8F6] text-xs font-semibold tracking-wider text-[#028D47]"
+                className="font-en flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-[#E8ECE8] bg-[#F8F8F6] text-xs font-semibold tracking-wider text-[#780107]"
               >
                 {partner.monogram}
               </div>
