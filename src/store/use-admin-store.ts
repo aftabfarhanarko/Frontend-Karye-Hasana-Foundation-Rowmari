@@ -24,7 +24,7 @@ import {
   type AdminUser,
   type DashboardSummary,
 } from "@/lib/api/admin";
-import { setCsrfToken } from "@/lib/api/client";
+import { setCsrfToken } from "@/services/api";
 
 export interface ToastItem {
   id: string;

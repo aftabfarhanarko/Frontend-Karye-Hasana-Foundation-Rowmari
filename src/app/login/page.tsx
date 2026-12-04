@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Loader2, Lock } from "lucide-react";
-import { inputClass } from "@/components/dashboard/AdminUi";
+import { PrimaryButton, inputClass } from "@/components/dashboard/AdminUi";
 import { useGetAdminMeQuery, useLoginAdminMutation } from "@/store/redux/kjfrApi";
 
 export default function AdminLoginPage() {
@@ -39,8 +40,8 @@ export default function AdminLoginPage() {
 
   if (isCheckingAuth || admin) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F4F7F5]">
-        <div className="flex items-center gap-2.5 text-sm font-bold text-[#078747]">
+      <div className="flex min-h-screen items-center justify-center bg-[#F7F8FA]">
+        <div className="flex items-center gap-2.5 text-sm font-semibold text-[#B42332]">
           <Loader2 className="h-5 w-5 animate-spin" />
           <span>{admin ? "ড্যাশবোর্ডে নেওয়া হচ্ছে..." : "সেশন যাচাই হচ্ছে..."}</span>
         </div>
@@ -49,27 +50,34 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F4F7F5] p-4">
-      <div className="w-full max-w-md rounded-2xl border border-[#DCE5DF] bg-white p-8 shadow-sm">
+    <div className="flex min-h-screen items-center justify-center bg-[#F7F8FA] p-4">
+      <div className="w-full max-w-md rounded-2xl border border-[#E8EAED] bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#078747]/10 text-[#078747]">
-            <Lock className="h-6 w-6" />
+          <div className="relative mx-auto mb-4 h-16 w-16 overflow-hidden rounded-2xl border border-[#E8EAED] bg-white p-1.5 shadow-xs">
+            <Image
+              src="/images/logo.png"
+              alt="কর্জে হাসানা ফাউন্ডেশন রৌমারী লোগো"
+              fill
+              sizes="64px"
+              className="object-contain"
+              priority
+            />
           </div>
-          <h1 className="text-xl font-extrabold text-[#202923]">KJFR অ্যাডমিন লগইন</h1>
-          <p className="mt-1 text-xs text-[#68746C]">
+          <h1 className="text-xl font-bold text-[#17202A]">KJFR অ্যাডমিন লগইন</h1>
+          <p className="mt-1 text-xs font-medium text-[#687385]">
             কর্জে হাসানা ফাউন্ডেশন রৌমারী — সুপার অ্যাডমিন প্যানেল
           </p>
         </div>
 
         {error ? (
-          <div className="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
+          <div className="mb-4 rounded-xl border border-[#B42332]/25 bg-[#B42332]/5 px-3.5 py-2.5 text-xs font-semibold text-[#B42332]">
             {error}
           </div>
         ) : null}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-[#35453C]">ইমেইল</label>
+            <label className="mb-1.5 block text-xs font-semibold text-[#17202A]">ইমেইল</label>
             <input
               type="email"
               required
@@ -80,7 +88,7 @@ export default function AdminLoginPage() {
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-[#35453C]">পাসওয়ার্ড</label>
+            <label className="mb-1.5 block text-xs font-semibold text-[#17202A]">পাসওয়ার্ড</label>
             <input
               type="password"
               required
@@ -90,18 +98,17 @@ export default function AdminLoginPage() {
               className={inputClass}
             />
           </div>
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#078747] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#066e3a] disabled:opacity-60 cursor-pointer"
-          >
-            {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+          <PrimaryButton type="submit" disabled={isLoading} className="w-full">
+            {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
             <span>{isLoading ? "লগইন হচ্ছে..." : "লগইন করুন"}</span>
-          </button>
+          </PrimaryButton>
         </form>
 
-        <div className="mt-5 text-center">
-          <Link href="/" className="text-xs font-semibold text-[#68746C] hover:text-[#078747]">
+        <div className="mt-6 border-t border-[#E8EAED] pt-4 text-center">
+          <Link
+            href="/"
+            className="text-xs font-semibold text-[#176B45] hover:underline"
+          >
             ← মূল ওয়েবসাইটে ফিরে যান
           </Link>
         </div>

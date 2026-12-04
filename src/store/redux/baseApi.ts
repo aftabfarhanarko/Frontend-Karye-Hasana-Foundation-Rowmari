@@ -1,6 +1,6 @@
 import type { BaseQueryFn } from "@reduxjs/toolkit/query";
 import type { AxiosRequestConfig } from "axios";
-import { apiClient, extractApiErrorMessage } from "@/lib/api/client";
+import { apiClient, extractApiErrorMessage } from "@/services/api";
 
 export interface AxiosBaseQueryArgs {
   url: string;
@@ -52,6 +52,12 @@ export const API_TAG_TYPES = [
   "Stories",
   "Activities",
   "Advisors",
+  "Notices",
+  "Gallery",
+  "Committee",
+  "Donors",
+  "Financial",
+  "Qard",
   "Sessions",
   "AuditLogs",
 ] as const;

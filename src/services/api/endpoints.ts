@@ -34,6 +34,24 @@ export const API_ENDPOINTS = {
       featured: "/public/advisors/featured",
       bySlug: (slug: string) => `/public/advisors/${slug}`,
     },
+    notices: {
+      list: "/public/notices",
+    },
+    gallery: {
+      list: "/public/gallery",
+    },
+    committeeMembers: {
+      list: "/public/committee-members",
+    },
+    donors: {
+      list: "/public/donors",
+    },
+    financialReports: {
+      list: "/public/financial-reports",
+    },
+    qardApplications: {
+      create: "/public/qard-applications",
+    },
   },
 
   admin: {
@@ -98,6 +116,40 @@ export const API_ENDPOINTS = {
       remove: (id: string) => `/admin/advisors/${id}`,
       updateStatus: (id: string) => `/admin/advisors/${id}/status`,
     },
+    notices: {
+      list: "/admin/notices",
+      create: "/admin/notices",
+      update: (id: string) => `/admin/notices/${id}`,
+      remove: (id: string) => `/admin/notices/${id}`,
+    },
+    gallery: {
+      list: "/admin/gallery",
+      create: "/admin/gallery",
+      update: (id: string) => `/admin/gallery/${id}`,
+      remove: (id: string) => `/admin/gallery/${id}`,
+    },
+    committeeMembers: {
+      list: "/admin/committee-members",
+      create: "/admin/committee-members",
+      update: (id: string) => `/admin/committee-members/${id}`,
+      remove: (id: string) => `/admin/committee-members/${id}`,
+    },
+    donors: {
+      list: "/admin/donors",
+      create: "/admin/donors",
+      update: (id: string) => `/admin/donors/${id}`,
+      remove: (id: string) => `/admin/donors/${id}`,
+    },
+    financialReports: {
+      list: "/admin/financial-reports",
+      create: "/admin/financial-reports",
+      update: (id: string) => `/admin/financial-reports/${id}`,
+      remove: (id: string) => `/admin/financial-reports/${id}`,
+    },
+    qardApplications: {
+      list: "/admin/qard-applications",
+      updateStatus: (id: string) => `/admin/qard-applications/${id}/status`,
+    },
     uploads: {
       image: "/admin/uploads/image",
     },
@@ -106,4 +158,3 @@ export const API_ENDPOINTS = {
     },
   },
 } as const;
-

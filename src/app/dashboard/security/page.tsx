@@ -1,8 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ShieldCheck, Trash2 } from "lucide-react";
-import { PageHeader, StatusBadge } from "@/components/dashboard/AdminUi";
+import {
+  ConfirmationDialog,
+  EmptyState,
+  ErrorState,
+  LoadingSkeleton,
+  PageHeader,
+  PaginationBar,
+  SearchInput,
+  StatusBadge,
+} from "@/components/dashboard/AdminUi";
+import type { AdminSession } from "@/lib/api/admin";
 import {
   useGetAdminAuditLogsQuery,
   useGetAdminSessionsQuery,
@@ -11,19 +21,53 @@ import {
 import { useAdminStore } from "@/store/use-admin-store";
 import { formatBengaliDate } from "@/lib/utils/format";
 
-export default function DashboardSecurityPage() {
-  const { data: sessions = [] } = useGetAdminSessionsQuery();
-  const { data: auditRes } = useGetAdminAuditLogsQuery({ limit: 50 });
-  const auditLogs = auditRes?.items ?? [];
-  const [revokeSession] = useRevokeAdminSessionMutation();
-  const pushToast = useAdminStore((s) => s.pushToast);
-  const [revokingId, setRevokingId] = useState<string | null>(null);
+const PAGE_SIZE = 10;
 
-  const handleRevoke = async (id: string) => {
-    setRevokingId(id);
+export default function DashboardSecurityPage() {
+  const {
+    data: sessions = [],
+    isLoading: sessionsLoading,
+    isError: sessionsError,
+    refetch: refetchSessions,
+  } = useGetAdminSessionsQuery();
+  const {
+    data: auditRes,
+    isLoading: logsLoading,
+    isError: logsError,
+    refetch: refetchLogs,
+  } = useGetAdminAuditLogsQuery({ limit: 50 });
+  const [revokeSession, { isLoading: revoking }] = useRevokeAdminSessionMutation();
+  const pushToast = useAdminStore((s) => s.pushToast);
+
+  const [revokeTarget, setRevokeTarget] = useState<AdminSession | null>(null);
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+
+  const filteredLogs = useMemo(() => {
+    const items = auditRes?.items ?? [];
+    const q = search.trim().toLowerCase();
+    if (!q) return items;
+    return items.filter(
+      (log) =>
+        log.action.toLowerCase().includes(q) ||
+        (log.resourceType ?? "").toLowerCase().includes(q) ||
+        (log.ipAddress ?? "").toLowerCase().includes(q),
+    );
+  }, [auditRes, search]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredLogs.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const paginatedLogs = filteredLogs.slice(
+    (safePage - 1) * PAGE_SIZE,
+    safePage * PAGE_SIZE,
+  );
+
+  const handleConfirmRevoke = async () => {
+    if (!revokeTarget) return;
     try {
-      await revokeSession(id).unwrap();
+      await revokeSession(revokeTarget.id).unwrap();
       pushToast({ title: "সেশন বাতিল করা হয়েছে", variant: "info" });
+      setRevokeTarget(null);
     } catch (err) {
       pushToast({
         title: "সেশন বাতিল ব্যর্থ হয়েছে",
@@ -33,8 +77,6 @@ export default function DashboardSecurityPage() {
             : undefined,
         variant: "error",
       });
-    } finally {
-      setRevokingId(null);
     }
   };
 
@@ -45,29 +87,36 @@ export default function DashboardSecurityPage() {
         description="সক্রিয় অ্যাডমিন সেশন এবং সিস্টেমের নিরাপত্তা অডিট লগ পর্যবেক্ষণ করুন।"
       />
 
-      <section className="rounded-xl border border-[#DCE5DF] bg-white p-5">
-        <h2 className="mb-4 flex items-center gap-2 text-base font-extrabold text-[#202923]">
-          <ShieldCheck className="h-5 w-5 text-[#078747]" />
+      <section className="rounded-2xl border border-[#E8EAED] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)]">
+        <h2 className="mb-4 flex items-center gap-2 text-base font-bold text-[#17202A]">
+          <ShieldCheck className="h-5 w-5 text-[#176B45]" />
           <span>সক্রিয় সেশনসমূহ</span>
         </h2>
 
-        <div className="space-y-3">
-          {sessions.length === 0 ? (
-            <p className="text-sm text-[#68746C]">কোনো সক্রিয় সেশন পাওয়া যায়নি।</p>
-          ) : (
-            sessions.map((s) => (
+        {sessionsLoading ? (
+          <LoadingSkeleton rows={3} />
+        ) : sessionsError ? (
+          <ErrorState
+            description="সক্রিয় সেশন লোড করা যায়নি।"
+            onRetry={() => void refetchSessions()}
+          />
+        ) : sessions.length === 0 ? (
+          <EmptyState title="কোনো সক্রিয় সেশন নেই" description="বর্তমানে কোনো সেশন পাওয়া যায়নি।" />
+        ) : (
+          <div className="space-y-3">
+            {sessions.map((s) => (
               <div
                 key={s.id}
-                className="flex flex-col justify-between gap-3 rounded-lg border border-[#DCE5DF] p-3.5 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-3 rounded-xl border border-[#E8EAED] bg-[#F7F8FA] p-3.5 sm:flex-row sm:items-center"
               >
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <p className="truncate text-xs font-bold text-[#202923]">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="truncate text-xs font-bold text-[#17202A]">
                       {s.userAgent || "Unknown Device"}
                     </p>
                     {s.isCurrent ? <StatusBadge label="Current" variant="success" /> : null}
                   </div>
-                  <p className="mt-0.5 text-xs text-[#68746C]">
+                  <p className="mt-1 text-xs text-[#687385]">
                     IP: {s.ipAddress || "Unknown"} • তৈরি: {formatBengaliDate(s.createdAt)}
                   </p>
                 </div>
@@ -75,60 +124,112 @@ export default function DashboardSecurityPage() {
                 {!s.isCurrent ? (
                   <button
                     type="button"
-                    disabled={revokingId === s.id}
-                    onClick={() => void handleRevoke(s.id)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 disabled:opacity-50 cursor-pointer"
+                    onClick={() => setRevokeTarget(s)}
+                    className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#B42332]/25 bg-white px-3 py-1.5 text-xs font-semibold text-[#B42332] hover:bg-[#B42332]/5 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     <span>Revoke</span>
                   </button>
                 ) : null}
               </div>
-            ))
-          )}
-        </div>
+            ))}
+          </div>
+        )}
       </section>
 
-      <section className="rounded-xl border border-[#DCE5DF] bg-white p-5">
-        <h2 className="mb-4 text-base font-extrabold text-[#202923]">সাম্প্রতিক অডিট লগ</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead>
-              <tr className="border-b border-[#DCE5DF] text-[#68746C]">
-                <th className="py-2 pr-4 font-bold">Action</th>
-                <th className="py-2 pr-4 font-bold">Resource</th>
-                <th className="py-2 pr-4 font-bold">Status</th>
-                <th className="py-2 pr-4 font-bold">IP</th>
-                <th className="py-2 font-bold">Time</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#DCE5DF]/60">
-              {auditLogs.length === 0 ? (
-                <tr>
-                  <td colSpan={5} className="py-6 text-center text-[#68746C]">
-                    কোনো অডিট লগ পাওয়া যায়নি।
-                  </td>
-                </tr>
-              ) : (
-                auditLogs.map((log) => (
-                  <tr key={log.id}>
-                    <td className="py-2.5 pr-4 font-mono font-bold text-[#202923]">{log.action}</td>
-                    <td className="py-2.5 pr-4 text-[#35453C]">{log.resourceType || "—"}</td>
-                    <td className="py-2.5 pr-4">
-                      <StatusBadge
-                        label={log.status}
-                        variant={log.status === "SUCCESS" ? "success" : "danger"}
-                      />
-                    </td>
-                    <td className="py-2.5 pr-4 text-[#68746C]">{log.ipAddress || "—"}</td>
-                    <td className="py-2.5 text-[#68746C]">{formatBengaliDate(log.createdAt)}</td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+      <section className="rounded-2xl border border-[#E8EAED] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)]">
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h2 className="text-base font-bold text-[#17202A]">সাম্প্রতিক অডিট লগ</h2>
+          <SearchInput
+            value={search}
+            onChange={(v) => {
+              setSearch(v);
+              setPage(1);
+            }}
+            placeholder="Action, Resource বা IP খুঁজুন..."
+          />
         </div>
+
+        {logsLoading ? (
+          <LoadingSkeleton rows={5} />
+        ) : logsError ? (
+          <ErrorState
+            description="অডিট লগ লোড করা যায়নি।"
+            onRetry={() => void refetchLogs()}
+          />
+        ) : paginatedLogs.length === 0 ? (
+          <EmptyState title="কোনো অডিট লগ নেই" description="এখনো কোনো অডিট লগ রেকর্ড হয়নি।" />
+        ) : (
+          <>
+            <div className="space-y-2.5 md:hidden">
+              {paginatedLogs.map((log) => (
+                <div
+                  key={log.id}
+                  className="rounded-xl border border-[#E8EAED] bg-[#F7F8FA] p-3 text-xs"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate font-mono font-bold text-[#17202A]">
+                      {log.action}
+                    </span>
+                    <StatusBadge
+                      label={log.status}
+                      variant={log.status === "SUCCESS" ? "success" : "danger"}
+                    />
+                  </div>
+                  <p className="mt-1 text-[#687385]">
+                    {log.resourceType || "—"} • IP: {log.ipAddress || "—"}
+                  </p>
+                  <p className="mt-0.5 text-[#687385]">{formatBengaliDate(log.createdAt)}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="hidden overflow-x-auto md:block">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-[#E8EAED] text-[#687385]">
+                    <th className="py-2.5 pr-4 font-semibold">Action</th>
+                    <th className="py-2.5 pr-4 font-semibold">Resource</th>
+                    <th className="py-2.5 pr-4 font-semibold">Status</th>
+                    <th className="py-2.5 pr-4 font-semibold">IP</th>
+                    <th className="py-2.5 font-semibold">Time</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E8EAED]/70">
+                  {paginatedLogs.map((log) => (
+                    <tr key={log.id} className="hover:bg-[#F7F8FA]/60">
+                      <td className="py-3 pr-4 font-mono font-semibold text-[#17202A]">
+                        {log.action}
+                      </td>
+                      <td className="py-3 pr-4 text-[#687385]">{log.resourceType || "—"}</td>
+                      <td className="py-3 pr-4">
+                        <StatusBadge
+                          label={log.status}
+                          variant={log.status === "SUCCESS" ? "success" : "danger"}
+                        />
+                      </td>
+                      <td className="py-3 pr-4 text-[#687385]">{log.ipAddress || "—"}</td>
+                      <td className="py-3 text-[#687385]">{formatBengaliDate(log.createdAt)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <PaginationBar page={safePage} totalPages={totalPages} onPageChange={setPage} />
+          </>
+        )}
       </section>
+
+      <ConfirmationDialog
+        open={Boolean(revokeTarget)}
+        title="সেশন বাতিল করুন"
+        description="আপনি কি নিশ্চিতভাবে এই ডিভাইসের সেশনটি বাতিল করতে চান?"
+        confirmLabel="বাতিল করুন"
+        loading={revoking}
+        onConfirm={() => void handleConfirmRevoke()}
+        onClose={() => setRevokeTarget(null)}
+      />
     </div>
   );
 }

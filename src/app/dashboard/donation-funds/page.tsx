@@ -1,14 +1,24 @@
 "use client";
 
-import { useState } from "react";
-import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ImageIcon, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import {
+  ConfirmationDialog,
+  EmptyState,
+  ErrorState,
+  FilterDropdown,
+  FormInput,
+  FormTextarea,
   ImageUploadField,
+  LoadingSkeleton,
   Modal,
   PageHeader,
+  PaginationBar,
+  PrimaryButton,
+  SearchInput,
+  SecondaryButton,
   StatusBadge,
-  inputClass,
-  textareaClass,
+  ViewModeToggle,
 } from "@/components/dashboard/AdminUi";
 import type { AdminDonationFund } from "@/lib/api/admin";
 import {
@@ -20,15 +30,23 @@ import {
 import { useAdminStore } from "@/store/use-admin-store";
 import { formatBdt, normalizeDigits } from "@/lib/utils/format";
 
+const PAGE_SIZE = 8;
+
 export default function DashboardDonationFundsPage() {
-  const { data: funds = [] } = useGetAdminFundsQuery();
+  const { data: funds = [], isLoading, isError, refetch } = useGetAdminFundsQuery();
   const [createFund, { isLoading: creating }] = useCreateAdminFundMutation();
   const [updateFund, { isLoading: updating }] = useUpdateAdminFundMutation();
-  const [deleteFund] = useDeleteAdminFundMutation();
+  const [deleteFund, { isLoading: deleting }] = useDeleteAdminFundMutation();
   const pushToast = useAdminStore((s) => s.pushToast);
+
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("ALL");
+  const [viewMode, setViewMode] = useState<"card" | "table">("card");
+  const [page, setPage] = useState(1);
 
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<AdminDonationFund | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<AdminDonationFund | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const saving = creating || updating;
 
@@ -44,6 +62,25 @@ export default function DashboardDonationFundsPage() {
   const [isPublished, setIsPublished] = useState(true);
   const [isDonationEnabled, setIsDonationEnabled] = useState(true);
   const [isFeatured, setIsFeatured] = useState(false);
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return funds.filter((f) => {
+      if (statusFilter === "PUBLISHED" && !f.isPublished) return false;
+      if (statusFilter === "DRAFT" && f.isPublished) return false;
+      if (statusFilter === "FEATURED" && !f.isFeatured) return false;
+      if (!q) return true;
+      return (
+        f.title.toLowerCase().includes(q) ||
+        (f.titleEn ?? "").toLowerCase().includes(q) ||
+        f.slug.toLowerCase().includes(q)
+      );
+    });
+  }, [funds, search, statusFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const paginated = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
   const openCreate = () => {
     setFormError(null);
@@ -130,19 +167,16 @@ export default function DashboardDonationFundsPage() {
           ? String((err as { message: string }).message)
           : "সংরক্ষণ ব্যর্থ হয়েছে";
       setFormError(msg);
-      pushToast({
-        title: "সংরক্ষণ ব্যর্থ হয়েছে",
-        description: msg,
-        variant: "error",
-      });
+      pushToast({ title: "সংরক্ষণ ব্যর্থ হয়েছে", description: msg, variant: "error" });
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("আপনি কি নিশ্চিতভাবে এই তহবিলটি মুছে ফেলতে চান?")) return;
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget) return;
     try {
-      await deleteFund(id).unwrap();
+      await deleteFund(deleteTarget.id).unwrap();
       pushToast({ title: "তহবিল মুছে ফেলা হয়েছে", variant: "info" });
+      setDeleteTarget(null);
     } catch (err) {
       pushToast({
         title: "মুছে ফেলা ব্যর্থ হয়েছে",
@@ -156,74 +190,211 @@ export default function DashboardDonationFundsPage() {
   };
 
   return (
-    <div>
+    <div className="space-y-5">
       <PageHeader
         title="অনুদান তহবিলসমূহ"
         description="সকল অনুদান তহবিল ও ক্যাম্পেইন তৈরি, সম্পাদনা এবং পরিচালনা করুন।"
         action={
-          <button
-            type="button"
-            onClick={openCreate}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#078747] px-4 py-2 text-xs font-bold text-white hover:bg-[#066e3a] cursor-pointer"
-          >
+          <PrimaryButton type="button" onClick={openCreate}>
             <Plus className="h-4 w-4" />
             <span>নতুন তহবিল</span>
-          </button>
+          </PrimaryButton>
         }
       />
 
-      <div className="grid gap-4 md:grid-cols-2">
-        {funds.map((f) => (
-          <div key={f.id} className="rounded-xl border border-[#DCE5DF] bg-white p-5">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h3 className="text-base font-extrabold text-[#202923]">{f.title}</h3>
-                <p className="text-xs text-[#68746C]">/{f.slug}</p>
-              </div>
-              <div className="flex gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => openEdit(f)}
-                  className="rounded-lg border border-[#DCE5DF] p-1.5 text-[#35453C] hover:text-[#078747] cursor-pointer"
-                >
-                  <Pencil className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void handleDelete(f.id)}
-                  className="rounded-lg border border-rose-200 p-1.5 text-rose-600 hover:bg-rose-50 cursor-pointer"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-
-            <p className="mt-2 line-clamp-2 text-xs text-[#68746C]">
-              {f.shortDescription || f.descriptionBn}
-            </p>
-
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              <StatusBadge
-                label={f.isPublished ? "Published" : "Draft"}
-                variant={f.isPublished ? "success" : "neutral"}
-              />
-              {f.isFeatured ? <StatusBadge label="Featured" variant="info" /> : null}
-              {f.isDonationEnabled ? (
-                <StatusBadge label="Donation On" variant="success" />
-              ) : (
-                <StatusBadge label="Donation Off" variant="warning" />
-              )}
-            </div>
-
-            <div className="mt-3 flex items-center justify-between border-t border-[#DCE5DF] pt-3 text-xs">
-              <span>সংগৃহীত: {formatBdt(Number(f.verifiedRaisedAmount ?? 0))}</span>
-              <span>
-                লক্ষ্যমাত্রা: {f.targetAmount ? formatBdt(Number(f.targetAmount)) : "নির্ধারিত নয়"}
-              </span>
-            </div>
-          </div>
-        ))}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <SearchInput
+          value={search}
+          onChange={(v) => {
+            setSearch(v);
+            setPage(1);
+          }}
+          placeholder="তহবিলের নাম বা slug খুঁজুন..."
+        />
+        <div className="flex flex-wrap items-center gap-2">
+          <FilterDropdown
+            label="তহবিল ফিল্টার"
+            value={statusFilter}
+            onChange={(v) => {
+              setStatusFilter(v);
+              setPage(1);
+            }}
+            options={[
+              { value: "ALL", label: "সব তহবিল" },
+              { value: "PUBLISHED", label: "Published" },
+              { value: "DRAFT", label: "Draft" },
+              { value: "FEATURED", label: "Featured" },
+            ]}
+          />
+          <ViewModeToggle value={viewMode} onChange={setViewMode} />
+        </div>
       </div>
+
+      {isLoading ? (
+        <LoadingSkeleton rows={4} />
+      ) : isError ? (
+        <ErrorState description="তহবিল তালিকা লোড করা যায়নি।" onRetry={() => void refetch()} />
+      ) : paginated.length === 0 ? (
+        <EmptyState
+          title="কোনো তহবিল পাওয়া যায়নি"
+          description="নতুন তহবিল তৈরি করতে উপরের বাটনে ক্লিক করুন।"
+        />
+      ) : (
+        <>
+          {viewMode === "card" ? (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {paginated.map((f) => (
+                <div
+                  key={f.id}
+                  className="rounded-2xl border border-[#E8EAED] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)]"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      {f.imageUrl ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          src={f.imageUrl}
+                          alt={f.title}
+                          className="h-12 w-12 shrink-0 rounded-xl border border-[#E8EAED] object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E8EAED] bg-[#F7F8FA] text-[#687385]">
+                          <ImageIcon className="h-5 w-5" />
+                        </div>
+                      )}
+                      <div className="min-w-0">
+                        <h3 className="truncate text-base font-bold text-[#17202A]">{f.title}</h3>
+                        <p className="truncate text-xs text-[#687385]">/{f.slug}</p>
+                      </div>
+                    </div>
+                    <div className="flex shrink-0 gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => openEdit(f)}
+                        aria-label="সম্পাদনা"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8EAED] text-[#17202A] hover:bg-[#F7F8FA] cursor-pointer"
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeleteTarget(f)}
+                        aria-label="মুছে ফেলুন"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#B42332]/20 text-[#B42332] hover:bg-[#B42332]/5 cursor-pointer"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <p className="mt-2.5 line-clamp-2 text-xs text-[#687385]">
+                    {f.shortDescription || f.descriptionBn}
+                  </p>
+
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    <StatusBadge
+                      label={f.isPublished ? "Published" : "Draft"}
+                      variant={f.isPublished ? "success" : "neutral"}
+                    />
+                    {f.isFeatured ? <StatusBadge label="Featured" variant="info" /> : null}
+                    {f.isDonationEnabled ? (
+                      <StatusBadge label="Donation On" variant="success" />
+                    ) : (
+                      <StatusBadge label="Donation Off" variant="warning" />
+                    )}
+                  </div>
+
+                  <div className="mt-4 flex items-center justify-between border-t border-[#E8EAED] pt-3 text-xs">
+                    <span className="font-semibold text-[#176B45]">
+                      সংগৃহীত: {formatBdt(Number(f.verifiedRaisedAmount ?? 0))}
+                    </span>
+                    <span className="text-[#687385]">
+                      লক্ষ্যমাত্রা:{" "}
+                      {f.targetAmount ? formatBdt(Number(f.targetAmount)) : "নির্ধারিত নয়"}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="overflow-x-auto rounded-2xl border border-[#E8EAED] bg-white shadow-[0_1px_2px_rgba(23,32,42,0.04)]">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-[#E8EAED] bg-[#F7F8FA] text-xs text-[#687385]">
+                    <th className="px-4 py-3.5 font-semibold">তহবিল</th>
+                    <th className="px-4 py-3.5 font-semibold">সংগৃহীত / লক্ষ্যমাত্রা</th>
+                    <th className="px-4 py-3.5 font-semibold">অবস্থা</th>
+                    <th className="px-4 py-3.5 text-right font-semibold">অ্যাকশন</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E8EAED]/70">
+                  {paginated.map((f) => (
+                    <tr key={f.id} className="hover:bg-[#F7F8FA]/60">
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-3">
+                          {f.imageUrl ? (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img
+                              src={f.imageUrl}
+                              alt={f.title}
+                              className="h-10 w-10 shrink-0 rounded-lg border border-[#E8EAED] object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E8EAED] bg-[#F7F8FA] text-[#687385]">
+                              <ImageIcon className="h-4 w-4" />
+                            </div>
+                          )}
+                          <div>
+                            <p className="font-semibold text-[#17202A]">{f.title}</p>
+                            <p className="text-xs text-[#687385]">/{f.slug}</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-xs">
+                        <span className="font-semibold text-[#176B45]">
+                          {formatBdt(Number(f.verifiedRaisedAmount ?? 0))}
+                        </span>{" "}
+                        / {f.targetAmount ? formatBdt(Number(f.targetAmount)) : "—"}
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex flex-wrap gap-1.5">
+                          <StatusBadge
+                            label={f.isPublished ? "Published" : "Draft"}
+                            variant={f.isPublished ? "success" : "neutral"}
+                          />
+                          {f.isFeatured ? <StatusBadge label="Featured" variant="info" /> : null}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <div className="inline-flex gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => openEdit(f)}
+                            aria-label="সম্পাদনা"
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E8EAED] text-[#17202A] hover:bg-[#F7F8FA] cursor-pointer"
+                          >
+                            <Pencil className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setDeleteTarget(f)}
+                            aria-label="মুছে ফেলুন"
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#B42332]/20 text-[#B42332] hover:bg-[#B42332]/5 cursor-pointer"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          <PaginationBar page={safePage} totalPages={totalPages} onPageChange={setPage} />
+        </>
+      )}
 
       <Modal
         open={open}
@@ -232,71 +403,55 @@ export default function DashboardDonationFundsPage() {
       >
         <form onSubmit={handleSave} className="space-y-4">
           {formError ? (
-            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
+            <div className="rounded-xl border border-[#B42332]/25 bg-[#B42332]/5 px-3.5 py-2.5 text-xs font-semibold text-[#B42332]">
               {formError}
             </div>
           ) : null}
+
           <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1 block text-xs font-bold">বাংলা নাম *</label>
-              <input
-                type="text"
-                required
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                className={inputClass}
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-bold">ইংরেজি নাম</label>
-              <input
-                type="text"
-                value={titleEn}
-                onChange={(e) => setTitleEn(e.target.value)}
-                className={inputClass}
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-bold">Slug</label>
-              <input
-                type="text"
-                value={slug}
-                onChange={(e) => setSlug(e.target.value)}
-                placeholder="clean-water-fund"
-                className={inputClass}
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-bold">লক্ষ্যমাত্রা (BDT)</label>
-              <input
-                type="number"
-                value={targetAmount}
-                onChange={(e) => setTargetAmount(e.target.value)}
-                className={inputClass}
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="mb-1 block text-xs font-bold">সংক্ষিপ্ত বিবরণ</label>
-            <input
+            <FormInput
+              label="বাংলা নাম *"
               type="text"
-              value={shortDescription}
-              onChange={(e) => setShortDescription(e.target.value)}
-              className={inputClass}
+              required
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+            />
+            <FormInput
+              label="ইংরেজি নাম"
+              type="text"
+              value={titleEn}
+              onChange={(e) => setTitleEn(e.target.value)}
+            />
+            <FormInput
+              label="Slug"
+              type="text"
+              value={slug}
+              onChange={(e) => setSlug(e.target.value)}
+              placeholder="clean-water-fund"
+            />
+            <FormInput
+              label="লক্ষ্যমাত্রা (BDT)"
+              type="text"
+              value={targetAmount}
+              onChange={(e) => setTargetAmount(e.target.value)}
+              placeholder="500000"
             />
           </div>
 
-          <div>
-            <label className="mb-1 block text-xs font-bold">বিস্তারিত বিবরণ (বাংলা) *</label>
-            <textarea
-              required
-              rows={4}
-              value={descriptionBn}
-              onChange={(e) => setDescriptionBn(e.target.value)}
-              className={textareaClass}
-            />
-          </div>
+          <FormInput
+            label="সংক্ষিপ্ত বিবরণ"
+            type="text"
+            value={shortDescription}
+            onChange={(e) => setShortDescription(e.target.value)}
+          />
+
+          <FormTextarea
+            label="বিস্তারিত বিবরণ (বাংলা) *"
+            required
+            rows={4}
+            value={descriptionBn}
+            onChange={(e) => setDescriptionBn(e.target.value)}
+          />
 
           <ImageUploadField
             label="কভার ছবি"
@@ -306,28 +461,33 @@ export default function DashboardDonationFundsPage() {
           />
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <div>
-              <label className="mb-1 block text-xs font-bold">Display Order</label>
-              <input
-                type="number"
-                min={0}
-                value={displayOrder}
-                onChange={(e) => setDisplayOrder(Number(e.target.value))}
-                className={inputClass}
-              />
-            </div>
+            <FormInput
+              label="Display Order"
+              type="number"
+              min={0}
+              value={displayOrder}
+              onChange={(e) => setDisplayOrder(Number(e.target.value))}
+            />
           </div>
 
-          <div className="flex flex-wrap gap-4 text-xs font-bold">
-            <label className="flex items-center gap-2">
-              <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} />
+          <div className="flex flex-wrap gap-4 text-xs font-semibold text-[#17202A]">
+            <label className="flex min-h-[36px] items-center gap-2">
+              <input
+                type="checkbox"
+                checked={isActive}
+                onChange={(e) => setIsActive(e.target.checked)}
+              />
               Active
             </label>
-            <label className="flex items-center gap-2">
-              <input type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} />
+            <label className="flex min-h-[36px] items-center gap-2">
+              <input
+                type="checkbox"
+                checked={isPublished}
+                onChange={(e) => setIsPublished(e.target.checked)}
+              />
               Published
             </label>
-            <label className="flex items-center gap-2">
+            <label className="flex min-h-[36px] items-center gap-2">
               <input
                 type="checkbox"
                 checked={isDonationEnabled}
@@ -335,31 +495,37 @@ export default function DashboardDonationFundsPage() {
               />
               Donation Enabled
             </label>
-            <label className="flex items-center gap-2">
-              <input type="checkbox" checked={isFeatured} onChange={(e) => setIsFeatured(e.target.checked)} />
+            <label className="flex min-h-[36px] items-center gap-2">
+              <input
+                type="checkbox"
+                checked={isFeatured}
+                onChange={(e) => setIsFeatured(e.target.checked)}
+              />
               Featured
             </label>
           </div>
 
-          <div className="flex justify-end gap-2 pt-2">
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              className="rounded-lg border border-[#DCE5DF] px-4 py-2 text-xs font-bold cursor-pointer"
-            >
+          <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
+            <SecondaryButton type="button" onClick={() => setOpen(false)}>
               বাতিল
-            </button>
-            <button
-              type="submit"
-              disabled={saving}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#078747] px-4 py-2 text-xs font-bold text-white hover:bg-[#066e3a] cursor-pointer"
-            >
-              {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+            </SecondaryButton>
+            <PrimaryButton type="submit" disabled={saving}>
+              {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               <span>সংরক্ষণ করুন</span>
-            </button>
+            </PrimaryButton>
           </div>
         </form>
       </Modal>
+
+      <ConfirmationDialog
+        open={Boolean(deleteTarget)}
+        title="তহবিল মুছে ফেলুন"
+        description={`আপনি কি নিশ্চিতভাবে "${deleteTarget?.title ?? ""}" তহবিলটি মুছে ফেলতে চান?`}
+        confirmLabel="মুছে ফেলুন"
+        loading={deleting}
+        onConfirm={() => void handleConfirmDelete()}
+        onClose={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

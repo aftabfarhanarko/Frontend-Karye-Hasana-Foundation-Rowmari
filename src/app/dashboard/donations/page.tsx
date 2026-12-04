@@ -1,20 +1,39 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CheckCircle2, Eye, Loader2, Search, XCircle } from "lucide-react";
-import { Modal, PageHeader, StatusBadge, inputClass, textareaClass } from "@/components/dashboard/AdminUi";
+import { CheckCircle2, Eye, Loader2, XCircle } from "lucide-react";
+import {
+  EmptyState,
+  ErrorState,
+  FilterDropdown,
+  FormTextarea,
+  LoadingSkeleton,
+  Modal,
+  PageHeader,
+  PaginationBar,
+  PrimaryButton,
+  SearchInput,
+  SecondaryButton,
+  StatusBadge,
+} from "@/components/dashboard/AdminUi";
 import type { AdminDonation, DonationStatus } from "@/lib/api/admin";
-import { useGetAdminDonationsQuery, useUpdateAdminDonationStatusMutation } from "@/store/redux/kjfrApi";
+import {
+  useGetAdminDonationsQuery,
+  useUpdateAdminDonationStatusMutation,
+} from "@/store/redux/kjfrApi";
 import { useAdminStore } from "@/store/use-admin-store";
 import { formatBdt, formatBengaliDate } from "@/lib/utils/format";
 
+const PAGE_SIZE = 10;
+
 export default function DashboardDonationsPage() {
-  const { data: donations = [] } = useGetAdminDonationsQuery();
+  const { data: donations = [], isLoading, isError, refetch } = useGetAdminDonationsQuery();
   const [updateStatus, { isLoading: submitting }] = useUpdateAdminDonationStatusMutation();
   const pushToast = useAdminStore((s) => s.pushToast);
 
   const [statusFilter, setStatusFilter] = useState<"ALL" | DonationStatus>("ALL");
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<AdminDonation | null>(null);
   const [adminNotes, setAdminNotes] = useState("");
 
@@ -33,6 +52,10 @@ export default function DashboardDonationsPage() {
       })
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }, [donations, statusFilter, search]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const paginated = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
   const handleStatusChange = async (status: "APPROVED" | "REJECTED") => {
     if (!selected) return;
@@ -61,114 +84,178 @@ export default function DashboardDonationsPage() {
   };
 
   return (
-    <div>
+    <div className="space-y-5">
       <PageHeader
         title="অনুদান যাচাই ও ব্যবস্থাপনা"
         description="ম্যানুয়াল অনুদানসমূহ যাচাই করে অনুমোদন (APPROVE) বা বাতিল (REJECT) করুন।"
       />
 
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-2">
-          {(["ALL", "PENDING", "APPROVED", "REJECTED"] as const).map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => setStatusFilter(tab)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-bold cursor-pointer ${
-                statusFilter === tab
-                  ? "bg-[#078747] text-white"
-                  : "border border-[#DCE5DF] bg-white text-[#35453C]"
-              }`}
-            >
-              {tab === "ALL" ? "সবগুলো" : tab}
-            </button>
-          ))}
-        </div>
-
-        <div className="relative w-full sm:w-72">
-          <Search className="absolute top-2.5 left-3 h-4 w-4 text-[#8B9790]" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="নাম, মোবাইল বা TrxID খুঁজুন..."
-            className={`${inputClass} pl-9`}
-          />
-        </div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <SearchInput
+          value={search}
+          onChange={(v) => {
+            setSearch(v);
+            setPage(1);
+          }}
+          placeholder="নাম, মোবাইল বা TrxID খুঁজুন..."
+        />
+        <FilterDropdown
+          label="অনুদান স্ট্যাটাস"
+          value={statusFilter}
+          onChange={(v) => {
+            setStatusFilter(v as "ALL" | DonationStatus);
+            setPage(1);
+          }}
+          options={[
+            { value: "ALL", label: "সব স্ট্যাটাস" },
+            { value: "PENDING", label: "Pending" },
+            { value: "APPROVED", label: "Approved" },
+            { value: "REJECTED", label: "Rejected" },
+          ]}
+        />
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-[#DCE5DF] bg-white">
-        <table className="w-full text-left text-sm">
-          <thead>
-            <tr className="border-b border-[#DCE5DF] bg-[#F8FAF8] text-xs text-[#68746C]">
-              <th className="px-4 py-3 font-bold">দাতা</th>
-              <th className="px-4 py-3 font-bold">তহবিল ও মাধ্যম</th>
-              <th className="px-4 py-3 font-bold">পরিমাণ</th>
-              <th className="px-4 py-3 font-bold">TrxID</th>
-              <th className="px-4 py-3 font-bold">অবস্থা</th>
-              <th className="px-4 py-3 font-bold">তারিখ</th>
-              <th className="px-4 py-3 text-right font-bold">বিস্তারিত</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#DCE5DF]/60">
-            {filtered.length === 0 ? (
-              <tr>
-                <td colSpan={7} className="px-4 py-10 text-center text-sm text-[#68746C]">
-                  কোনো অনুদান পাওয়া যায়নি।
-                </td>
-              </tr>
-            ) : (
-              filtered.map((d) => (
-                <tr key={d.id}>
-                  <td className="px-4 py-3">
-                    <div className="font-bold text-[#202923]">
+      {isLoading ? (
+        <LoadingSkeleton rows={5} />
+      ) : isError ? (
+        <ErrorState
+          description="অনুদান তালিকা লোড করা যায়নি।"
+          onRetry={() => void refetch()}
+        />
+      ) : paginated.length === 0 ? (
+        <EmptyState
+          title="কোনো অনুদান পাওয়া যায়নি"
+          description="অনুসন্ধান বা ফিল্টার পরিবর্তন করে দেখুন।"
+        />
+      ) : (
+        <>
+          {/* Mobile Card View */}
+          <div className="space-y-3 md:hidden">
+            {paginated.map((d) => (
+              <div
+                key={d.id}
+                className="rounded-2xl border border-[#E8EAED] bg-white p-4 shadow-[0_1px_2px_rgba(23,32,42,0.04)]"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-bold text-[#17202A]">
                       {d.donorName || "নাম প্রকাশে অনিচ্ছুক"}
-                    </div>
-                    <div className="text-xs text-[#68746C]">{d.donorMobile}</div>
-                  </td>
-                  <td className="px-4 py-3 text-xs">
-                    <div className="font-semibold text-[#202923]">
-                      {d.fundTitle || "সাধারণ তহবিল"}
-                    </div>
-                    <div className="text-[#68746C]">
-                      {d.paymentMethodName || d.paymentMethodType} ({d.senderAccountNumber})
-                    </div>
-                  </td>
-                  <td className="px-4 py-3 font-bold text-[#078747]">
-                    {formatBdt(Number(d.amount))}
-                  </td>
-                  <td className="px-4 py-3 font-mono text-xs">{d.transactionId}</td>
-                  <td className="px-4 py-3">
-                    {d.status === "APPROVED" ? (
-                      <StatusBadge label="APPROVED" variant="success" />
-                    ) : d.status === "REJECTED" ? (
-                      <StatusBadge label="REJECTED" variant="danger" />
-                    ) : (
-                      <StatusBadge label="PENDING" variant="warning" />
-                    )}
-                  </td>
-                  <td className="px-4 py-3 text-xs text-[#68746C]">
+                    </p>
+                    <p className="text-xs text-[#687385]">{d.donorMobile}</p>
+                  </div>
+                  {d.status === "APPROVED" ? (
+                    <StatusBadge label="Approved" variant="success" />
+                  ) : d.status === "REJECTED" ? (
+                    <StatusBadge label="Rejected" variant="danger" />
+                  ) : (
+                    <StatusBadge label="Pending" variant="warning" />
+                  )}
+                </div>
+
+                <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-[#F7F8FA] p-3 text-xs">
+                  <div>
+                    <p className="text-[#687385]">পরিমাণ</p>
+                    <p className="font-bold text-[#176B45]">{formatBdt(Number(d.amount))}</p>
+                  </div>
+                  <div>
+                    <p className="text-[#687385]">TrxID</p>
+                    <p className="truncate font-mono font-semibold text-[#17202A]">
+                      {d.transactionId}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-3 flex items-center justify-between">
+                  <span className="text-xs text-[#687385]">
                     {formatBengaliDate(d.createdAt)}
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelected(d);
-                        setAdminNotes(d.adminNotes ?? "");
-                      }}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#DCE5DF] px-2.5 py-1.5 text-xs font-bold text-[#35453C] hover:border-[#078747] hover:text-[#078747] cursor-pointer"
-                    >
-                      <Eye className="h-3.5 w-3.5" />
-                      <span>দেখুন</span>
-                    </button>
-                  </td>
+                  </span>
+                  <SecondaryButton
+                    type="button"
+                    onClick={() => {
+                      setSelected(d);
+                      setAdminNotes(d.adminNotes ?? "");
+                    }}
+                    className="min-h-[40px] px-3 py-1.5 text-xs"
+                  >
+                    <Eye className="h-3.5 w-3.5" />
+                    <span>বিস্তারিত</span>
+                  </SecondaryButton>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table View */}
+          <div className="hidden overflow-x-auto rounded-2xl border border-[#E8EAED] bg-white shadow-[0_1px_2px_rgba(23,32,42,0.04)] md:block">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-[#E8EAED] bg-[#F7F8FA] text-xs text-[#687385]">
+                  <th className="px-4 py-3.5 font-semibold">দাতা</th>
+                  <th className="px-4 py-3.5 font-semibold">তহবিল ও মাধ্যম</th>
+                  <th className="px-4 py-3.5 font-semibold">পরিমাণ</th>
+                  <th className="px-4 py-3.5 font-semibold">TrxID</th>
+                  <th className="px-4 py-3.5 font-semibold">অবস্থা</th>
+                  <th className="px-4 py-3.5 font-semibold">তারিখ</th>
+                  <th className="px-4 py-3.5 text-right font-semibold">অ্যাকশন</th>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+              </thead>
+              <tbody className="divide-y divide-[#E8EAED]/70">
+                {paginated.map((d) => (
+                  <tr key={d.id} className="hover:bg-[#F7F8FA]/60">
+                    <td className="px-4 py-3.5">
+                      <p className="font-semibold text-[#17202A]">
+                        {d.donorName || "নাম প্রকাশে অনিচ্ছুক"}
+                      </p>
+                      <p className="text-xs text-[#687385]">{d.donorMobile}</p>
+                    </td>
+                    <td className="px-4 py-3.5 text-xs">
+                      <p className="font-semibold text-[#17202A]">
+                        {d.fundTitle || "সাধারণ তহবিল"}
+                      </p>
+                      <p className="text-[#687385]">
+                        {d.paymentMethodName || d.paymentMethodType} ({d.senderAccountNumber})
+                      </p>
+                    </td>
+                    <td className="px-4 py-3.5 font-bold text-[#176B45]">
+                      {formatBdt(Number(d.amount))}
+                    </td>
+                    <td className="px-4 py-3.5 font-mono text-xs text-[#17202A]">
+                      {d.transactionId}
+                    </td>
+                    <td className="px-4 py-3.5">
+                      {d.status === "APPROVED" ? (
+                        <StatusBadge label="Approved" variant="success" />
+                      ) : d.status === "REJECTED" ? (
+                        <StatusBadge label="Rejected" variant="danger" />
+                      ) : (
+                        <StatusBadge label="Pending" variant="warning" />
+                      )}
+                    </td>
+                    <td className="px-4 py-3.5 text-xs text-[#687385]">
+                      {formatBengaliDate(d.createdAt)}
+                    </td>
+                    <td className="px-4 py-3.5 text-right">
+                      <SecondaryButton
+                        type="button"
+                        onClick={() => {
+                          setSelected(d);
+                          setAdminNotes(d.adminNotes ?? "");
+                        }}
+                        className="min-h-[38px] px-3 py-1.5 text-xs"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        <span>দেখুন</span>
+                      </SecondaryButton>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <PaginationBar page={safePage} totalPages={totalPages} onPageChange={setPage} />
+        </>
+      )}
 
       <Modal
         open={Boolean(selected)}
@@ -177,37 +264,39 @@ export default function DashboardDonationsPage() {
       >
         {selected ? (
           <div className="space-y-4 text-sm">
-            <div className="grid gap-3 rounded-lg bg-[#F8FAF8] p-4 sm:grid-cols-2">
+            <div className="grid gap-3 rounded-xl border border-[#E8EAED] bg-[#F7F8FA] p-4 sm:grid-cols-2">
               <div>
-                <p className="text-xs text-[#68746C]">দাতার নাম</p>
-                <p className="font-bold">{selected.donorName || "নাম প্রকাশে অনিচ্ছুক"}</p>
+                <p className="text-xs text-[#687385]">দাতার নাম</p>
+                <p className="font-bold text-[#17202A]">
+                  {selected.donorName || "নাম প্রকাশে অনিচ্ছুক"}
+                </p>
               </div>
               <div>
-                <p className="text-xs text-[#68746C]">মোবাইল</p>
-                <p className="font-bold">{selected.donorMobile}</p>
+                <p className="text-xs text-[#687385]">মোবাইল</p>
+                <p className="font-bold text-[#17202A]">{selected.donorMobile}</p>
               </div>
               <div>
-                <p className="text-xs text-[#68746C]">পরিমাণ</p>
-                <p className="font-bold text-[#078747]">{formatBdt(Number(selected.amount))}</p>
+                <p className="text-xs text-[#687385]">পরিমাণ</p>
+                <p className="font-bold text-[#176B45]">{formatBdt(Number(selected.amount))}</p>
               </div>
               <div>
-                <p className="text-xs text-[#68746C]">TrxID</p>
-                <p className="font-mono font-bold">{selected.transactionId}</p>
+                <p className="text-xs text-[#687385]">TrxID</p>
+                <p className="font-mono font-bold text-[#17202A]">{selected.transactionId}</p>
               </div>
               <div>
-                <p className="text-xs text-[#68746C]">প্রেরকের নম্বর</p>
-                <p className="font-semibold">{selected.senderAccountNumber}</p>
+                <p className="text-xs text-[#687385]">প্রেরকের নম্বর</p>
+                <p className="font-semibold text-[#17202A]">{selected.senderAccountNumber}</p>
               </div>
               <div>
-                <p className="text-xs text-[#68746C]">অবস্থা</p>
-                <p className="font-bold">{selected.status}</p>
+                <p className="text-xs text-[#687385]">বর্তমান অবস্থা</p>
+                <p className="font-bold text-[#17202A]">{selected.status}</p>
               </div>
             </div>
 
             {selected.donorNotes ? (
               <div>
-                <p className="text-xs font-bold text-[#68746C]">দাতার নোট</p>
-                <p className="mt-1 rounded-lg border border-[#DCE5DF] p-3 text-xs">
+                <p className="mb-1 text-xs font-semibold text-[#687385]">দাতার নোট</p>
+                <p className="rounded-xl border border-[#E8EAED] p-3 text-xs text-[#17202A]">
                   {selected.donorNotes}
                 </p>
               </div>
@@ -215,48 +304,50 @@ export default function DashboardDonationsPage() {
 
             {selected.paymentScreenshotUrl ? (
               <div>
-                <p className="mb-1 text-xs font-bold text-[#68746C]">পেমেন্ট স্ক্রিনশট</p>
+                <p className="mb-1 text-xs font-semibold text-[#687385]">পেমেন্ট স্ক্রিনশট</p>
                 <a
                   href={selected.paymentScreenshotUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs font-bold text-[#078747] underline"
+                  className="text-xs font-semibold text-[#B42332] underline"
                 >
                   স্ক্রিনশট দেখুন ↗
                 </a>
               </div>
             ) : null}
 
-            <div>
-              <label className="mb-1.5 block text-xs font-bold text-[#35453C]">
-                অ্যাডমিন নোট / বাতিলের কারণ
-              </label>
-              <textarea
-                rows={3}
-                value={adminNotes}
-                onChange={(e) => setAdminNotes(e.target.value)}
-                placeholder="ঐচ্ছিক নোট লিখুন..."
-                className={textareaClass}
-              />
-            </div>
+            <FormTextarea
+              label="অ্যাডমিন নোট / বাতিলের কারণ"
+              rows={3}
+              value={adminNotes}
+              onChange={(e) => setAdminNotes(e.target.value)}
+              placeholder="ঐচ্ছিক নোট লিখুন..."
+            />
 
-            <div className="flex flex-wrap justify-end gap-2 pt-2">
-              <button
+            <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
+              <PrimaryButton
                 type="button"
                 disabled={submitting}
                 onClick={() => void handleStatusChange("REJECTED")}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 disabled:opacity-50 cursor-pointer"
               >
-                {submitting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <XCircle className="h-3.5 w-3.5" />}
+                {submitting ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <XCircle className="h-4 w-4" />
+                )}
                 <span>বাতিল (REJECT)</span>
-              </button>
+              </PrimaryButton>
               <button
                 type="button"
                 disabled={submitting}
                 onClick={() => void handleStatusChange("APPROVED")}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#078747] px-4 py-2 text-xs font-bold text-white hover:bg-[#066e3a] disabled:opacity-50 cursor-pointer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#176B45] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#125536] disabled:opacity-60 cursor-pointer"
               >
-                {submitting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CheckCircle2 className="h-3.5 w-3.5" />}
+                {submitting ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <CheckCircle2 className="h-4 w-4" />
+                )}
                 <span>অনুমোদন (APPROVE)</span>
               </button>
             </div>

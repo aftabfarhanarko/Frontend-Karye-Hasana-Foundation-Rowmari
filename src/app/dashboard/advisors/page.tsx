@@ -1,14 +1,24 @@
 "use client";
 
-import { useState } from "react";
-import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Loader2, Pencil, Plus, Trash2, User } from "lucide-react";
 import {
+  ConfirmationDialog,
+  EmptyState,
+  ErrorState,
+  FilterDropdown,
+  FormInput,
+  FormTextarea,
   ImageUploadField,
+  LoadingSkeleton,
   Modal,
   PageHeader,
+  PaginationBar,
+  PrimaryButton,
+  SearchInput,
+  SecondaryButton,
   StatusBadge,
-  inputClass,
-  textareaClass,
+  ViewModeToggle,
 } from "@/components/dashboard/AdminUi";
 import type { AdminAdvisor } from "@/lib/api/admin";
 import {
@@ -19,15 +29,23 @@ import {
 } from "@/store/redux/kjfrApi";
 import { useAdminStore } from "@/store/use-admin-store";
 
+const PAGE_SIZE = 8;
+
 export default function DashboardAdvisorsPage() {
-  const { data: advisors = [] } = useGetAdminAdvisorsQuery();
+  const { data: advisors = [], isLoading, isError, refetch } = useGetAdminAdvisorsQuery();
   const [createAdvisor, { isLoading: creating }] = useCreateAdminAdvisorMutation();
   const [updateAdvisor, { isLoading: updating }] = useUpdateAdminAdvisorMutation();
-  const [deleteAdvisor] = useDeleteAdminAdvisorMutation();
+  const [deleteAdvisor, { isLoading: deleting }] = useDeleteAdminAdvisorMutation();
   const pushToast = useAdminStore((s) => s.pushToast);
+
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("ALL");
+  const [viewMode, setViewMode] = useState<"card" | "table">("card");
+  const [page, setPage] = useState(1);
 
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<AdminAdvisor | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<AdminAdvisor | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const saving = creating || updating;
 
@@ -42,6 +60,24 @@ export default function DashboardAdvisorsPage() {
   const [isActive, setIsActive] = useState(true);
   const [isPublished, setIsPublished] = useState(true);
   const [isFeatured, setIsFeatured] = useState(false);
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return advisors.filter((a) => {
+      if (statusFilter === "PUBLISHED" && !a.isPublished) return false;
+      if (statusFilter === "DRAFT" && a.isPublished) return false;
+      if (statusFilter === "FEATURED" && !a.isFeatured) return false;
+      if (!q) return true;
+      return (
+        a.fullName.toLowerCase().includes(q) ||
+        a.designation.toLowerCase().includes(q)
+      );
+    });
+  }, [advisors, search, statusFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const paginated = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
   const openCreate = () => {
     setFormError(null);
@@ -108,19 +144,16 @@ export default function DashboardAdvisorsPage() {
           ? String((err as { message: string }).message)
           : "সংরক্ষণ ব্যর্থ হয়েছে";
       setFormError(msg);
-      pushToast({
-        title: "সংরক্ষণ ব্যর্থ হয়েছে",
-        description: msg,
-        variant: "error",
-      });
+      pushToast({ title: "সংরক্ষণ ব্যর্থ হয়েছে", description: msg, variant: "error" });
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("এই উপদেষ্টাকে তালিকা থেকে সরাতে চান?")) return;
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget) return;
     try {
-      await deleteAdvisor(id).unwrap();
+      await deleteAdvisor(deleteTarget.id).unwrap();
       pushToast({ title: "উপদেষ্টা মুছে ফেলা হয়েছে", variant: "info" });
+      setDeleteTarget(null);
     } catch (err) {
       pushToast({
         title: "মুছে ফেলা ব্যর্থ হয়েছে",
@@ -134,60 +167,195 @@ export default function DashboardAdvisorsPage() {
   };
 
   return (
-    <div>
+    <div className="space-y-5">
       <PageHeader
         title="উপদেষ্টা মণ্ডলী"
         description="ফাউন্ডেশনের সম্মানিত উপদেষ্টাদের তথ্য যোগ ও সম্পাদনা করুন।"
         action={
-          <button
-            type="button"
-            onClick={openCreate}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#078747] px-4 py-2 text-xs font-bold text-white hover:bg-[#066e3a] cursor-pointer"
-          >
+          <PrimaryButton type="button" onClick={openCreate}>
             <Plus className="h-4 w-4" />
             <span>নতুন উপদেষ্টা</span>
-          </button>
+          </PrimaryButton>
         }
       />
 
-      <div className="grid gap-4 md:grid-cols-2">
-        {advisors.map((a) => (
-          <div key={a.id} className="rounded-xl border border-[#DCE5DF] bg-white p-5">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h3 className="text-base font-extrabold text-[#202923]">{a.fullName}</h3>
-                <p className="text-xs font-semibold text-[#078747]">{a.designation}</p>
-              </div>
-              <div className="flex gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => openEdit(a)}
-                  className="rounded-lg border border-[#DCE5DF] p-1.5 text-[#35453C] hover:text-[#078747] cursor-pointer"
-                >
-                  <Pencil className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void handleDelete(a.id)}
-                  className="rounded-lg border border-rose-200 p-1.5 text-rose-600 hover:bg-rose-50 cursor-pointer"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-
-            <p className="mt-2 line-clamp-2 text-xs text-[#68746C]">{a.shortBiography}</p>
-
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              <StatusBadge
-                label={a.isPublished ? "Published" : "Draft"}
-                variant={a.isPublished ? "success" : "neutral"}
-              />
-              {a.isFeatured ? <StatusBadge label="Featured" variant="info" /> : null}
-            </div>
-          </div>
-        ))}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <SearchInput
+          value={search}
+          onChange={(v) => {
+            setSearch(v);
+            setPage(1);
+          }}
+          placeholder="নাম বা পদবি খুঁজুন..."
+        />
+        <div className="flex flex-wrap items-center gap-2">
+          <FilterDropdown
+            label="উপদেষ্টা ফিল্টার"
+            value={statusFilter}
+            onChange={(v) => {
+              setStatusFilter(v);
+              setPage(1);
+            }}
+            options={[
+              { value: "ALL", label: "সব উপদেষ্টা" },
+              { value: "PUBLISHED", label: "Published" },
+              { value: "DRAFT", label: "Draft" },
+              { value: "FEATURED", label: "Featured" },
+            ]}
+          />
+          <ViewModeToggle value={viewMode} onChange={setViewMode} />
+        </div>
       </div>
+
+      {isLoading ? (
+        <LoadingSkeleton rows={4} />
+      ) : isError ? (
+        <ErrorState
+          description="উপদেষ্টা তালিকা লোড করা যায়নি।"
+          onRetry={() => void refetch()}
+        />
+      ) : paginated.length === 0 ? (
+        <EmptyState
+          title="কোনো উপদেষ্টা পাওয়া যায়নি"
+          description="নতুন উপদেষ্টা যুক্ত করতে উপরের বাটনে ক্লিক করুন।"
+        />
+      ) : (
+        <>
+          {viewMode === "card" ? (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {paginated.map((a) => (
+                <div
+                  key={a.id}
+                  className="rounded-2xl border border-[#E8EAED] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,42,0.04)]"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      {a.profileImageUrl ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          src={a.profileImageUrl}
+                          alt={a.fullName}
+                          className="h-12 w-12 shrink-0 rounded-xl border border-[#E8EAED] object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E8EAED] bg-[#F7F8FA] text-[#687385]">
+                          <User className="h-5 w-5" />
+                        </div>
+                      )}
+                      <div className="min-w-0">
+                        <h3 className="truncate text-base font-bold text-[#17202A]">
+                          {a.fullName}
+                        </h3>
+                        <p className="truncate text-xs font-semibold text-[#176B45]">
+                          {a.designation}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex shrink-0 gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => openEdit(a)}
+                        aria-label="সম্পাদনা"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8EAED] text-[#17202A] hover:bg-[#F7F8FA] cursor-pointer"
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeleteTarget(a)}
+                        aria-label="মুছে ফেলুন"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#B42332]/20 text-[#B42332] hover:bg-[#B42332]/5 cursor-pointer"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <p className="mt-3 line-clamp-2 text-xs text-[#687385]">{a.shortBiography}</p>
+
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    <StatusBadge
+                      label={a.isPublished ? "Published" : "Draft"}
+                      variant={a.isPublished ? "success" : "neutral"}
+                    />
+                    {a.isFeatured ? <StatusBadge label="Featured" variant="info" /> : null}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="overflow-x-auto rounded-2xl border border-[#E8EAED] bg-white shadow-[0_1px_2px_rgba(23,32,42,0.04)]">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-[#E8EAED] bg-[#F7F8FA] text-xs text-[#687385]">
+                    <th className="px-4 py-3.5 font-semibold">উপদেষ্টা</th>
+                    <th className="px-4 py-3.5 font-semibold">পদবি</th>
+                    <th className="px-4 py-3.5 font-semibold">অবস্থা</th>
+                    <th className="px-4 py-3.5 text-right font-semibold">অ্যাকশন</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E8EAED]/70">
+                  {paginated.map((a) => (
+                    <tr key={a.id} className="hover:bg-[#F7F8FA]/60">
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-3">
+                          {a.profileImageUrl ? (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img
+                              src={a.profileImageUrl}
+                              alt={a.fullName}
+                              className="h-10 w-10 shrink-0 rounded-lg border border-[#E8EAED] object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E8EAED] bg-[#F7F8FA] text-[#687385]">
+                              <User className="h-4 w-4" />
+                            </div>
+                          )}
+                          <span className="font-semibold text-[#17202A]">{a.fullName}</span>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-xs font-medium text-[#176B45]">
+                        {a.designation}
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex flex-wrap gap-1.5">
+                          <StatusBadge
+                            label={a.isPublished ? "Published" : "Draft"}
+                            variant={a.isPublished ? "success" : "neutral"}
+                          />
+                          {a.isFeatured ? <StatusBadge label="Featured" variant="info" /> : null}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <div className="inline-flex gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => openEdit(a)}
+                            aria-label="সম্পাদনা"
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E8EAED] text-[#17202A] hover:bg-[#F7F8FA] cursor-pointer"
+                          >
+                            <Pencil className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setDeleteTarget(a)}
+                            aria-label="মুছে ফেলুন"
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#B42332]/20 text-[#B42332] hover:bg-[#B42332]/5 cursor-pointer"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          <PaginationBar page={safePage} totalPages={totalPages} onPageChange={setPage} />
+        </>
+      )}
 
       <Modal
         open={open}
@@ -196,71 +364,54 @@ export default function DashboardAdvisorsPage() {
       >
         <form onSubmit={handleSave} className="space-y-4">
           {formError ? (
-            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
+            <div className="rounded-xl border border-[#B42332]/25 bg-[#B42332]/5 px-3.5 py-2.5 text-xs font-semibold text-[#B42332]">
               {formError}
             </div>
           ) : null}
+
           <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1 block text-xs font-bold">পূর্ণ নাম *</label>
-              <input
-                type="text"
-                required
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                className={inputClass}
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-bold">পদবি *</label>
-              <input
-                type="text"
-                required
-                value={designation}
-                onChange={(e) => setDesignation(e.target.value)}
-                className={inputClass}
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-bold">ইমেইল</label>
-              <input
-                type="email"
-                value={contactEmail}
-                onChange={(e) => setContactEmail(e.target.value)}
-                className={inputClass}
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-bold">ফোন</label>
-              <input
-                type="text"
-                value={contactPhone}
-                onChange={(e) => setContactPhone(e.target.value)}
-                className={inputClass}
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="mb-1 block text-xs font-bold">সংক্ষিপ্ত পরিচিতি *</label>
-            <textarea
+            <FormInput
+              label="পূর্ণ নাম *"
+              type="text"
               required
-              rows={2}
-              value={shortBiography}
-              onChange={(e) => setShortBiography(e.target.value)}
-              className={textareaClass}
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+            />
+            <FormInput
+              label="পদবি *"
+              type="text"
+              required
+              value={designation}
+              onChange={(e) => setDesignation(e.target.value)}
+            />
+            <FormInput
+              label="ইমেইল"
+              type="email"
+              value={contactEmail}
+              onChange={(e) => setContactEmail(e.target.value)}
+            />
+            <FormInput
+              label="ফোন"
+              type="text"
+              value={contactPhone}
+              onChange={(e) => setContactPhone(e.target.value)}
             />
           </div>
 
-          <div>
-            <label className="mb-1 block text-xs font-bold">বিস্তারিত পরিচিতি</label>
-            <textarea
-              rows={3}
-              value={detailedBiography}
-              onChange={(e) => setDetailedBiography(e.target.value)}
-              className={textareaClass}
-            />
-          </div>
+          <FormTextarea
+            label="সংক্ষিপ্ত পরিচিতি *"
+            required
+            rows={2}
+            value={shortBiography}
+            onChange={(e) => setShortBiography(e.target.value)}
+          />
+
+          <FormTextarea
+            label="বিস্তারিত পরিচিতি"
+            rows={3}
+            value={detailedBiography}
+            onChange={(e) => setDetailedBiography(e.target.value)}
+          />
 
           <ImageUploadField
             label="প্রোফাইল ছবি"
@@ -269,17 +420,16 @@ export default function DashboardAdvisorsPage() {
             folder="advisors"
           />
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-bold">
+          <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#17202A]">
             <div className="w-28">
-              <label className="mb-1 block">Order</label>
-              <input
+              <FormInput
+                label="Order"
                 type="number"
                 value={displayOrder}
                 onChange={(e) => setDisplayOrder(Number(e.target.value))}
-                className={inputClass}
               />
             </div>
-            <label className="mt-4 flex items-center gap-2">
+            <label className="mt-5 flex min-h-[36px] items-center gap-2">
               <input
                 type="checkbox"
                 checked={isActive}
@@ -287,7 +437,7 @@ export default function DashboardAdvisorsPage() {
               />
               Active
             </label>
-            <label className="mt-4 flex items-center gap-2">
+            <label className="mt-5 flex min-h-[36px] items-center gap-2">
               <input
                 type="checkbox"
                 checked={isPublished}
@@ -295,7 +445,7 @@ export default function DashboardAdvisorsPage() {
               />
               Published
             </label>
-            <label className="mt-4 flex items-center gap-2">
+            <label className="mt-5 flex min-h-[36px] items-center gap-2">
               <input
                 type="checkbox"
                 checked={isFeatured}
@@ -305,25 +455,27 @@ export default function DashboardAdvisorsPage() {
             </label>
           </div>
 
-          <div className="flex justify-end gap-2 pt-2">
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              className="rounded-lg border border-[#DCE5DF] px-4 py-2 text-xs font-bold cursor-pointer"
-            >
+          <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
+            <SecondaryButton type="button" onClick={() => setOpen(false)}>
               বাতিল
-            </button>
-            <button
-              type="submit"
-              disabled={saving}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#078747] px-4 py-2 text-xs font-bold text-white hover:bg-[#066e3a] cursor-pointer"
-            >
-              {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+            </SecondaryButton>
+            <PrimaryButton type="submit" disabled={saving}>
+              {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               <span>সংরক্ষণ করুন</span>
-            </button>
+            </PrimaryButton>
           </div>
         </form>
       </Modal>
+
+      <ConfirmationDialog
+        open={Boolean(deleteTarget)}
+        title="উপদেষ্টা মুছে ফেলুন"
+        description={`আপনি কি নিশ্চিতভাবে "${deleteTarget?.fullName ?? ""}"-কে তালিকা থেকে সরাতে চান?`}
+        confirmLabel="মুছে ফেলুন"
+        loading={deleting}
+        onConfirm={() => void handleConfirmDelete()}
+        onClose={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

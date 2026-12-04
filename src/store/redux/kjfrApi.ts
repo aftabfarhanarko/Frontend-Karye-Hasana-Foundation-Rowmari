@@ -13,9 +13,15 @@ import type {
   AdminUser,
   DashboardSummary,
 } from "@/lib/api/admin";
-import { setCsrfToken } from "@/lib/api/client";
-import { API_ENDPOINTS } from "@/lib/api/endpoints";
-import type { ApiPaginationMeta, ApiSuccessEnvelope } from "@/lib/api/types";
+import type {
+  AdminCommitteeMember,
+  AdminDonor,
+  AdminFinancialEntry,
+  AdminGalleryItem,
+  AdminNotice,
+  AdminQardApplication,
+} from "@/lib/api/foundation-types";
+import { API_ENDPOINTS, setCsrfToken, type ApiPaginationMeta, type ApiSuccessEnvelope } from "@/services/api";
 import { API_TAG_TYPES, axiosBaseQuery } from "./baseApi";
 
 export const kjfrApi = createApi({
@@ -341,6 +347,130 @@ export const kjfrApi = createApi({
       }),
       providesTags: ["AuditLogs"],
     }),
+
+    // Notices
+    getAdminNotices: builder.query<AdminNotice[], void>({
+      query: () => ({ url: API_ENDPOINTS.admin.notices.list }),
+      transformResponse: (res: ApiSuccessEnvelope<AdminNotice[]>) => res.data ?? [],
+      providesTags: ["Notices"],
+    }),
+    createAdminNotice: builder.mutation<AdminNotice, Record<string, unknown>>({
+      query: (body) => ({ url: API_ENDPOINTS.admin.notices.create, method: "POST", data: body }),
+      transformResponse: (res: ApiSuccessEnvelope<AdminNotice>) => res.data,
+      invalidatesTags: ["Notices"],
+    }),
+    updateAdminNotice: builder.mutation<AdminNotice, { id: string; body: Record<string, unknown> }>({
+      query: ({ id, body }) => ({ url: API_ENDPOINTS.admin.notices.update(id), method: "PATCH", data: body }),
+      transformResponse: (res: ApiSuccessEnvelope<AdminNotice>) => res.data,
+      invalidatesTags: ["Notices"],
+    }),
+    deleteAdminNotice: builder.mutation<void, string>({
+      query: (id) => ({ url: API_ENDPOINTS.admin.notices.remove(id), method: "DELETE" }),
+      invalidatesTags: ["Notices"],
+    }),
+
+    // Gallery
+    getAdminGallery: builder.query<AdminGalleryItem[], void>({
+      query: () => ({ url: API_ENDPOINTS.admin.gallery.list }),
+      transformResponse: (res: ApiSuccessEnvelope<AdminGalleryItem[]>) => res.data ?? [],
+      providesTags: ["Gallery"],
+    }),
+    createAdminGallery: builder.mutation<AdminGalleryItem, Record<string, unknown>>({
+      query: (body) => ({ url: API_ENDPOINTS.admin.gallery.create, method: "POST", data: body }),
+      transformResponse: (res: ApiSuccessEnvelope<AdminGalleryItem>) => res.data,
+      invalidatesTags: ["Gallery"],
+    }),
+    updateAdminGallery: builder.mutation<AdminGalleryItem, { id: string; body: Record<string, unknown> }>({
+      query: ({ id, body }) => ({ url: API_ENDPOINTS.admin.gallery.update(id), method: "PATCH", data: body }),
+      transformResponse: (res: ApiSuccessEnvelope<AdminGalleryItem>) => res.data,
+      invalidatesTags: ["Gallery"],
+    }),
+    deleteAdminGallery: builder.mutation<void, string>({
+      query: (id) => ({ url: API_ENDPOINTS.admin.gallery.remove(id), method: "DELETE" }),
+      invalidatesTags: ["Gallery"],
+    }),
+
+    // Committee Members
+    getAdminCommittee: builder.query<AdminCommitteeMember[], void>({
+      query: () => ({ url: API_ENDPOINTS.admin.committeeMembers.list }),
+      transformResponse: (res: ApiSuccessEnvelope<AdminCommitteeMember[]>) => res.data ?? [],
+      providesTags: ["Committee"],
+    }),
+    createAdminCommittee: builder.mutation<AdminCommitteeMember, Record<string, unknown>>({
+      query: (body) => ({ url: API_ENDPOINTS.admin.committeeMembers.create, method: "POST", data: body }),
+      transformResponse: (res: ApiSuccessEnvelope<AdminCommitteeMember>) => res.data,
+      invalidatesTags: ["Committee"],
+    }),
+    updateAdminCommittee: builder.mutation<AdminCommitteeMember, { id: string; body: Record<string, unknown> }>({
+      query: ({ id, body }) => ({ url: API_ENDPOINTS.admin.committeeMembers.update(id), method: "PATCH", data: body }),
+      transformResponse: (res: ApiSuccessEnvelope<AdminCommitteeMember>) => res.data,
+      invalidatesTags: ["Committee"],
+    }),
+    deleteAdminCommittee: builder.mutation<void, string>({
+      query: (id) => ({ url: API_ENDPOINTS.admin.committeeMembers.remove(id), method: "DELETE" }),
+      invalidatesTags: ["Committee"],
+    }),
+
+    // Donors
+    getAdminDonors: builder.query<AdminDonor[], void>({
+      query: () => ({ url: API_ENDPOINTS.admin.donors.list }),
+      transformResponse: (res: ApiSuccessEnvelope<AdminDonor[]>) => res.data ?? [],
+      providesTags: ["Donors"],
+    }),
+    createAdminDonor: builder.mutation<AdminDonor, Record<string, unknown>>({
+      query: (body) => ({ url: API_ENDPOINTS.admin.donors.create, method: "POST", data: body }),
+      transformResponse: (res: ApiSuccessEnvelope<AdminDonor>) => res.data,
+      invalidatesTags: ["Donors"],
+    }),
+    updateAdminDonor: builder.mutation<AdminDonor, { id: string; body: Record<string, unknown> }>({
+      query: ({ id, body }) => ({ url: API_ENDPOINTS.admin.donors.update(id), method: "PATCH", data: body }),
+      transformResponse: (res: ApiSuccessEnvelope<AdminDonor>) => res.data,
+      invalidatesTags: ["Donors"],
+    }),
+    deleteAdminDonor: builder.mutation<void, string>({
+      query: (id) => ({ url: API_ENDPOINTS.admin.donors.remove(id), method: "DELETE" }),
+      invalidatesTags: ["Donors"],
+    }),
+
+    // Financial Reports
+    getAdminFinancialReports: builder.query<AdminFinancialEntry[], void>({
+      query: () => ({ url: API_ENDPOINTS.admin.financialReports.list }),
+      transformResponse: (res: ApiSuccessEnvelope<AdminFinancialEntry[]>) => res.data ?? [],
+      providesTags: ["Financial"],
+    }),
+    createAdminFinancialEntry: builder.mutation<AdminFinancialEntry, Record<string, unknown>>({
+      query: (body) => ({ url: API_ENDPOINTS.admin.financialReports.create, method: "POST", data: body }),
+      transformResponse: (res: ApiSuccessEnvelope<AdminFinancialEntry>) => res.data,
+      invalidatesTags: ["Financial"],
+    }),
+    updateAdminFinancialEntry: builder.mutation<AdminFinancialEntry, { id: string; body: Record<string, unknown> }>({
+      query: ({ id, body }) => ({ url: API_ENDPOINTS.admin.financialReports.update(id), method: "PATCH", data: body }),
+      transformResponse: (res: ApiSuccessEnvelope<AdminFinancialEntry>) => res.data,
+      invalidatesTags: ["Financial"],
+    }),
+    deleteAdminFinancialEntry: builder.mutation<void, string>({
+      query: (id) => ({ url: API_ENDPOINTS.admin.financialReports.remove(id), method: "DELETE" }),
+      invalidatesTags: ["Financial"],
+    }),
+
+    // Qard Applications
+    getAdminQardApplications: builder.query<AdminQardApplication[], void>({
+      query: () => ({ url: API_ENDPOINTS.admin.qardApplications.list }),
+      transformResponse: (res: ApiSuccessEnvelope<AdminQardApplication[]>) => res.data ?? [],
+      providesTags: ["Qard"],
+    }),
+    updateAdminQardStatus: builder.mutation<
+      AdminQardApplication,
+      { id: string; status: "PENDING" | "APPROVED" | "REJECTED"; adminNotes?: string }
+    >({
+      query: ({ id, status, adminNotes }) => ({
+        url: API_ENDPOINTS.admin.qardApplications.updateStatus(id),
+        method: "PATCH",
+        data: { status, ...(adminNotes !== undefined ? { adminNotes } : {}) },
+      }),
+      transformResponse: (res: ApiSuccessEnvelope<AdminQardApplication>) => res.data,
+      invalidatesTags: ["Qard"],
+    }),
   }),
 });
 
@@ -376,4 +506,26 @@ export const {
   useGetAdminSessionsQuery,
   useRevokeAdminSessionMutation,
   useGetAdminAuditLogsQuery,
+  useGetAdminNoticesQuery,
+  useCreateAdminNoticeMutation,
+  useUpdateAdminNoticeMutation,
+  useDeleteAdminNoticeMutation,
+  useGetAdminGalleryQuery,
+  useCreateAdminGalleryMutation,
+  useUpdateAdminGalleryMutation,
+  useDeleteAdminGalleryMutation,
+  useGetAdminCommitteeQuery,
+  useCreateAdminCommitteeMutation,
+  useUpdateAdminCommitteeMutation,
+  useDeleteAdminCommitteeMutation,
+  useGetAdminDonorsQuery,
+  useCreateAdminDonorMutation,
+  useUpdateAdminDonorMutation,
+  useDeleteAdminDonorMutation,
+  useGetAdminFinancialReportsQuery,
+  useCreateAdminFinancialEntryMutation,
+  useUpdateAdminFinancialEntryMutation,
+  useDeleteAdminFinancialEntryMutation,
+  useGetAdminQardApplicationsQuery,
+  useUpdateAdminQardStatusMutation,
 } = kjfrApi;

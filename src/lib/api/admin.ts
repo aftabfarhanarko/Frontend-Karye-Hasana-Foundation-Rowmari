@@ -1,6 +1,10 @@
-import { apiClient, setCsrfToken } from "./client";
-import { API_ENDPOINTS } from "./endpoints";
-import type { ApiPaginationMeta, ApiSuccessEnvelope } from "./types";
+import {
+  apiClient,
+  API_ENDPOINTS,
+  setCsrfToken,
+  type ApiPaginationMeta,
+  type ApiSuccessEnvelope,
+} from "@/services/api";
 
 export interface AdminUser {
   id: string;

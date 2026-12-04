@@ -1,5 +1,5 @@
-import { apiClient } from "@/lib/api/client";
-import type { ApiSuccessEnvelope } from "@/lib/api/types";
+import { apiClient, type ApiSuccessEnvelope } from "@/services/api";
+import { uploadPaymentProof } from "@/services/upload/image-upload";
 import type {
   Activity,
   Advisor,
@@ -271,13 +271,7 @@ export const publicApi = {
   },
 
   async uploadPaymentProof(file: File): Promise<{ url: string }> {
-    const formData = new FormData();
-    formData.append("file", file);
-    const res = await apiClient.post<ApiSuccessEnvelope<{ url: string }>>(
-      "/public/uploads/payment-proof",
-      formData,
-    );
-    return res.data.data;
+    return uploadPaymentProof(file);
   },
 
   async submitDonation(payload: CreateDonationPayload): Promise<DonationSubmissionResponse> {
