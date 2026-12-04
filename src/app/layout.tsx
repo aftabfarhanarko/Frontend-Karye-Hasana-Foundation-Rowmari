@@ -3,6 +3,7 @@ import { Hind_Siliguri, Noto_Sans_Bengali, Plus_Jakarta_Sans } from "next/font/g
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { SiteShellWrapper } from "@/components/layout/SiteShellWrapper";
+import { PwaManager } from "@/components/pwa/PwaManager";
 import { SITE_BRAND, SITE_URL } from "@/constants/site";
 
 const hindSiliguri = Hind_Siliguri({
@@ -29,11 +30,31 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#A50016",
+  viewportFit: "cover",
+  themeColor: "#780107",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  applicationName: "KJFR",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "KJFR",
+  },
+  formatDetection: {
+    telephone: false,
+  },
+  icons: {
+    icon: [
+      { url: "/icons/icon-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512x512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
   title: {
     default: `${SITE_BRAND.fullNameBn} (${SITE_BRAND.shortName}) | মানবতার সেবায়`,
     template: `%s | ${SITE_BRAND.fullNameBn} (${SITE_BRAND.shortName})`,
@@ -91,7 +112,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <AppProviders>
           <SiteShellWrapper>{children}</SiteShellWrapper>
+          <PwaManager />
         </AppProviders>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){if(typeof window==="undefined")return;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__kjfrDeferredPrompt=e;window.dispatchEvent(new Event("kjfr:pwa-prompt-ready"));});window.addEventListener("appinstalled",function(){window.__kjfrDeferredPrompt=null;window.__kjfrAppInstalled=true;window.dispatchEvent(new Event("kjfr:pwa-installed"));});})();`,
+          }}
+        />
       </body>
     </html>
   );

@@ -81,6 +81,8 @@ body {
   font-family: var(--font-hind), var(--font-bengali), var(--font-plus-jakarta), system-ui, sans-serif;
   line-height: 1.7;
   overflow-x: clip;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
   text-rendering: optimizeLegibility;
 }
 

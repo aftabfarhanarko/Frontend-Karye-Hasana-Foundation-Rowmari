@@ -15,7 +15,6 @@ import {
   LogOut,
   MapPin,
   Megaphone,
-  Menu,
   Network,
   Users,
   UsersRound,
@@ -96,9 +95,35 @@ export function MobileNavigation({ open, onOpenChange, admin = null }: MobileNav
           aria-label="নেভিগেশন মেনু খুলুন"
           aria-expanded={open}
           aria-controls="mobile-nav-drawer"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E8EAE5] bg-white text-[#009B55] transition-colors hover:bg-[#009B55]/8 lg:hidden cursor-pointer"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-[11px] border border-[#E8ECE8] bg-[#F8F9F7] text-[#202923] shadow-[0_1px_2px_rgba(32,41,35,0.04)] transition-all duration-150 hover:border-[#780107]/30 hover:bg-white hover:text-[#780107] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#028D47] lg:hidden cursor-pointer"
         >
-          <Menu className="h-5 w-5" aria-hidden="true" />
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            className="h-[18px] w-[18px]"
+          >
+            <path
+              d="M4 7H20"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <path
+              d="M7 12H20"
+              stroke="#028D47"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <path
+              d="M4 17H20"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
         </button>
       </Dialog.Trigger>
 

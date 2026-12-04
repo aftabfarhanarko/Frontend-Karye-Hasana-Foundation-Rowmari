@@ -50,23 +50,21 @@ export function ExecutiveCommittee() {
           {founder ? (
             <article
               data-aos="fade-up"
-              className="group flex flex-col justify-between rounded-[14px] border border-[#E8ECE8] bg-white p-5 transition-colors hover:border-[#780107]/35 sm:p-6 lg:col-span-6"
+              className="group flex flex-col justify-between overflow-hidden rounded-[14px] border border-[#E8ECE8] bg-white transition-colors hover:border-[#780107]/35 lg:col-span-6"
             >
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-12 sm:items-center">
-                <div className="sm:col-span-5">
-                  <div className="relative mx-auto aspect-[4/5] max-w-[230px] overflow-hidden rounded-[12px] border border-[#E8ECE8] bg-[#F8F8F6] sm:max-w-none">
-                    <SafeImage
-                      src={founder.portraitUrl}
-                      fallbackSrc="/images/avatar-placeholder.svg"
-                      alt={founder.fullName}
-                      fill
-                      sizes="(max-width: 640px) 230px, 260px"
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-                    />
-                  </div>
+              <div>
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E8ECE8] bg-[#F8F8F6] sm:aspect-[16/9]">
+                  <SafeImage
+                    src={founder.portraitUrl}
+                    fallbackSrc="/images/avatar-placeholder.svg"
+                    alt={founder.fullName}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 600px"
+                    className="object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
                 </div>
 
-                <div className="space-y-3 sm:col-span-7">
+                <div className="space-y-3 p-5 sm:p-6">
                   <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E8ECE8] bg-[#F8F8F6] px-2.5 py-1 font-en text-[11px] font-semibold uppercase tracking-[0.12em] text-[#780107]">
                     <ShieldCheck className="h-3.5 w-3.5 text-[#028D47]" aria-hidden="true" />
                     FOUNDER & CHAIRMAN
@@ -90,7 +88,7 @@ export function ExecutiveCommittee() {
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E8ECE8] pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E8ECE8] px-5 py-4 sm:px-6">
                 <span className="text-xs font-medium text-[#333333]">
                   মেয়াদ: {founder.tenure}
                 </span>

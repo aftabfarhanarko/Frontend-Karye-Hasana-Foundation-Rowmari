@@ -170,7 +170,7 @@ export function MainHeader() {
             <Link
               href="/dashboard"
               title={`${admin.fullName} — ড্যাশবোর্ড`}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#A50016] bg-white py-1 pr-2.5 pl-1.5 transition-colors hover:bg-[#A50016]/5 sm:pr-3"
+              className="hidden min-h-[40px] items-center gap-2 rounded-xl border border-[#A50016] bg-white py-1 pr-2.5 pl-1.5 transition-colors hover:bg-[#A50016]/5 sm:pr-3 lg:inline-flex"
             >
               <span className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[#E8ECE8] bg-[#F8F9F7]">
                 <SafeImage
