@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { HeartHandshake, UserPlus } from "lucide-react";
+import { HeartHandshake, LogIn, UserPlus } from "lucide-react";
 import { PRIMARY_NAV_ITEMS, SITE_BRAND } from "@/constants/site";
 import { useUiStore } from "@/store/use-ui-store";
 import { Button } from "@/components/ui/Button";
@@ -70,6 +70,12 @@ export function MainHeader() {
 
         {/* Primary Green + Secondary Burgundy Action CTAs */}
         <div className="flex items-center gap-2">
+          <Button asChild variant="outlineSecondary" size="sm" className="hidden xl:inline-flex">
+            <Link href="/login">
+              <LogIn className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>লগইন</span>
+            </Link>
+          </Button>
           <Button asChild variant="outlineSecondary" size="sm" className="hidden sm:inline-flex">
             <Link href="/donors">
               <UserPlus className="h-4 w-4 shrink-0" aria-hidden="true" />

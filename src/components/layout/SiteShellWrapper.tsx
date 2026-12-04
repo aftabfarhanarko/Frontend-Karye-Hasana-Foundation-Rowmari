@@ -8,7 +8,7 @@ import { BackToTop } from "@/components/ui/BackToTop";
 
 export function SiteShellWrapper({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isDashboard = pathname?.startsWith("/dashboard");
+  const isDashboard = pathname?.startsWith("/dashboard") || pathname === "/login";
 
   if (isDashboard) {
     return <>{children}</>;

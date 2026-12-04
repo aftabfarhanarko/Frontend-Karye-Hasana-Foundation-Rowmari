@@ -215,14 +215,23 @@ export function MobileNavigation({ open, onOpenChange }: MobileNavigationProps) 
               </button>
             </div>
 
-            <Link
-              href="/account"
-              onClick={() => onOpenChange(false)}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#E6B85C] bg-[#F3DF8E]/80 px-4 py-2.5 text-[15px] font-bold text-[#202923] transition-colors hover:bg-[#F3DF8E]"
-            >
-              <User className="h-[18px] w-[18px] text-[#35453C]" aria-hidden="true" />
-              <span>{isEnglish ? "My Account" : "আমার অ্যাকাউন্ট"}</span>
-            </Link>
+            <div className="grid grid-cols-2 gap-2">
+              <Link
+                href="/account"
+                onClick={() => onOpenChange(false)}
+                className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#E6B85C] bg-[#F3DF8E]/80 px-3 py-2.5 text-sm font-bold text-[#202923] transition-colors hover:bg-[#F3DF8E]"
+              >
+                <User className="h-4 w-4 text-[#35453C]" aria-hidden="true" />
+                <span>{isEnglish ? "My Account" : "আমার অ্যাকাউন্ট"}</span>
+              </Link>
+              <Link
+                href="/login"
+                onClick={() => onOpenChange(false)}
+                className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#B42332]/25 bg-[#B42332] px-3 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#981D2A]"
+              >
+                <span>{isEnglish ? "Admin Login" : "অ্যাডমিন লগইন"}</span>
+              </Link>
+            </div>
           </div>
         </Dialog.Content>
       </Dialog.Portal>
