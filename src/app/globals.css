@@ -12,6 +12,17 @@
   --brand-text: #334155;
   --brand-muted: #64748b;
   --brand-border: #e8eae5;
+
+  /* Official Logo & Editorial Minimal Tokens (extracted from /public/images/logo.png) */
+  --logo-green: #028d47;
+  --logo-green-hover: #027239;
+  --logo-crimson: #780107;
+  --logo-crimson-hover: #5d0105;
+  --editorial-bg: #ffffff;
+  --editorial-neutral: #f8f8f6;
+  --editorial-text: #202923;
+  --editorial-muted: #6b756f;
+  --editorial-divider: #e8ece8;
 }
 
 @theme inline {
@@ -25,8 +36,8 @@
   --color-secondary-hover: var(--brand-secondary-hover);
   --color-muted-text: var(--brand-muted);
   --color-surface-border: var(--brand-border);
-  --font-sans: var(--font-hind), var(--font-bengali), var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-hind), var(--font-bengali), var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-hind), var(--font-bengali), var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-hind), var(--font-bengali), var(--font-plus-jakarta), system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -43,14 +54,14 @@ html {
 body {
   background-color: var(--brand-white);
   color: var(--brand-text);
-  font-family: var(--font-hind), var(--font-bengali), var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-hind), var(--font-bengali), var(--font-plus-jakarta), system-ui, sans-serif;
   line-height: 1.7;
   overflow-x: clip;
   text-rendering: optimizeLegibility;
 }
 
 .font-en {
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
 }
 
 .visually-hidden:where(:not(:focus-within, :active)) {

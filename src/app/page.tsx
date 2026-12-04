@@ -1,34 +1,22 @@
 import type { Metadata } from "next";
-import {
-  getCommitteeMembers,
-  getDonationFunds,
-  getDonorContributors,
-  getFeaturedAdvisors,
-  getFeaturedStories,
-  getFundraisingCampaigns,
-  getHeroData,
-  getLatestNews,
-  getOngoingActivities,
-  getPartners,
-  getTestimonials,
-} from "@/lib/data";
+import { getDonationFunds, getHeroData } from "@/lib/data";
 import { SITE_BRAND } from "@/constants/site";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { HomepageDonationSection } from "@/components/sections/HomepageDonationSection";
-import { FinancialSnapshot } from "@/components/sections/ImpactStatistics";
-import { DonationImpactSection } from "@/components/sections/DonationImpactSection";
-import { FoundationIntroSection } from "@/components/sections/FoundationIntroSection";
-import { OngoingActivitiesSection } from "@/components/sections/OngoingActivitiesSection";
-import { DonationFundStoriesSection } from "@/components/sections/DonationFundStoriesSection";
-import { FundraisingCampaignsSection } from "@/components/sections/FundraisingCampaignsSection";
-import { MissionVisionSection } from "@/components/sections/MissionVisionSection";
-import { DonorRecognitionSection } from "@/components/sections/DonorRecognitionSection";
-import { CommitteeMembersSection } from "@/components/sections/CommitteeMembersSection";
-import { AdvisorsPreviewSection } from "@/components/sections/AdvisorsPreviewSection";
-import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
-import { LatestNewsSection } from "@/components/sections/LatestNewsSection";
-import { PartnersSection } from "@/components/sections/PartnersSection";
-import { CTASection } from "@/components/sections/CTASection";
+import { FinancialTransparency } from "@/components/sections/FinancialTransparency";
+import { ImpactStories } from "@/components/sections/ImpactStories";
+import { OrganizationOverview } from "@/components/sections/OrganizationOverview";
+import { OngoingActivities } from "@/components/sections/OngoingActivities";
+import { DonationFunds } from "@/components/sections/DonationFunds";
+import { ActiveCampaigns } from "@/components/sections/ActiveCampaigns";
+import { MissionVisionValues } from "@/components/sections/MissionVisionValues";
+import { DonorsRecognition } from "@/components/sections/DonorsRecognition";
+import { ExecutiveCommittee } from "@/components/sections/ExecutiveCommittee";
+import { AdvisoryBoard } from "@/components/sections/AdvisoryBoard";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { NewsUpdates } from "@/components/sections/NewsUpdates";
+import { PartnerOrganizations } from "@/components/sections/PartnerOrganizations";
+import { CommunityCTA } from "@/components/sections/CommunityCTA";
 
 export const metadata: Metadata = {
   title: `${SITE_BRAND.fullNameBn} | মানবতার সেবায়`,
@@ -41,59 +29,56 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const hero = getHeroData();
   const initialFunds = getDonationFunds();
-  const featuredStories = getFeaturedStories(4);
-  const ongoingActivities = getOngoingActivities();
-  const campaigns = getFundraisingCampaigns();
-  const donors = getDonorContributors();
-  const committee = getCommitteeMembers();
-  const featuredAdvisors = getFeaturedAdvisors(4);
-  const testimonials = getTestimonials();
-  const news = getLatestNews();
-  const partners = getPartners();
 
   return (
-    <>
-      {/* 1. Hero Section */}
+    <div className="bg-white text-[#202923]">
+      {/* Preserved Section 1: Hero Section */}
       <HeroSection hero={hero} />
 
-      {/* 2. Quick Donation Form Card (Warm Gold, directly matching reference screenshot) */}
+      {/* Preserved Section 2: Quick Donation Form Card immediately below Hero */}
       <HomepageDonationSection initialFunds={initialFunds} />
 
-      {/* 3. Financial Snapshot Banner + 4 Summary Cards */}
-      <FinancialSnapshot />
+      {/* 01. Financial Transparency */}
+      <FinancialTransparency />
 
-      {/* 4. Beneficiary Change Cards (Overlapping Avatars + Impact Amounts) */}
-      <DonationImpactSection stories={featuredStories} />
+      {/* 02. Real Impact Stories */}
+      <ImpactStories />
 
-      {/* 5. Foundation Overview & Mission/Vision Intro */}
-      <FoundationIntroSection />
+      {/* 03. Organization Overview & Core Focus Areas */}
+      <OrganizationOverview />
 
-      {/* 6. Ongoing Activities Collage & Interactive Showcase */}
-      <OngoingActivitiesSection activities={ongoingActivities} />
+      {/* 04. Ongoing Activities */}
+      <OngoingActivities />
 
-      {/* 7. Donation Funds Showcase (Geometric Pattern + Growth Visual) */}
-      <DonationFundStoriesSection funds={initialFunds} />
+      {/* 05. Donation Funds Directory */}
+      <DonationFunds />
 
-      {/* 8. Active Fundraising Campaigns */}
-      <FundraisingCampaignsSection campaigns={campaigns} />
+      {/* 06. Active Campaigns */}
+      <ActiveCampaigns />
 
-      {/* 9. Mission, Vision & Pillars ("আমাদের লক্ষ্য, আমাদের স্বপ্ন") */}
-      <MissionVisionSection />
+      {/* 07. Mission, Vision & Values */}
+      <MissionVisionValues />
 
-      {/* 10. Donor Recognition & Committee Members & Advisors */}
-      <DonorRecognitionSection donors={donors} />
-      <CommitteeMembersSection members={committee} />
-      <AdvisorsPreviewSection advisors={featuredAdvisors} />
+      {/* 08. Donors & Recognition */}
+      <DonorsRecognition />
 
-      {/* 11. Testimonials & Latest News */}
-      <TestimonialsSection testimonials={testimonials} />
-      <LatestNewsSection news={news} />
+      {/* 09. Executive Committee */}
+      <ExecutiveCommittee />
 
-      {/* 12. Partner Organizations */}
-      <PartnersSection partners={partners} />
+      {/* 10. Advisory Board */}
+      <AdvisoryBoard />
 
-      {/* 13. Floating Green CTA bridging into Dark Burgundy Footer */}
-      <CTASection />
-    </>
+      {/* 11. Testimonials */}
+      <Testimonials />
+
+      {/* 12. News & Updates */}
+      <NewsUpdates />
+
+      {/* 13. Partner Organizations */}
+      <PartnerOrganizations />
+
+      {/* 14. Contact / Community CTA */}
+      <CommunityCTA />
+    </div>
   );
 }
