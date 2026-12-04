@@ -1,205 +1,197 @@
 "use client";
 
-import { useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, RotateCcw, Save } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Loader2, Save } from "lucide-react";
 import {
-  adminHeroSchema,
-  type AdminHeroFormValues,
-} from "@/app/dashboard/_validations/dashboard";
-import { adminHeroService } from "@/app/dashboard/_services";
-import { useDashboardDataStore, useDashboardUiStore } from "@/app/dashboard/_stores";
-import {
-  ConfirmDialog,
-  FormField,
-  ImageUploader,
+  ImageUploadField,
   PageHeader,
-  StatusBadge,
-  dashboardInputClass,
-  dashboardTextareaClass,
-} from "@/app/dashboard/_components/shared";
-import { HeroPreviewCard } from "@/app/dashboard/_components/features/hero/HeroPreviewCard";
-import { Button } from "@/components/ui/Button";
+  inputClass,
+  textareaClass,
+} from "@/components/dashboard/AdminUi";
+import { useGetAdminHeroQuery, useUpdateAdminHeroMutation } from "@/store/redux/kjfrApi";
+import { useAdminStore } from "@/store/use-admin-store";
 
 export default function DashboardHeroPage() {
-  const hero = useDashboardDataStore((s) => s.hero);
-  const pushToast = useDashboardUiStore((s) => s.pushToast);
-  const [discardDialogOpen, setDiscardDialogOpen] = useState(false);
+  const { data: hero } = useGetAdminHeroQuery();
+  const [updateHero, { isLoading: saving }] = useUpdateAdminHeroMutation();
+  const pushToast = useAdminStore((s) => s.pushToast);
 
-  const {
-    register,
-    control,
-    setValue,
-    reset,
-    handleSubmit,
-    formState: { errors, isDirty, isSubmitting },
-  } = useForm<AdminHeroFormValues>({
-    resolver: zodResolver(adminHeroSchema),
-    mode: "onTouched",
-    defaultValues: {
-      headlineBn: hero.headlineBn,
-      headlineEn: hero.headlineEn,
-      subtitle: hero.subtitle,
-      description: hero.description,
-      imageUrl: hero.imageUrl,
-      imageAlt: hero.imageAlt,
-      founderName: hero.founderName,
-      founderTitle: hero.founderTitle,
-      founderOrganization: hero.founderOrganization,
-      primaryButtonText: hero.primaryButtonText,
-      primaryButtonUrl: hero.primaryButtonUrl,
-      secondaryButtonText: hero.secondaryButtonText,
-      secondaryButtonUrl: hero.secondaryButtonUrl,
-      isActive: hero.isActive,
-    },
-  });
+  const [headingBn, setHeadingBn] = useState("");
+  const [headingEn, setHeadingEn] = useState("");
+  const [subtitle, setSubtitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [imageUrl, setImageUrl] = useState("");
+  const [primaryButtonText, setPrimaryButtonText] = useState("");
+  const [primaryButtonUrl, setPrimaryButtonUrl] = useState("");
+  const [secondaryButtonText, setSecondaryButtonText] = useState("");
+  const [secondaryButtonUrl, setSecondaryButtonUrl] = useState("");
+  const [isActive, setIsActive] = useState(true);
+  const [isPublished, setIsPublished] = useState(true);
 
-  const liveValues = useWatch({ control });
+  useEffect(() => {
+    if (!hero) return;
+    setHeadingBn(hero.headingBn ?? "");
+    setHeadingEn(hero.headingEn ?? "");
+    setSubtitle(hero.subtitle ?? "");
+    setDescription(hero.description ?? "");
+    setImageUrl(hero.imageUrl ?? "");
+    setPrimaryButtonText(hero.primaryButtonText ?? "");
+    setPrimaryButtonUrl(hero.primaryButtonUrl ?? "");
+    setSecondaryButtonText(hero.secondaryButtonText ?? "");
+    setSecondaryButtonUrl(hero.secondaryButtonUrl ?? "");
+    setIsActive(hero.isActive);
+    setIsPublished(hero.isPublished);
+  }, [hero]);
 
-  const syncHeroToForm = (record: typeof hero) => {
-    reset({
-      headlineBn: record.headlineBn,
-      headlineEn: record.headlineEn,
-      subtitle: record.subtitle,
-      description: record.description,
-      imageUrl: record.imageUrl,
-      imageAlt: record.imageAlt,
-      founderName: record.founderName,
-      founderTitle: record.founderTitle,
-      founderOrganization: record.founderOrganization,
-      primaryButtonText: record.primaryButtonText,
-      primaryButtonUrl: record.primaryButtonUrl,
-      secondaryButtonText: record.secondaryButtonText,
-      secondaryButtonUrl: record.secondaryButtonUrl,
-      isActive: record.isActive,
-    });
-  };
-
-  const onSubmit = async (values: AdminHeroFormValues) => {
-    const saved = await adminHeroService.updateHero(values);
-    syncHeroToForm(saved);
-    pushToast({
-      title: "হিরো সেকশন আপডেট হয়েছে (Mock)",
-      description: "হিরো কনটেন্ট পরিবর্তনগুলো ফ্রন্টএন্ড প্রিভিউ ও ডেমো স্টেটে সংরক্ষিত হয়েছে।",
-      variant: "success",
-    });
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      await updateHero({
+        headingBn,
+        headingEn: headingEn || null,
+        subtitle: subtitle || null,
+        description: description || null,
+        imageUrl: imageUrl || null,
+        primaryButtonText: primaryButtonText || null,
+        primaryButtonUrl: primaryButtonUrl || null,
+        secondaryButtonText: secondaryButtonText || null,
+        secondaryButtonUrl: secondaryButtonUrl || null,
+        isActive,
+        isPublished,
+      }).unwrap();
+      pushToast({ title: "হিরো সেকশন আপডেট হয়েছে", variant: "success" });
+    } catch (err) {
+      pushToast({
+        title: "হিরো আপডেট ব্যর্থ হয়েছে",
+        description:
+          typeof err === "object" && err !== null && "message" in err
+            ? String((err as { message: string }).message)
+            : undefined,
+        variant: "error",
+      });
+    }
   };
 
   return (
-    <div className="space-y-6">
+    <div>
       <PageHeader
-        title="Hero Section Management"
-        description="হোমপেজের প্রধান হিরো শিরোনাম, প্রতিষ্ঠাতা পরিচিতি, ছবি এবং কল-টু-অ্যাকশন বাটন নিয়ন্ত্রণ করুন।"
-        badgeText="Single Hero Record"
-        actions={
-          <StatusBadge
-            status={liveValues.isActive ? "ACTIVE" : "INACTIVE"}
-            label={liveValues.isActive ? "হিরো সক্রিয়" : "নিষ্ক্রিয়"}
-          />
-        }
+        title="হিরো সেকশন ম্যানেজমেন্ট"
+        description="হোমপেজের প্রধান হিরো ব্যানার, শিরোনাম এবং বাটন এখান থেকে আপডেট করুন।"
       />
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          noValidate
-          className="space-y-5 rounded-xl border border-[#DCE5DF] bg-white p-5 shadow-2xs sm:p-6 xl:col-span-7"
-        >
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <FormField label="বাংলা শিরোনাম (Bengali Heading)" required error={errors.headlineBn?.message}>
-              <input type="text" {...register("headlineBn")} className={dashboardInputClass(Boolean(errors.headlineBn))} />
-            </FormField>
-            <FormField label="ইংরেজি শিরোনাম (English Heading)" required error={errors.headlineEn?.message}>
-              <input type="text" {...register("headlineEn")} className={dashboardInputClass(Boolean(errors.headlineEn))} />
-            </FormField>
+      <form
+        onSubmit={handleSubmit}
+        className="space-y-4 rounded-xl border border-[#DCE5DF] bg-white p-6"
+      >
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="mb-1.5 block text-xs font-bold text-[#35453C]">বাংলা শিরোনাম *</label>
+            <input
+              type="text"
+              required
+              value={headingBn}
+              onChange={(e) => setHeadingBn(e.target.value)}
+              className={inputClass}
+            />
           </div>
-
-          <FormField label="উপ-শিরোনাম (Subtitle)" required error={errors.subtitle?.message}>
-            <input type="text" {...register("subtitle")} className={dashboardInputClass(Boolean(errors.subtitle))} />
-          </FormField>
-
-          <FormField label="বিস্তারিত বিবরণ (Description)" required error={errors.description?.message}>
-            <textarea rows={3} {...register("description")} className={dashboardTextareaClass(Boolean(errors.description))} />
-          </FormField>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <FormField label="প্রতিষ্ঠাতার নাম">
-              <input type="text" {...register("founderName")} className={dashboardInputClass()} />
-            </FormField>
-            <FormField label="পদবি">
-              <input type="text" {...register("founderTitle")} className={dashboardInputClass()} />
-            </FormField>
-            <FormField label="প্রতিষ্ঠান সাবটাইটেল">
-              <input type="text" {...register("founderOrganization")} className={dashboardInputClass()} />
-            </FormField>
+          <div>
+            <label className="mb-1.5 block text-xs font-bold text-[#35453C]">ইংরেজি শিরোনাম</label>
+            <input
+              type="text"
+              value={headingEn}
+              onChange={(e) => setHeadingEn(e.target.value)}
+              className={inputClass}
+            />
           </div>
-
-          <ImageUploader
-            label="হিরো পোর্ট্রেট / ব্যাকগ্রাউন্ড ছবি"
-            value={liveValues.imageUrl ?? ""}
-            onChange={(val) => setValue("imageUrl", val, { shouldDirty: true, shouldValidate: true })}
-            error={errors.imageUrl?.message}
-          />
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <FormField label="Primary Button Text" required error={errors.primaryButtonText?.message}>
-              <input type="text" {...register("primaryButtonText")} className={dashboardInputClass()} />
-            </FormField>
-            <FormField label="Primary Button URL" required error={errors.primaryButtonUrl?.message}>
-              <input type="text" {...register("primaryButtonUrl")} className={dashboardInputClass()} />
-            </FormField>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <FormField label="Secondary Button Text (ঐচ্ছিক)">
-              <input type="text" {...register("secondaryButtonText")} className={dashboardInputClass()} />
-            </FormField>
-            <FormField label="Secondary Button URL (ঐচ্ছিক)">
-              <input type="text" {...register("secondaryButtonUrl")} className={dashboardInputClass()} />
-            </FormField>
-          </div>
-
-          <label className="flex items-center gap-2.5 rounded-lg border border-[#DCE5DF] bg-[#F8FAF8] px-4 py-3 text-sm font-semibold text-[#202923] cursor-pointer">
-            <input type="checkbox" {...register("isActive")} className="h-4 w-4 accent-[#078747]" />
-            <span>হিরো সেকশন পাবলিক হোমপেজে সক্রিয় রাখুন</span>
-          </label>
-
-          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#DCE5DF] pt-4">
-            <Button
-              type="button"
-              variant="ghost"
-              size="md"
-              onClick={() => (isDirty ? setDiscardDialogOpen(true) : reset())}
-            >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              <span>Cancel</span>
-            </Button>
-            <Button type="submit" variant="primary" size="md" disabled={isSubmitting}>
-              {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Save className="h-4 w-4" aria-hidden="true" />}
-              <span>Save Changes</span>
-            </Button>
-          </div>
-        </form>
-
-        <div className="xl:col-span-5">
-          <HeroPreviewCard values={liveValues} isDirty={isDirty} />
         </div>
-      </div>
 
-      <ConfirmDialog
-        open={discardDialogOpen}
-        onOpenChange={setDiscardDialogOpen}
-        title="অসংরক্ষিত পরিবর্তন বাতিল করবেন?"
-        description="আপনি ফর্মে কিছু পরিবর্তন করেছেন যা এখনো সংরক্ষণ করা হয়নি। বাতিল করলে পরিবর্তনগুলো হারিয়ে যাবে।"
-        confirmLabel="হ্যাঁ, পরিবর্তন বাতিল করুন"
-        cancelLabel="সম্পাদনা চালিয়ে যান"
-        variant="danger"
-        onConfirm={() => {
-          syncHeroToForm(hero);
-          pushToast({ title: "অসংরক্ষিত পরিবর্তন বাতিল করা হয়েছে", variant: "info" });
-        }}
-      />
+        <div>
+          <label className="mb-1.5 block text-xs font-bold text-[#35453C]">উপ-শিরোনাম</label>
+          <input
+            type="text"
+            value={subtitle}
+            onChange={(e) => setSubtitle(e.target.value)}
+            className={inputClass}
+          />
+        </div>
+
+        <div>
+          <label className="mb-1.5 block text-xs font-bold text-[#35453C]">বিবরণ</label>
+          <textarea
+            rows={4}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            className={textareaClass}
+          />
+        </div>
+
+        <ImageUploadField label="হিরো ব্যানার ছবি" value={imageUrl} onChange={setImageUrl} folder="hero" />
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="mb-1.5 block text-xs font-bold text-[#35453C]">প্রাথমিক বাটন টেক্সট</label>
+            <input
+              type="text"
+              value={primaryButtonText}
+              onChange={(e) => setPrimaryButtonText(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className="mb-1.5 block text-xs font-bold text-[#35453C]">প্রাথমিক বাটন URL</label>
+            <input
+              type="text"
+              value={primaryButtonUrl}
+              onChange={(e) => setPrimaryButtonUrl(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className="mb-1.5 block text-xs font-bold text-[#35453C]">সেকেন্ডারি বাটন টেক্সট</label>
+            <input
+              type="text"
+              value={secondaryButtonText}
+              onChange={(e) => setSecondaryButtonText(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className="mb-1.5 block text-xs font-bold text-[#35453C]">সেকেন্ডারি বাটন URL</label>
+            <input
+              type="text"
+              value={secondaryButtonUrl}
+              onChange={(e) => setSecondaryButtonUrl(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-6 pt-2">
+          <label className="flex items-center gap-2 text-xs font-bold text-[#35453C]">
+            <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} />
+            সক্রিয় (Active)
+          </label>
+          <label className="flex items-center gap-2 text-xs font-bold text-[#35453C]">
+            <input
+              type="checkbox"
+              checked={isPublished}
+              onChange={(e) => setIsPublished(e.target.checked)}
+            />
+            প্রকাশিত (Published)
+          </label>
+        </div>
+
+        <div className="pt-2">
+          <button
+            type="submit"
+            disabled={saving}
+            className="inline-flex items-center gap-2 rounded-lg bg-[#078747] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#066e3a] disabled:opacity-60 cursor-pointer"
+          >
+            {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
+            <span>{saving ? "সংরক্ষণ হচ্ছে..." : "পরিবর্তন সংরক্ষণ করুন"}</span>
+          </button>
+        </div>
+      </form>
     </div>
   );
 }

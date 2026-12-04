@@ -1,253 +1,324 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Activity, CalendarClock, CheckCircle2, Clock, Plus } from "lucide-react";
-import type { AdminActivityFormValues } from "@/app/dashboard/_validations/dashboard";
-import { adminActivityService } from "@/app/dashboard/_services";
-import { useDashboardDataStore, useDashboardUiStore } from "@/app/dashboard/_stores";
-import type { AdminActivity } from "@/app/dashboard/_types";
-import { formatBengaliDate, toBengaliDigits } from "@/lib/utils/format";
+import { useState } from "react";
+import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import {
-  ConfirmDialog,
-  FilterDropdown,
+  ImageUploadField,
+  Modal,
   PageHeader,
-  Pagination,
-  RowActions,
-  SearchInput,
-  StatisticsCard,
   StatusBadge,
-} from "@/app/dashboard/_components/shared";
-import { DataTable, type DataTableColumn } from "@/app/dashboard/_components/tables/DataTable";
+  inputClass,
+  textareaClass,
+} from "@/components/dashboard/AdminUi";
+import type { ActivityStatus, AdminActivity } from "@/lib/api/admin";
 import {
-  ActivityFormDrawer,
-  ActivityPreviewDrawer,
-} from "@/app/dashboard/_components/features/activities/ActivityDrawers";
-import { SafeImage } from "@/components/ui/SafeImage";
-import { Button } from "@/components/ui/Button";
-
-const PAGE_SIZE = 5;
+  useCreateAdminActivityMutation,
+  useDeleteAdminActivityMutation,
+  useGetAdminActivitiesQuery,
+  useUpdateAdminActivityMutation,
+} from "@/store/redux/kjfrApi";
+import { useAdminStore } from "@/store/use-admin-store";
 
 export default function DashboardActivitiesPage() {
-  const activities = useDashboardDataStore((s) => s.activities);
-  const pushToast = useDashboardUiStore((s) => s.pushToast);
+  const { data: activities = [] } = useGetAdminActivitiesQuery();
+  const [createActivity, { isLoading: creating }] = useCreateAdminActivityMutation();
+  const [updateActivity, { isLoading: updating }] = useUpdateAdminActivityMutation();
+  const [deleteActivity] = useDeleteAdminActivityMutation();
+  const pushToast = useAdminStore((s) => s.pushToast);
 
-  const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
-  const [page, setPage] = useState(1);
+  const [open, setOpen] = useState(false);
+  const [editing, setEditing] = useState<AdminActivity | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  const saving = creating || updating;
 
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [editingActivity, setEditingActivity] = useState<AdminActivity | null>(null);
-  const [previewActivity, setPreviewActivity] = useState<AdminActivity | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<AdminActivity | null>(null);
+  const [title, setTitle] = useState("");
+  const [shortDescription, setShortDescription] = useState("");
+  const [description, setDescription] = useState("");
+  const [coverImageUrl, setCoverImageUrl] = useState("");
+  const [location, setLocation] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [status, setStatus] = useState<ActivityStatus>("ONGOING");
+  const [isPublished, setIsPublished] = useState(true);
+  const [displayOrder, setDisplayOrder] = useState(1);
 
-  const handleSubmitActivity = async (values: AdminActivityFormValues) => {
-    await adminActivityService.saveActivity(values, editingActivity?.id);
-    setDrawerOpen(false);
-    pushToast({
-      title: editingActivity ? "কার্যক্রম হালনাগাদ হয়েছে" : "নতুন কার্যক্রম যুক্ত হয়েছে",
-      variant: "success",
-    });
+  const openCreate = () => {
+    setFormError(null);
+    setEditing(null);
+    setTitle("");
+    setShortDescription("");
+    setDescription("");
+    setCoverImageUrl("");
+    setLocation("");
+    setStartDate("");
+    setEndDate("");
+    setStatus("ONGOING");
+    setIsPublished(true);
+    setDisplayOrder(activities.length + 1);
+    setOpen(true);
   };
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return activities
-      .filter((item) => {
-        if (statusFilter !== "all" && item.activityStatus !== statusFilter) return false;
-        if (!q) return true;
-        return (
-          item.titleBn.toLowerCase().includes(q) ||
-          (item.location ?? "").toLowerCase().includes(q)
-        );
-      })
-      .sort((a, b) => a.displayOrder - b.displayOrder);
-  }, [activities, search, statusFilter]);
+  const openEdit = (item: AdminActivity) => {
+    setFormError(null);
+    setEditing(item);
+    setTitle(item.title);
+    setShortDescription(item.shortDescription ?? "");
+    setDescription(item.description);
+    setCoverImageUrl(item.coverImageUrl ?? "");
+    setLocation(item.location ?? "");
+    setStartDate(item.startDate ? item.startDate.slice(0, 10) : "");
+    setEndDate(item.endDate ? item.endDate.slice(0, 10) : "");
+    setStatus(item.status);
+    setIsPublished(item.isPublished);
+    setDisplayOrder(item.displayOrder);
+    setOpen(true);
+  };
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const safePage = Math.min(page, totalPages);
-  const paginated = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormError(null);
+    try {
+      const payload = {
+        title: title.trim(),
+        shortDescription: shortDescription.trim() || null,
+        description: description.trim(),
+        coverImageUrl: coverImageUrl.trim() || null,
+        location: location.trim() || null,
+        startDate: startDate ? new Date(startDate).toISOString() : null,
+        endDate: endDate ? new Date(endDate).toISOString() : null,
+        status,
+        isPublished,
+        displayOrder: Math.max(0, Number(displayOrder) || 0),
+      };
+      if (editing) {
+        await updateActivity({ id: editing.id, body: payload }).unwrap();
+        pushToast({ title: "কার্যক্রম আপডেট হয়েছে", variant: "success" });
+      } else {
+        await createActivity(payload).unwrap();
+        pushToast({ title: "নতুন কার্যক্রম যুক্ত হয়েছে", variant: "success" });
+      }
+      setOpen(false);
+    } catch (err) {
+      const msg =
+        typeof err === "object" && err !== null && "message" in err
+          ? String((err as { message: string }).message)
+          : "সংরক্ষণ ব্যর্থ হয়েছে";
+      setFormError(msg);
+      pushToast({
+        title: "সংরক্ষণ ব্যর্থ হয়েছে",
+        description: msg,
+        variant: "error",
+      });
+    }
+  };
 
-  const columns: DataTableColumn<AdminActivity>[] = [
-    {
-      key: "coverImageUrl",
-      header: "Cover Image",
-      render: (row) => (
-        <div className="relative h-11 w-16 overflow-hidden rounded-md border border-[#DCE5DF]">
-          <SafeImage src={row.coverImageUrl} alt={row.titleBn} fill sizes="64px" className="object-cover" />
-        </div>
-      ),
-    },
-    {
-      key: "titleBn",
-      header: "Activity Title",
-      render: (row) => (
-        <div className="max-w-[260px]">
-          <p className="line-clamp-1 font-bold text-[#202923]">{row.titleBn}</p>
-          {row.location ? <p className="text-xs text-[#68746C]">{row.location}</p> : null}
-        </div>
-      ),
-    },
-    {
-      key: "startDate",
-      header: "Start Date",
-      render: (row) => (
-        <span className="text-xs text-[#202923]">
-          {formatBengaliDate(row.startDate) ?? row.startDate}
-        </span>
-      ),
-    },
-    {
-      key: "endDate",
-      header: "End Date",
-      render: (row) => (
-        <span className="text-xs text-[#68746C]">
-          {row.endDate ? formatBengaliDate(row.endDate) ?? row.endDate : "চলমান"}
-        </span>
-      ),
-    },
-    {
-      key: "activityStatus",
-      header: "Activity Status",
-      render: (row) => <StatusBadge status={row.activityStatus} />,
-    },
-    {
-      key: "isPublished",
-      header: "Publication",
-      render: (row) => (
-        <StatusBadge
-          status={row.isPublished ? "PUBLISHED" : "DRAFT"}
-          label={row.isPublished ? "Published" : "Draft"}
-        />
-      ),
-    },
-    {
-      key: "actions",
-      header: "Actions",
-      align: "right",
-      render: (row) => (
-        <RowActions
-          itemLabel={row.titleBn}
-          onPreview={() => setPreviewActivity(row)}
-          onEdit={() => {
-            setEditingActivity(row);
-            setDrawerOpen(true);
-          }}
-          onDelete={() => setDeleteTarget(row)}
-        />
-      ),
-    },
-  ];
+  const handleDelete = async (id: string) => {
+    if (!confirm("এই কার্যক্রমটি মুছে ফেলতে চান?")) return;
+    try {
+      await deleteActivity(id).unwrap();
+      pushToast({ title: "কার্যক্রম মুছে ফেলা হয়েছে", variant: "info" });
+    } catch (err) {
+      pushToast({
+        title: "মুছে ফেলা ব্যর্থ হয়েছে",
+        description:
+          typeof err === "object" && err !== null && "message" in err
+            ? String((err as { message: string }).message)
+            : undefined,
+        variant: "error",
+      });
+    }
+  };
 
   return (
-    <div className="space-y-6">
+    <div>
       <PageHeader
-        title="Activities Management"
-        description="ফাউন্ডেশনের চলমান, আসন্ন, সম্পন্ন ও আর্কাইভকৃত সকল মানবিক কর্মসূচি পরিচালনা করুন।"
-        actions={
-          <Button
+        title="কার্যক্রম ম্যানেজমেন্ট"
+        description="ফাউন্ডেশনের চলমান, আসন্ন ও সম্পন্ন কার্যক্রম পরিচালনা করুন।"
+        action={
+          <button
             type="button"
-            variant="primary"
-            size="md"
-            onClick={() => {
-              setEditingActivity(null);
-              setDrawerOpen(true);
-            }}
+            onClick={openCreate}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#078747] px-4 py-2 text-xs font-bold text-white hover:bg-[#066e3a] cursor-pointer"
           >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Add Activity</span>
-          </Button>
+            <Plus className="h-4 w-4" />
+            <span>নতুন কার্যক্রম</span>
+          </button>
         }
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatisticsCard label="Total Activities" value={toBengaliDigits(activities.length)} icon={Activity} tone="neutral" />
-        <StatisticsCard
-          label="Ongoing"
-          value={toBengaliDigits(activities.filter((a) => a.activityStatus === "ONGOING").length)}
-          icon={Clock}
-          tone="green"
-        />
-        <StatisticsCard
-          label="Upcoming"
-          value={toBengaliDigits(activities.filter((a) => a.activityStatus === "UPCOMING").length)}
-          icon={CalendarClock}
-          tone="amber"
-        />
-        <StatisticsCard
-          label="Completed"
-          value={toBengaliDigits(activities.filter((a) => a.activityStatus === "COMPLETED").length)}
-          icon={CheckCircle2}
-          tone="green"
-        />
+      <div className="grid gap-4 md:grid-cols-2">
+        {activities.map((a) => (
+          <div key={a.id} className="rounded-xl border border-[#DCE5DF] bg-white p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-base font-extrabold text-[#202923]">{a.title}</h3>
+                <p className="text-xs text-[#68746C]">{a.location || "রৌমারী, কুড়িগ্রাম"}</p>
+              </div>
+              <div className="flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => openEdit(a)}
+                  className="rounded-lg border border-[#DCE5DF] p-1.5 text-[#35453C] hover:text-[#078747] cursor-pointer"
+                >
+                  <Pencil className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleDelete(a.id)}
+                  className="rounded-lg border border-rose-200 p-1.5 text-rose-600 hover:bg-rose-50 cursor-pointer"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            <p className="mt-2 line-clamp-2 text-xs text-[#68746C]">
+              {a.shortDescription || a.description}
+            </p>
+
+            <div className="mt-3 flex flex-wrap gap-2">
+              <StatusBadge label={a.status} variant="info" />
+              <StatusBadge
+                label={a.isPublished ? "Published" : "Draft"}
+                variant={a.isPublished ? "success" : "neutral"}
+              />
+            </div>
+          </div>
+        ))}
       </div>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <SearchInput
-          value={search}
-          onChange={(val) => {
-            setSearch(val);
-            setPage(1);
-          }}
-          placeholder="কার্যক্রমের শিরোনাম বা স্থান খুঁজুন..."
-          className="w-full sm:max-w-xs"
-        />
-        <FilterDropdown
-          value={statusFilter}
-          onValueChange={(val) => {
-            setStatusFilter(val);
-            setPage(1);
-          }}
-          className="w-48"
-          options={[
-            { label: "সব কার্যক্রম", value: "all" },
-            { label: "ONGOING", value: "ONGOING" },
-            { label: "UPCOMING", value: "UPCOMING" },
-            { label: "COMPLETED", value: "COMPLETED" },
-            { label: "ARCHIVED", value: "ARCHIVED" },
-          ]}
-        />
-      </div>
+      <Modal
+        open={open}
+        title={editing ? "কার্যক্রম সম্পাদনা" : "নতুন কার্যক্রম"}
+        onClose={() => setOpen(false)}
+      >
+        <form onSubmit={handleSave} className="space-y-4">
+          {formError ? (
+            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
+              {formError}
+            </div>
+          ) : null}
+          <div>
+            <label className="mb-1 block text-xs font-bold">শিরোনাম *</label>
+            <input
+              type="text"
+              required
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className={inputClass}
+            />
+          </div>
 
-      <DataTable
-        data={paginated}
-        columns={columns}
-        keyExtractor={(row) => row.id}
-        footer={
-          <Pagination
-            currentPage={safePage}
-            totalPages={totalPages}
-            totalItems={filtered.length}
-            onPageChange={setPage}
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-xs font-bold">অবস্থা *</label>
+              <select
+                value={status}
+                onChange={(e) => setStatus(e.target.value as ActivityStatus)}
+                className={inputClass}
+              >
+                <option value="ONGOING">ONGOING</option>
+                <option value="UPCOMING">UPCOMING</option>
+                <option value="COMPLETED">COMPLETED</option>
+                <option value="ARCHIVED">ARCHIVED</option>
+              </select>
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-bold">স্থান</label>
+              <input
+                type="text"
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-bold">শুরুর তারিখ</label>
+              <input
+                type="date"
+                value={startDate}
+                onChange={(e) => setStartDate(e.target.value)}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-bold">সমাপ্তির তারিখ</label>
+              <input
+                type="date"
+                value={endDate}
+                onChange={(e) => setEndDate(e.target.value)}
+                className={inputClass}
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-bold">সংক্ষিপ্ত বিবরণ</label>
+            <input
+              type="text"
+              value={shortDescription}
+              onChange={(e) => setShortDescription(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-bold">বিস্তারিত বিবরণ *</label>
+            <textarea
+              required
+              rows={4}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              className={textareaClass}
+            />
+          </div>
+
+          <ImageUploadField
+            label="কভার ছবি"
+            value={coverImageUrl}
+            onChange={setCoverImageUrl}
+            folder="activities"
           />
-        }
-      />
 
-      <ActivityFormDrawer
-        open={drawerOpen}
-        onOpenChange={setDrawerOpen}
-        editingActivity={editingActivity}
-        nextOrder={activities.length + 1}
-        onSubmitActivity={handleSubmitActivity}
-      />
+          <div className="flex items-center gap-6">
+            <div className="w-32">
+              <label className="mb-1 block text-xs font-bold">Order</label>
+              <input
+                type="number"
+                value={displayOrder}
+                onChange={(e) => setDisplayOrder(Number(e.target.value))}
+                className={inputClass}
+              />
+            </div>
+            <label className="mt-4 flex items-center gap-2 text-xs font-bold">
+              <input
+                type="checkbox"
+                checked={isPublished}
+                onChange={(e) => setIsPublished(e.target.checked)}
+              />
+              Published
+            </label>
+          </div>
 
-      <ActivityPreviewDrawer activity={previewActivity} onClose={() => setPreviewActivity(null)} />
-
-      <ConfirmDialog
-        open={Boolean(deleteTarget)}
-        onOpenChange={(open) => {
-          if (!open) setDeleteTarget(null);
-        }}
-        title="কার্যক্রম মুছে ফেলবেন?"
-        description={`"${deleteTarget?.titleBn ?? ""}" তালিকা থেকে মুছে ফেলা হবে।`}
-        confirmLabel="হ্যাঁ, মুছে ফেলুন"
-        variant="danger"
-        onConfirm={async () => {
-          if (!deleteTarget) return;
-          await adminActivityService.removeActivity(deleteTarget.id);
-          pushToast({ title: "কার্যক্রম মুছে ফেলা হয়েছে", variant: "info" });
-          setDeleteTarget(null);
-        }}
-      />
+          <div className="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="rounded-lg border border-[#DCE5DF] px-4 py-2 text-xs font-bold cursor-pointer"
+            >
+              বাতিল
+            </button>
+            <button
+              type="submit"
+              disabled={saving}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#078747] px-4 py-2 text-xs font-bold text-white hover:bg-[#066e3a] cursor-pointer"
+            >
+              {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+              <span>সংরক্ষণ করুন</span>
+            </button>
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 }

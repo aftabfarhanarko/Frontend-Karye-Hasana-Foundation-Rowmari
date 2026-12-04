@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { AdminShell } from "@/app/dashboard/_components/layout/AdminShell";
+import { AdminShell } from "@/components/dashboard/AdminShell";
 
 export const metadata: Metadata = {
   title: {

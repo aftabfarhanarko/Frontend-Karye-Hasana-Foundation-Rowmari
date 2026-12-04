@@ -1,344 +1,365 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { CheckCircle2, HeartHandshake, Plus, Sparkles, Wallet } from "lucide-react";
-import type { AdminDonationFundFormValues } from "@/app/dashboard/_validations/dashboard";
-import { adminDonationFundService } from "@/app/dashboard/_services";
-import { useDashboardDataStore, useDashboardUiStore } from "@/app/dashboard/_stores";
-import type { AdminDonationFund } from "@/app/dashboard/_types";
-import { formatBdt, toBengaliDigits } from "@/lib/utils/format";
+import { useState } from "react";
+import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import {
-  ConfirmDialog,
-  FilterDropdown,
+  ImageUploadField,
+  Modal,
   PageHeader,
-  Pagination,
-  RowActions,
-  SearchInput,
-  StatisticsCard,
   StatusBadge,
-} from "@/app/dashboard/_components/shared";
-import { DataTable, type DataTableColumn } from "@/app/dashboard/_components/tables/DataTable";
-import { FeaturedFundsPanel } from "@/app/dashboard/_components/features/donation-funds/FeaturedFundsPanel";
-import { DonationFundFormDrawer } from "@/app/dashboard/_components/features/donation-funds/DonationFundFormDrawer";
-import { SafeImage } from "@/components/ui/SafeImage";
-import { Button } from "@/components/ui/Button";
-
-const PAGE_SIZE = 5;
+  inputClass,
+  textareaClass,
+} from "@/components/dashboard/AdminUi";
+import type { AdminDonationFund } from "@/lib/api/admin";
+import {
+  useCreateAdminFundMutation,
+  useDeleteAdminFundMutation,
+  useGetAdminFundsQuery,
+  useUpdateAdminFundMutation,
+} from "@/store/redux/kjfrApi";
+import { useAdminStore } from "@/store/use-admin-store";
+import { formatBdt, normalizeDigits } from "@/lib/utils/format";
 
 export default function DashboardDonationFundsPage() {
-  const funds = useDashboardDataStore((s) => s.funds);
-  const upsertFund = useDashboardDataStore((s) => s.upsertFund);
-  const moveFeaturedFund = useDashboardDataStore((s) => s.moveFeaturedFund);
-  const pushToast = useDashboardUiStore((s) => s.pushToast);
+  const { data: funds = [] } = useGetAdminFundsQuery();
+  const [createFund, { isLoading: creating }] = useCreateAdminFundMutation();
+  const [updateFund, { isLoading: updating }] = useUpdateAdminFundMutation();
+  const [deleteFund] = useDeleteAdminFundMutation();
+  const pushToast = useAdminStore((s) => s.pushToast);
 
-  const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
-  const [sortKey, setSortKey] = useState("displayOrder");
-  const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
-  const [page, setPage] = useState(1);
+  const [open, setOpen] = useState(false);
+  const [editing, setEditing] = useState<AdminDonationFund | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  const saving = creating || updating;
 
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [editingFund, setEditingFund] = useState<AdminDonationFund | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<AdminDonationFund | null>(null);
+  const [title, setTitle] = useState("");
+  const [titleEn, setTitleEn] = useState("");
+  const [slug, setSlug] = useState("");
+  const [shortDescription, setShortDescription] = useState("");
+  const [descriptionBn, setDescriptionBn] = useState("");
+  const [imageUrl, setImageUrl] = useState("");
+  const [targetAmount, setTargetAmount] = useState("");
+  const [displayOrder, setDisplayOrder] = useState(1);
+  const [isActive, setIsActive] = useState(true);
+  const [isPublished, setIsPublished] = useState(true);
+  const [isDonationEnabled, setIsDonationEnabled] = useState(true);
+  const [isFeatured, setIsFeatured] = useState(false);
 
-  const featuredFunds = useMemo(
-    () => funds.filter((f) => f.isFeatured).sort((a, b) => a.displayOrder - b.displayOrder),
-    [funds],
-  );
+  const openCreate = () => {
+    setFormError(null);
+    setEditing(null);
+    setTitle("");
+    setTitleEn("");
+    setSlug("");
+    setShortDescription("");
+    setDescriptionBn("");
+    setImageUrl("");
+    setTargetAmount("");
+    setDisplayOrder(funds.length + 1);
+    setIsActive(true);
+    setIsPublished(true);
+    setIsDonationEnabled(true);
+    setIsFeatured(false);
+    setOpen(true);
+  };
 
-  const handleSubmitFund = async (values: AdminDonationFundFormValues) => {
-    const isPromoting = values.isFeatured && !(editingFund && editingFund.isFeatured);
-    if (isPromoting && featuredFunds.length >= 4) {
-      pushToast({
-        title: "ফিচার্ড ফান্ড সীমা পূর্ণ (সর্বোচ্চ ৪টি)",
-        description: "হোমপেজে সর্বোচ্চ ৪টি তহবিল ফিচার্ড করা যাবে।",
-        variant: "error",
-      });
-      return;
+  const openEdit = (item: AdminDonationFund) => {
+    setFormError(null);
+    setEditing(item);
+    setTitle(item.title);
+    setTitleEn(item.titleEn ?? "");
+    setSlug(item.slug);
+    setShortDescription(item.shortDescription ?? "");
+    setDescriptionBn(item.descriptionBn);
+    setImageUrl(item.imageUrl ?? "");
+    setTargetAmount(item.targetAmount ? String(item.targetAmount) : "");
+    setDisplayOrder(item.displayOrder);
+    setIsActive(item.isActive);
+    setIsPublished(item.isPublished);
+    setIsDonationEnabled(item.isDonationEnabled);
+    setIsFeatured(item.isFeatured);
+    setOpen(true);
+  };
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormError(null);
+
+    const cleanSlug = slug
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9-]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+
+    let parsedTarget: string | null = null;
+    if (targetAmount.trim()) {
+      const num = Number(normalizeDigits(targetAmount).replace(/,/g, "").trim());
+      if (!Number.isFinite(num) || num < 0) {
+        setFormError("লক্ষ্যমাত্রা অবশ্যই একটি বৈধ ধনাত্মক সংখ্যা হতে হবে।");
+        return;
+      }
+      parsedTarget = num.toFixed(2);
     }
 
-    await adminDonationFundService.saveFund(values, editingFund?.id);
-    setDrawerOpen(false);
-    pushToast({
-      title: editingFund ? "তহবিল হালনাগাদ হয়েছে" : "নতুন তহবিল যুক্ত হয়েছে",
-      description: values.nameBn,
-      variant: "success",
-    });
-  };
-
-  const handleToggleFeatured = (fund: AdminDonationFund) => {
-    if (!fund.isFeatured && featuredFunds.length >= 4) {
+    try {
+      const payload = {
+        title: title.trim(),
+        titleEn: titleEn.trim() || null,
+        ...(cleanSlug ? { slug: cleanSlug } : {}),
+        shortDescription: shortDescription.trim() || null,
+        descriptionBn: descriptionBn.trim(),
+        imageUrl: imageUrl.trim() || null,
+        targetAmount: parsedTarget,
+        displayOrder: Math.max(0, Number(displayOrder) || 0),
+        isActive,
+        isPublished,
+        isDonationEnabled,
+        isFeatured,
+      };
+      if (editing) {
+        await updateFund({ id: editing.id, body: payload }).unwrap();
+        pushToast({ title: "তহবিল আপডেট হয়েছে", variant: "success" });
+      } else {
+        await createFund(payload).unwrap();
+        pushToast({ title: "নতুন তহবিল তৈরি হয়েছে", variant: "success" });
+      }
+      setOpen(false);
+    } catch (err) {
+      const msg =
+        typeof err === "object" && err !== null && "message" in err
+          ? String((err as { message: string }).message)
+          : "সংরক্ষণ ব্যর্থ হয়েছে";
+      setFormError(msg);
       pushToast({
-        title: "হোমপেজ ফিচার্ড সীমা পূর্ণ (৪/৪)",
-        description: "হোমপেজে ৪টির বেশি তহবিল ফিচার্ড করা যাবে না।",
+        title: "সংরক্ষণ ব্যর্থ হয়েছে",
+        description: msg,
         variant: "error",
       });
-      return;
     }
-    upsertFund({ ...fund, isFeatured: !fund.isFeatured, updatedAt: new Date().toISOString() });
-    pushToast({
-      title: !fund.isFeatured ? "হোমপেজে ফিচার্ড করা হয়েছে" : "ফিচার্ড তালিকা থেকে সরানো হয়েছে",
-      variant: "info",
-    });
   };
 
-  const handleTogglePublished = (fund: AdminDonationFund) => {
-    upsertFund({ ...fund, isPublished: !fund.isPublished, updatedAt: new Date().toISOString() });
-    pushToast({
-      title: !fund.isPublished ? "তহবিল প্রকাশিত হয়েছে" : "খসড়া (Draft) করা হয়েছে",
-      variant: "info",
-    });
-  };
-
-  const filteredFunds = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return funds
-      .filter((f) => {
-        if (statusFilter === "active" && !f.isActive) return false;
-        if (statusFilter === "featured" && !f.isFeatured) return false;
-        if (statusFilter === "draft" && f.isPublished) return false;
-        if (!q) return true;
-        return (
-          f.nameBn.toLowerCase().includes(q) ||
-          (f.nameEn ?? "").toLowerCase().includes(q) ||
-          f.slug.toLowerCase().includes(q)
-        );
-      })
-      .sort((a, b) => {
-        const mult = sortDir === "asc" ? 1 : -1;
-        if (sortKey === "nameBn") return a.nameBn.localeCompare(b.nameBn) * mult;
-        if (sortKey === "donationTarget") {
-          return ((a.donationTarget ?? 0) - (b.donationTarget ?? 0)) * mult;
-        }
-        return (a.displayOrder - b.displayOrder) * mult;
+  const handleDelete = async (id: string) => {
+    if (!confirm("আপনি কি নিশ্চিতভাবে এই তহবিলটি মুছে ফেলতে চান?")) return;
+    try {
+      await deleteFund(id).unwrap();
+      pushToast({ title: "তহবিল মুছে ফেলা হয়েছে", variant: "info" });
+    } catch (err) {
+      pushToast({
+        title: "মুছে ফেলা ব্যর্থ হয়েছে",
+        description:
+          typeof err === "object" && err !== null && "message" in err
+            ? String((err as { message: string }).message)
+            : undefined,
+        variant: "error",
       });
-  }, [funds, search, statusFilter, sortKey, sortDir]);
-
-  const totalPages = Math.max(1, Math.ceil(filteredFunds.length / PAGE_SIZE));
-  const safePage = Math.min(page, totalPages);
-  const paginatedFunds = filteredFunds.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
-
-  const columns: DataTableColumn<AdminDonationFund>[] = [
-    {
-      key: "coverImageUrl",
-      header: "Fund Image",
-      render: (row) => (
-        <div className="relative h-11 w-16 overflow-hidden rounded-md border border-[#DCE5DF] bg-[#F8FAF8]">
-          <SafeImage src={row.coverImageUrl} alt={row.nameBn} fill sizes="64px" className="object-cover" />
-        </div>
-      ),
-    },
-    {
-      key: "nameBn",
-      header: "Fund Name",
-      sortable: true,
-      render: (row) => (
-        <div className="max-w-[230px]">
-          <p className="font-bold text-[#202923]">{row.nameBn}</p>
-          {row.nameEn ? <p className="text-xs text-[#68746C]">{row.nameEn}</p> : null}
-        </div>
-      ),
-    },
-    {
-      key: "slug",
-      header: "Slug",
-      render: (row) => (
-        <span className="rounded bg-[#F8FAF8] px-2 py-0.5 font-mono text-xs text-[#68746C]">
-          {row.slug}
-        </span>
-      ),
-    },
-    {
-      key: "donationTarget",
-      header: "Donation Target",
-      sortable: true,
-      align: "right",
-      render: (row) => (
-        <div className="text-right tabular-nums">
-          <p className="font-bold text-[#202923]">
-            {row.donationTarget ? formatBdt(row.donationTarget) : "উন্মুক্ত"}
-          </p>
-          <p className="text-[11px] text-[#078747]">সংগৃহীত: {formatBdt(row.raisedAmount)}</p>
-        </div>
-      ),
-    },
-    {
-      key: "isFeatured",
-      header: "Featured",
-      render: (row) => (
-        <button type="button" onClick={() => handleToggleFeatured(row)} className="cursor-pointer">
-          <StatusBadge
-            status={row.isFeatured ? "FEATURED" : "INACTIVE"}
-            label={row.isFeatured ? "Featured (Home)" : "Standard"}
-          />
-        </button>
-      ),
-    },
-    {
-      key: "isDonationEnabled",
-      header: "Donation",
-      render: (row) => (
-        <StatusBadge
-          status={row.isDonationEnabled ? "ACTIVE" : "INACTIVE"}
-          label={row.isDonationEnabled ? "Enabled" : "Disabled"}
-        />
-      ),
-    },
-    {
-      key: "isPublished",
-      header: "Publication",
-      render: (row) => (
-        <button type="button" onClick={() => handleTogglePublished(row)} className="cursor-pointer">
-          <StatusBadge
-            status={row.isPublished ? "PUBLISHED" : "DRAFT"}
-            label={row.isPublished ? "Published" : "Draft"}
-          />
-        </button>
-      ),
-    },
-    {
-      key: "displayOrder",
-      header: "Order",
-      sortable: true,
-      align: "center",
-      render: (row) => <span className="font-mono text-xs font-bold">#{toBengaliDigits(row.displayOrder)}</span>,
-    },
-    {
-      key: "actions",
-      header: "Actions",
-      align: "right",
-      render: (row) => (
-        <RowActions
-          itemLabel={row.nameBn}
-          onEdit={() => {
-            setEditingFund(row);
-            setDrawerOpen(true);
-          }}
-          onDelete={() => setDeleteTarget(row)}
-        />
-      ),
-    },
-  ];
+    }
+  };
 
   return (
-    <div className="space-y-6">
+    <div>
       <PageHeader
-        title="Donation Funds"
-        description="Manage the foundation's donation campaigns and fundraising categories."
-        actions={
-          <Button
+        title="অনুদান তহবিলসমূহ"
+        description="সকল অনুদান তহবিল ও ক্যাম্পেইন তৈরি, সম্পাদনা এবং পরিচালনা করুন।"
+        action={
+          <button
             type="button"
-            variant="primary"
-            size="md"
-            onClick={() => {
-              setEditingFund(null);
-              setDrawerOpen(true);
-            }}
+            onClick={openCreate}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#078747] px-4 py-2 text-xs font-bold text-white hover:bg-[#066e3a] cursor-pointer"
           >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Add New Fund</span>
-          </Button>
+            <Plus className="h-4 w-4" />
+            <span>নতুন তহবিল</span>
+          </button>
         }
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatisticsCard label="Total Funds" value={toBengaliDigits(funds.length)} icon={Wallet} tone="green" />
-        <StatisticsCard
-          label="Active Funds"
-          value={toBengaliDigits(funds.filter((f) => f.isActive).length)}
-          icon={CheckCircle2}
-          tone="green"
-        />
-        <StatisticsCard
-          label="Featured Funds"
-          value={`${toBengaliDigits(featuredFunds.length)} / ৪`}
-          sublabel="হোমপেজে সর্বোচ্চ ৪টি স্লট"
-          icon={Sparkles}
-          tone="amber"
-        />
-        <StatisticsCard
-          label="Donation Enabled Funds"
-          value={toBengaliDigits(funds.filter((f) => f.isDonationEnabled).length)}
-          icon={HeartHandshake}
-          tone="green"
-        />
+      <div className="grid gap-4 md:grid-cols-2">
+        {funds.map((f) => (
+          <div key={f.id} className="rounded-xl border border-[#DCE5DF] bg-white p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-base font-extrabold text-[#202923]">{f.title}</h3>
+                <p className="text-xs text-[#68746C]">/{f.slug}</p>
+              </div>
+              <div className="flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => openEdit(f)}
+                  className="rounded-lg border border-[#DCE5DF] p-1.5 text-[#35453C] hover:text-[#078747] cursor-pointer"
+                >
+                  <Pencil className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleDelete(f.id)}
+                  className="rounded-lg border border-rose-200 p-1.5 text-rose-600 hover:bg-rose-50 cursor-pointer"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            <p className="mt-2 line-clamp-2 text-xs text-[#68746C]">
+              {f.shortDescription || f.descriptionBn}
+            </p>
+
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              <StatusBadge
+                label={f.isPublished ? "Published" : "Draft"}
+                variant={f.isPublished ? "success" : "neutral"}
+              />
+              {f.isFeatured ? <StatusBadge label="Featured" variant="info" /> : null}
+              {f.isDonationEnabled ? (
+                <StatusBadge label="Donation On" variant="success" />
+              ) : (
+                <StatusBadge label="Donation Off" variant="warning" />
+              )}
+            </div>
+
+            <div className="mt-3 flex items-center justify-between border-t border-[#DCE5DF] pt-3 text-xs">
+              <span>সংগৃহীত: {formatBdt(Number(f.verifiedRaisedAmount ?? 0))}</span>
+              <span>
+                লক্ষ্যমাত্রা: {f.targetAmount ? formatBdt(Number(f.targetAmount)) : "নির্ধারিত নয়"}
+              </span>
+            </div>
+          </div>
+        ))}
       </div>
 
-      <FeaturedFundsPanel featuredFunds={featuredFunds} onMove={moveFeaturedFund} />
+      <Modal
+        open={open}
+        title={editing ? "তহবিল সম্পাদনা" : "নতুন অনুদান তহবিল"}
+        onClose={() => setOpen(false)}
+      >
+        <form onSubmit={handleSave} className="space-y-4">
+          {formError ? (
+            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
+              {formError}
+            </div>
+          ) : null}
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-xs font-bold">বাংলা নাম *</label>
+              <input
+                type="text"
+                required
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-bold">ইংরেজি নাম</label>
+              <input
+                type="text"
+                value={titleEn}
+                onChange={(e) => setTitleEn(e.target.value)}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-bold">Slug</label>
+              <input
+                type="text"
+                value={slug}
+                onChange={(e) => setSlug(e.target.value)}
+                placeholder="clean-water-fund"
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-bold">লক্ষ্যমাত্রা (BDT)</label>
+              <input
+                type="number"
+                value={targetAmount}
+                onChange={(e) => setTargetAmount(e.target.value)}
+                className={inputClass}
+              />
+            </div>
+          </div>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <SearchInput
-          value={search}
-          onChange={(val) => {
-            setSearch(val);
-            setPage(1);
-          }}
-          placeholder="তহবিলের নাম বা স্লাগ দিয়ে খুঁজুন..."
-          className="w-full sm:max-w-xs"
-        />
-        <FilterDropdown
-          value={statusFilter}
-          onValueChange={(val) => {
-            setStatusFilter(val);
-            setPage(1);
-          }}
-          className="w-44"
-          options={[
-            { label: "সব তহবিল", value: "all" },
-            { label: "সক্রিয় তহবিল", value: "active" },
-            { label: "হোমপেজ ফিচার্ড", value: "featured" },
-            { label: "খসড়া (Draft)", value: "draft" },
-          ]}
-        />
-      </div>
+          <div>
+            <label className="mb-1 block text-xs font-bold">সংক্ষিপ্ত বিবরণ</label>
+            <input
+              type="text"
+              value={shortDescription}
+              onChange={(e) => setShortDescription(e.target.value)}
+              className={inputClass}
+            />
+          </div>
 
-      <DataTable
-        data={paginatedFunds}
-        columns={columns}
-        keyExtractor={(row) => row.id}
-        sortKey={sortKey}
-        sortDirection={sortDir}
-        onSort={(key) => {
-          if (sortKey === key) setSortDir((prev) => (prev === "asc" ? "desc" : "asc"));
-          else {
-            setSortKey(key);
-            setSortDir("asc");
-          }
-        }}
-        footer={
-          <Pagination
-            currentPage={safePage}
-            totalPages={totalPages}
-            totalItems={filteredFunds.length}
-            onPageChange={setPage}
+          <div>
+            <label className="mb-1 block text-xs font-bold">বিস্তারিত বিবরণ (বাংলা) *</label>
+            <textarea
+              required
+              rows={4}
+              value={descriptionBn}
+              onChange={(e) => setDescriptionBn(e.target.value)}
+              className={textareaClass}
+            />
+          </div>
+
+          <ImageUploadField
+            label="কভার ছবি"
+            value={imageUrl}
+            onChange={setImageUrl}
+            folder="donation-funds"
           />
-        }
-      />
 
-      <DonationFundFormDrawer
-        open={drawerOpen}
-        onOpenChange={setDrawerOpen}
-        editingFund={editingFund}
-        nextOrder={funds.length + 1}
-        onSubmitFund={handleSubmitFund}
-      />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-xs font-bold">Display Order</label>
+              <input
+                type="number"
+                min={0}
+                value={displayOrder}
+                onChange={(e) => setDisplayOrder(Number(e.target.value))}
+                className={inputClass}
+              />
+            </div>
+          </div>
 
-      <ConfirmDialog
-        open={Boolean(deleteTarget)}
-        onOpenChange={(open) => {
-          if (!open) setDeleteTarget(null);
-        }}
-        title="তহবিল মুছে ফেলবেন?"
-        description={`"${deleteTarget?.nameBn ?? ""}" ডেমো তালিকা থেকে মুছে ফেলা হবে।`}
-        confirmLabel="হ্যাঁ, মুছে ফেলুন"
-        variant="danger"
-        onConfirm={async () => {
-          if (!deleteTarget) return;
-          await adminDonationFundService.removeFund(deleteTarget.id);
-          pushToast({ title: "তহবিল মুছে ফেলা হয়েছে", description: deleteTarget.nameBn, variant: "info" });
-          setDeleteTarget(null);
-        }}
-      />
+          <div className="flex flex-wrap gap-4 text-xs font-bold">
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} />
+              Active
+            </label>
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} />
+              Published
+            </label>
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={isDonationEnabled}
+                onChange={(e) => setIsDonationEnabled(e.target.checked)}
+              />
+              Donation Enabled
+            </label>
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={isFeatured} onChange={(e) => setIsFeatured(e.target.checked)} />
+              Featured
+            </label>
+          </div>
+
+          <div className="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="rounded-lg border border-[#DCE5DF] px-4 py-2 text-xs font-bold cursor-pointer"
+            >
+              বাতিল
+            </button>
+            <button
+              type="submit"
+              disabled={saving}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#078747] px-4 py-2 text-xs font-bold text-white hover:bg-[#066e3a] cursor-pointer"
+            >
+              {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+              <span>সংরক্ষণ করুন</span>
+            </button>
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 }

@@ -1,186 +1,338 @@
 "use client";
 
 import { useState } from "react";
-import { Building2, CreditCard, Plus, ShieldCheck } from "lucide-react";
-import type { AdminPaymentMethodFormValues } from "@/app/dashboard/_validations/dashboard";
+import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import {
-  adminPaymentMethodService,
-  maskAccountNumber,
-} from "@/app/dashboard/_services";
-import { useDashboardDataStore, useDashboardUiStore } from "@/app/dashboard/_stores";
-import type { AdminPaymentMethod } from "@/app/dashboard/_types";
-import {
-  ConfirmDialog,
+  Modal,
   PageHeader,
-  RowActions,
   StatusBadge,
-} from "@/app/dashboard/_components/shared";
-import { DataTable, type DataTableColumn } from "@/app/dashboard/_components/tables/DataTable";
-import { PaymentMethodFormDrawer } from "@/app/dashboard/_components/features/payment-methods/PaymentMethodFormDrawer";
-import { Button } from "@/components/ui/Button";
+  inputClass,
+  textareaClass,
+} from "@/components/dashboard/AdminUi";
+import type { AdminPaymentMethod, BackendPaymentMethodType } from "@/lib/api/admin";
+import {
+  useCreateAdminPaymentMethodMutation,
+  useDeleteAdminPaymentMethodMutation,
+  useGetAdminPaymentMethodsQuery,
+  useUpdateAdminPaymentMethodMutation,
+} from "@/store/redux/kjfrApi";
+import { useAdminStore } from "@/store/use-admin-store";
 
 export default function DashboardPaymentMethodsPage() {
-  const paymentMethods = useDashboardDataStore((s) => s.paymentMethods);
-  const upsertPaymentMethod = useDashboardDataStore((s) => s.upsertPaymentMethod);
-  const pushToast = useDashboardUiStore((s) => s.pushToast);
+  const { data: methods = [] } = useGetAdminPaymentMethodsQuery();
+  const [createMethod, { isLoading: creating }] = useCreateAdminPaymentMethodMutation();
+  const [updateMethod, { isLoading: updating }] = useUpdateAdminPaymentMethodMutation();
+  const [deleteMethod] = useDeleteAdminPaymentMethodMutation();
+  const pushToast = useAdminStore((s) => s.pushToast);
 
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [editingMethod, setEditingMethod] = useState<AdminPaymentMethod | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<AdminPaymentMethod | null>(null);
+  const [open, setOpen] = useState(false);
+  const [editing, setEditing] = useState<AdminPaymentMethod | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  const saving = creating || updating;
 
-  const handleSubmitMethod = async (values: AdminPaymentMethodFormValues) => {
-    await adminPaymentMethodService.saveMethod(values, editingMethod?.id);
-    setDrawerOpen(false);
-    pushToast({
-      title: editingMethod ? "পেমেন্ট মাধ্যম হালনাগাদ হয়েছে" : "নতুন পেমেন্ট মাধ্যম যুক্ত হয়েছে",
-      description: values.name,
-      variant: "success",
-    });
+  const [type, setType] = useState<BackendPaymentMethodType>("BKASH");
+  const [name, setName] = useState("");
+  const [accountNumber, setAccountNumber] = useState("");
+  const [accountHolderName, setAccountHolderName] = useState("");
+  const [bankName, setBankName] = useState("");
+  const [branchName, setBranchName] = useState("");
+  const [routingNumber, setRoutingNumber] = useState("");
+  const [instructions, setInstructions] = useState("");
+  const [displayOrder, setDisplayOrder] = useState(1);
+  const [isActive, setIsActive] = useState(true);
+
+  const openCreate = () => {
+    setFormError(null);
+    setEditing(null);
+    setType("BKASH");
+    setName("");
+    setAccountNumber("");
+    setAccountHolderName("");
+    setBankName("");
+    setBranchName("");
+    setRoutingNumber("");
+    setInstructions("");
+    setDisplayOrder(methods.length + 1);
+    setIsActive(true);
+    setOpen(true);
   };
 
-  const handleToggleActive = (method: AdminPaymentMethod) => {
-    upsertPaymentMethod({
-      ...method,
-      isActive: !method.isActive,
-      updatedAt: new Date().toISOString(),
-    });
-    pushToast({
-      title: !method.isActive ? `${method.name} সক্রিয় করা হয়েছে` : `${method.name} নিষ্ক্রিয় করা হয়েছে`,
-      variant: "info",
-    });
+  const openEdit = (item: AdminPaymentMethod) => {
+    setFormError(null);
+    setEditing(item);
+    setType(item.type);
+    setName(item.name);
+    setAccountNumber(item.accountNumber);
+    setAccountHolderName(item.accountHolderName);
+    setBankName(item.bankName ?? "");
+    setBranchName(item.branchName ?? "");
+    setRoutingNumber(item.routingNumber ?? "");
+    setInstructions(item.instructions ?? "");
+    setDisplayOrder(item.displayOrder);
+    setIsActive(item.isActive);
+    setOpen(true);
   };
 
-  const sortedMethods = [...paymentMethods].sort((a, b) => a.displayOrder - b.displayOrder);
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormError(null);
+    try {
+      const payload = {
+        type,
+        name: name.trim(),
+        accountNumber: accountNumber.trim(),
+        accountHolderName: accountHolderName.trim(),
+        bankName: type === "BANK_TRANSFER" ? bankName.trim() || null : null,
+        branchName: type === "BANK_TRANSFER" ? branchName.trim() || null : null,
+        routingNumber: type === "BANK_TRANSFER" ? routingNumber.trim() || null : null,
+        instructions: instructions.trim() || null,
+        displayOrder: Math.max(0, Number(displayOrder) || 0),
+        isActive,
+      };
+      if (editing) {
+        await updateMethod({ id: editing.id, body: payload }).unwrap();
+        pushToast({ title: "পেমেন্ট মাধ্যম আপডেট হয়েছে", variant: "success" });
+      } else {
+        await createMethod(payload).unwrap();
+        pushToast({ title: "নতুন পেমেন্ট মাধ্যম যুক্ত হয়েছে", variant: "success" });
+      }
+      setOpen(false);
+    } catch (err) {
+      const msg =
+        typeof err === "object" && err !== null && "message" in err
+          ? String((err as { message: string }).message)
+          : "সংরক্ষণ ব্যর্থ হয়েছে";
+      setFormError(msg);
+      pushToast({
+        title: "সংরক্ষণ ব্যর্থ হয়েছে",
+        description: msg,
+        variant: "error",
+      });
+    }
+  };
 
-  const columns: DataTableColumn<AdminPaymentMethod>[] = [
-    {
-      key: "code",
-      header: "Logo / Icon",
-      render: (row) => (
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#DCE5DF] bg-[#F8FAF8] text-[#078747]">
-          {row.code === "bank_transfer" ? (
-            <Building2 className="h-5 w-5" aria-hidden="true" />
-          ) : (
-            <CreditCard className="h-5 w-5" aria-hidden="true" />
-          )}
-        </div>
-      ),
-    },
-    {
-      key: "name",
-      header: "Method Name",
-      render: (row) => (
-        <div>
-          <p className="font-bold text-[#202923]">{row.name}</p>
-          {row.bankName ? <p className="text-xs text-[#68746C]">{row.bankName}</p> : null}
-        </div>
-      ),
-    },
-    {
-      key: "accountHolderName",
-      header: "Account Holder",
-      render: (row) => (
-        <span className="text-xs font-semibold text-[#202923]">{row.accountHolderName}</span>
-      ),
-    },
-    {
-      key: "accountNumber",
-      header: "Recipient Account",
-      render: (row) => (
-        <div>
-          <span className="rounded bg-[#F8FAF8] px-2.5 py-1 font-mono text-xs font-bold text-[#202923]">
-            {maskAccountNumber(row.accountNumber)}
-          </span>
-          <p className="mt-0.5 text-[10px] text-[#68746C]">সম্পূর্ণ নম্বর এডিটে দৃশ্যমান</p>
-        </div>
-      ),
-    },
-    {
-      key: "paymentType",
-      header: "Payment Type",
-      render: (row) => <span className="text-xs text-[#68746C]">{row.paymentType}</span>,
-    },
-    {
-      key: "isActive",
-      header: "Status",
-      render: (row) => (
-        <button type="button" onClick={() => handleToggleActive(row)} className="cursor-pointer">
-          <StatusBadge status={row.isActive ? "ACTIVE" : "INACTIVE"} />
-        </button>
-      ),
-    },
-    {
-      key: "actions",
-      header: "Actions",
-      align: "right",
-      render: (row) => (
-        <RowActions
-          itemLabel={row.name}
-          onEdit={() => {
-            setEditingMethod(row);
-            setDrawerOpen(true);
-          }}
-          onDelete={() => setDeleteTarget(row)}
-        />
-      ),
-    },
-  ];
+  const handleDelete = async (id: string) => {
+    if (!confirm("এই পেমেন্ট মাধ্যমটি মুছে ফেলতে চান?")) return;
+    try {
+      await deleteMethod(id).unwrap();
+      pushToast({ title: "পেমেন্ট মাধ্যম মুছে ফেলা হয়েছে", variant: "info" });
+    } catch (err) {
+      pushToast({
+        title: "মুছে ফেলা ব্যর্থ হয়েছে",
+        description:
+          typeof err === "object" && err !== null && "message" in err
+            ? String((err as { message: string }).message)
+            : undefined,
+        variant: "error",
+      });
+    }
+  };
 
   return (
-    <div className="space-y-6">
+    <div>
       <PageHeader
-        title="Payment Methods"
-        description="bKash, Nagad, Rocket এবং Bank Transfer-এর ম্যানুয়াল প্রাপক অ্যাকাউন্ট ও নির্দেশনা ব্যবস্থাপনা।"
-        badgeText="Manual Verification Only"
-        actions={
-          <Button
+        title="পেমেন্ট মাধ্যমসমূহ"
+        description="bKash, Nagad, Rocket এবং ব্যাংক অ্যাকাউন্ট পরিচালনা করুন।"
+        action={
+          <button
             type="button"
-            variant="primary"
-            size="md"
-            onClick={() => {
-              setEditingMethod(null);
-              setDrawerOpen(true);
-            }}
+            onClick={openCreate}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#078747] px-4 py-2 text-xs font-bold text-white hover:bg-[#066e3a] cursor-pointer"
           >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Add Payment Method</span>
-          </Button>
+            <Plus className="h-4 w-4" />
+            <span>নতুন মাধ্যম</span>
+          </button>
         }
       />
 
-      <div className="flex items-start gap-3 rounded-xl border border-[#078747]/25 bg-white p-4 text-xs text-[#68746C] sm:text-sm">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#078747]" aria-hidden="true" />
-        <p>
-          নিরাপত্তার স্বার্থে টেবিলে অ্যাকাউন্ট নম্বর আংশিকভাবে মাস্ক করা থাকে। পূর্ণাঙ্গ অ্যাকাউন্ট নম্বর দেখতে বা পরিবর্তন করতে নির্ধারিত পদ্ধতির Edit বাটনে ক্লিক করুন। এখানে কোনো পেমেন্ট গেটওয়ে API ক্রেডেনশিয়াল ব্যবহৃত হয় না।
-        </p>
+      <div className="grid gap-4 md:grid-cols-2">
+        {methods.map((m) => (
+          <div key={m.id} className="rounded-xl border border-[#DCE5DF] bg-white p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-base font-extrabold text-[#202923]">{m.name}</h3>
+                <p className="text-xs font-semibold text-[#078747]">{m.type}</p>
+              </div>
+              <div className="flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => openEdit(m)}
+                  className="rounded-lg border border-[#DCE5DF] p-1.5 text-[#35453C] hover:text-[#078747] cursor-pointer"
+                >
+                  <Pencil className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleDelete(m.id)}
+                  className="rounded-lg border border-rose-200 p-1.5 text-rose-600 hover:bg-rose-50 cursor-pointer"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-3 space-y-1 text-xs text-[#35453C]">
+              <p>
+                <span className="font-bold">অ্যাকাউন্ট নম্বর:</span> {m.accountNumber}
+              </p>
+              <p>
+                <span className="font-bold">অ্যাকাউন্ট হোল্ডার:</span> {m.accountHolderName}
+              </p>
+              {m.bankName ? (
+                <p>
+                  <span className="font-bold">ব্যাংক:</span> {m.bankName} ({m.branchName})
+                </p>
+              ) : null}
+            </div>
+
+            <div className="mt-3">
+              <StatusBadge
+                label={m.isActive ? "Active" : "Inactive"}
+                variant={m.isActive ? "success" : "neutral"}
+              />
+            </div>
+          </div>
+        ))}
       </div>
 
-      <DataTable data={sortedMethods} columns={columns} keyExtractor={(row) => row.id} />
+      <Modal
+        open={open}
+        title={editing ? "পেমেন্ট মাধ্যম সম্পাদনা" : "নতুন পেমেন্ট মাধ্যম"}
+        onClose={() => setOpen(false)}
+      >
+        <form onSubmit={handleSave} className="space-y-4">
+          {formError ? (
+            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
+              {formError}
+            </div>
+          ) : null}
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-xs font-bold">ধরন *</label>
+              <select
+                value={type}
+                onChange={(e) => setType(e.target.value as BackendPaymentMethodType)}
+                className={inputClass}
+              >
+                <option value="BKASH">BKASH</option>
+                <option value="NAGAD">NAGAD</option>
+                <option value="ROCKET">ROCKET</option>
+                <option value="BANK_TRANSFER">BANK_TRANSFER</option>
+              </select>
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-bold">নাম *</label>
+              <input
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-bold">অ্যাকাউন্ট নম্বর *</label>
+              <input
+                type="text"
+                required
+                value={accountNumber}
+                onChange={(e) => setAccountNumber(e.target.value)}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-bold">অ্যাকাউন্ট হোল্ডার *</label>
+              <input
+                type="text"
+                required
+                value={accountHolderName}
+                onChange={(e) => setAccountHolderName(e.target.value)}
+                className={inputClass}
+              />
+            </div>
+          </div>
 
-      <PaymentMethodFormDrawer
-        open={drawerOpen}
-        onOpenChange={setDrawerOpen}
-        editingMethod={editingMethod}
-        nextOrder={paymentMethods.length + 1}
-        onSubmitMethod={handleSubmitMethod}
-      />
+          {type === "BANK_TRANSFER" ? (
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div>
+                <label className="mb-1 block text-xs font-bold">ব্যাংকের নাম</label>
+                <input
+                  type="text"
+                  value={bankName}
+                  onChange={(e) => setBankName(e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-bold">শাখা</label>
+                <input
+                  type="text"
+                  value={branchName}
+                  onChange={(e) => setBranchName(e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-bold">রাউটিং নম্বর</label>
+                <input
+                  type="text"
+                  value={routingNumber}
+                  onChange={(e) => setRoutingNumber(e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+            </div>
+          ) : null}
 
-      <ConfirmDialog
-        open={Boolean(deleteTarget)}
-        onOpenChange={(open) => {
-          if (!open) setDeleteTarget(null);
-        }}
-        title="পেমেন্ট মাধ্যম মুছে ফেলবেন?"
-        description={`"${deleteTarget?.name ?? ""}" পেমেন্ট তালিকা থেকে মুছে ফেলা হবে।`}
-        confirmLabel="হ্যাঁ, মুছে ফেলুন"
-        variant="danger"
-        onConfirm={async () => {
-          if (!deleteTarget) return;
-          await adminPaymentMethodService.removeMethod(deleteTarget.id);
-          pushToast({ title: "পেমেন্ট মাধ্যম মুছে ফেলা হয়েছে", variant: "info" });
-          setDeleteTarget(null);
-        }}
-      />
+          <div>
+            <label className="mb-1 block text-xs font-bold">নির্দেশনা</label>
+            <textarea
+              rows={3}
+              value={instructions}
+              onChange={(e) => setInstructions(e.target.value)}
+              className={textareaClass}
+            />
+          </div>
+
+          <div className="flex items-center gap-6">
+            <div className="w-32">
+              <label className="mb-1 block text-xs font-bold">Order</label>
+              <input
+                type="number"
+                value={displayOrder}
+                onChange={(e) => setDisplayOrder(Number(e.target.value))}
+                className={inputClass}
+              />
+            </div>
+            <label className="mt-4 flex items-center gap-2 text-xs font-bold">
+              <input
+                type="checkbox"
+                checked={isActive}
+                onChange={(e) => setIsActive(e.target.checked)}
+              />
+              Active
+            </label>
+          </div>
+
+          <div className="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="rounded-lg border border-[#DCE5DF] px-4 py-2 text-xs font-bold cursor-pointer"
+            >
+              বাতিল
+            </button>
+            <button
+              type="submit"
+              disabled={saving}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#078747] px-4 py-2 text-xs font-bold text-white hover:bg-[#066e3a] cursor-pointer"
+            >
+              {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+              <span>সংরক্ষণ করুন</span>
+            </button>
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 }

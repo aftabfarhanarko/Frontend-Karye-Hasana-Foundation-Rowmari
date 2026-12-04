@@ -3,316 +3,163 @@
 import Link from "next/link";
 import {
   Activity,
-  ArrowRight,
   Award,
   BookOpen,
   CheckCircle2,
   Clock,
-  Eye,
   HandCoins,
+  HeartHandshake,
   Wallet,
   XCircle,
 } from "lucide-react";
-import { MOCK_MONTHLY_DONATION_TRENDS } from "@/app/dashboard/_mock-data/dashboard.mock";
-import { useDashboardDataStore } from "@/app/dashboard/_stores/dashboard-data.store";
+import { PageHeader, StatCard, StatusBadge } from "@/components/dashboard/AdminUi";
+import { useGetAdminDonationsQuery, useGetDashboardSummaryQuery } from "@/store/redux/kjfrApi";
 import { formatBdt, formatBengaliDate, toBengaliDigits } from "@/lib/utils/format";
-import { PageHeader } from "@/app/dashboard/_components/shared/PageHeader";
-import { StatisticsCard } from "@/app/dashboard/_components/shared/StatisticsCard";
-import { StatusBadge } from "@/app/dashboard/_components/shared/StatusBadge";
-import { DataTable, type DataTableColumn } from "@/app/dashboard/_components/tables/DataTable";
-import { OverviewCharts } from "@/app/dashboard/_components/charts/OverviewCharts";
-import { Button } from "@/components/ui/Button";
-import type { AdminDonationRecord } from "@/app/dashboard/_types/donation.types";
-import type {
-  DonationStatusDistributionPoint,
-  FundPerformancePoint,
-} from "@/app/dashboard/_types/dashboard.types";
 
 export default function DashboardOverviewPage() {
-  const donations = useDashboardDataStore((s) => s.donations);
-  const funds = useDashboardDataStore((s) => s.funds);
-  const activities = useDashboardDataStore((s) => s.activities);
-  const advisors = useDashboardDataStore((s) => s.advisors);
-  const stories = useDashboardDataStore((s) => s.stories);
+  const { data: summary } = useGetDashboardSummaryQuery();
+  const { data: donations = [] } = useGetAdminDonationsQuery();
 
-  const approvedDonations = donations.filter((d) => d.status === "APPROVED");
-  const pendingDonations = donations.filter((d) => d.status === "PENDING");
-  const rejectedDonations = donations.filter((d) => d.status === "REJECTED");
-
-  const verifiedTotalAmount = approvedDonations.reduce((sum, item) => sum + item.amount, 0);
-
-  const statusDistribution: DonationStatusDistributionPoint[] = [
-    {
-      name: "Approved",
-      status: "APPROVED",
-      count: approvedDonations.length,
-      amount: approvedDonations.reduce((s, d) => s + d.amount, 0),
-      color: "#078747",
-    },
-    {
-      name: "Pending",
-      status: "PENDING",
-      count: pendingDonations.length,
-      amount: pendingDonations.reduce((s, d) => s + d.amount, 0),
-      color: "#E6B85C",
-    },
-    {
-      name: "Rejected",
-      status: "REJECTED",
-      count: rejectedDonations.length,
-      amount: rejectedDonations.reduce((s, d) => s + d.amount, 0),
-      color: "#DC2626",
-    },
-  ];
-
-  const fundPerformance: FundPerformancePoint[] = funds.slice(0, 5).map((fund) => ({
-    fundName: fund.nameBn,
-    shortName:
-      fund.nameBn.length > 18 ? `${fund.nameBn.slice(0, 18)}…` : fund.nameBn,
-    collectedAmount: fund.raisedAmount,
-    targetAmount: fund.donationTarget ?? 0,
-  }));
+  const verifiedAmount = Number(summary?.totalVerifiedDonationAmount ?? 0);
+  const totalSubmitted = summary?.totalDonationsSubmitted ?? donations.length;
+  const totalApproved =
+    summary?.totalApprovedDonations ?? donations.filter((d) => d.status === "APPROVED").length;
+  const totalPending =
+    summary?.totalPendingDonations ?? donations.filter((d) => d.status === "PENDING").length;
+  const totalRejected =
+    summary?.totalRejectedDonations ?? donations.filter((d) => d.status === "REJECTED").length;
 
   const recentDonations = [...donations]
-    .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .slice(0, 6);
 
-  const recentActivities = [...activities]
-    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-    .slice(0, 4);
-
-  const recentColumns: DataTableColumn<AdminDonationRecord>[] = [
-    {
-      key: "donorName",
-      header: "Donor Name",
-      render: (row) => (
-        <div>
-          <p className="font-bold text-[#202923]">{row.donorName}</p>
-          <p className="font-mono text-[11px] text-[#68746C]">{row.referenceCode}</p>
-        </div>
-      ),
-    },
-    {
-      key: "donationFundTitle",
-      header: "Donation Fund",
-      render: (row) => (
-        <span className="line-clamp-1 max-w-[190px] text-xs font-medium text-[#35453C]">
-          {row.donationFundTitle}
-        </span>
-      ),
-    },
-    {
-      key: "mobileNumber",
-      header: "Mobile Number",
-      render: (row) => <span className="font-mono text-xs">{row.mobileNumber}</span>,
-    },
-    {
-      key: "amount",
-      header: "Amount",
-      align: "right",
-      render: (row) => (
-        <span className="font-extrabold tabular-nums text-[#078747]">
-          {formatBdt(row.amount)}
-        </span>
-      ),
-    },
-    {
-      key: "paymentMethodName",
-      header: "Method",
-      render: (row) => <span className="text-xs font-semibold">{row.paymentMethodName}</span>,
-    },
-    {
-      key: "transactionId",
-      header: "Transaction ID",
-      render: (row) => (
-        <span className="rounded bg-[#F8FAF8] px-2 py-0.5 font-mono text-xs text-[#202923]">
-          {row.transactionId}
-        </span>
-      ),
-    },
-    {
-      key: "status",
-      header: "Status",
-      render: (row) => <StatusBadge status={row.status} />,
-    },
-    {
-      key: "submittedAt",
-      header: "Date",
-      render: (row) => (
-        <span className="text-xs text-[#68746C]">
-          {formatBengaliDate(row.submittedAt) ?? row.submittedAt}
-        </span>
-      ),
-    },
-    {
-      key: "actions",
-      header: "Actions",
-      align: "right",
-      render: () => (
-        <Link
-          href="/dashboard/donations"
-          className="inline-flex items-center gap-1 rounded-md border border-[#DCE5DF] bg-white px-2.5 py-1 text-xs font-semibold text-[#078747] hover:bg-[#DCF2E4]/40"
-        >
-          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>পর্যালোচনা</span>
-        </Link>
-      ),
-    },
-  ];
-
   return (
-    <div className="space-y-6">
+    <div>
       <PageHeader
-        title="Dashboard Overview"
-        description="কর্জে হাসানা ফাউন্ডেশন রৌমারীর সার্বিক কার্যক্রম, অনুদান প্রবাহ ও কনটেন্ট ব্যবস্থাপনার তাৎক্ষণিক সারসংক্ষেপ।"
-        badgeText="Mock Demo Data"
-        actions={
-          <Button asChild variant="primary" size="sm">
-            <Link href="/dashboard/donations">
-              <HandCoins className="h-4 w-4" aria-hidden="true" />
-              <span>অনুদান যাচাই করুন</span>
-            </Link>
-          </Button>
-        }
+        title="ড্যাশবোর্ড ওভারভিউ"
+        description="Redux Toolkit (RTK Query) ক্যাশসহ লাইভ সার্ভার থেকে প্রাপ্ত অনুদান ও কনটেন্ট সারসংক্ষেপ।"
       />
 
-      {/* 8 Required Statistics Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatisticsCard
-          label="Total Donations Received"
-          value={toBengaliDigits(donations.length)}
-          sublabel="সর্বমোট জমাকৃত আবেদন"
-          icon={HandCoins}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard
+          label="যাচাইকৃত মোট অনুদান"
+          value={formatBdt(verifiedAmount)}
+          sublabel={`${toBengaliDigits(totalApproved)}টি অনুমোদিত অনুদান`}
+          icon={<Wallet className="h-5 w-5" />}
           tone="green"
         />
-        <StatisticsCard
-          label="Approved Donations"
-          value={`${toBengaliDigits(approvedDonations.length)} (${formatBdt(verifiedTotalAmount)})`}
-          sublabel="যাচাইকৃত মোট অনুদান"
-          icon={CheckCircle2}
-          tone="green"
+        <StatCard
+          label="মোট জমা অনুদান"
+          value={toBengaliDigits(totalSubmitted)}
+          sublabel="সর্বমোট ট্রানজেকশন"
+          icon={<HandCoins className="h-5 w-5" />}
+          tone="slate"
         />
-        <StatisticsCard
-          label="Pending Donations"
-          value={toBengaliDigits(pendingDonations.length)}
-          sublabel="অ্যাডমিন অনুমোদনের অপেক্ষায়"
-          icon={Clock}
+        <StatCard
+          label="অপেক্ষমাণ যাচাই"
+          value={toBengaliDigits(totalPending)}
+          sublabel="PENDING অনুদান"
+          icon={<Clock className="h-5 w-5" />}
           tone="amber"
         />
-        <StatisticsCard
-          label="Rejected Donations"
-          value={toBengaliDigits(rejectedDonations.length)}
-          sublabel="যাচাইয়ে বাতিলকৃত আবেদন"
-          icon={XCircle}
-          tone="red"
-        />
-        <StatisticsCard
-          label="Total Donation Funds"
-          value={toBengaliDigits(funds.length)}
-          sublabel={`${toBengaliDigits(funds.filter((f) => f.isFeatured).length)} টি হোমপেজ ফিচার্ড`}
-          icon={Wallet}
-          tone="green"
-        />
-        <StatisticsCard
-          label="Total Activities"
-          value={toBengaliDigits(activities.length)}
-          sublabel={`${toBengaliDigits(activities.filter((a) => a.activityStatus === "ONGOING").length)} টি চলমান কার্যক্রম`}
-          icon={Activity}
-          tone="neutral"
-        />
-        <StatisticsCard
-          label="Total Advisors"
-          value={toBengaliDigits(advisors.length)}
-          sublabel={`${toBengaliDigits(advisors.filter((a) => a.isActive).length)} জন সক্রিয় উপদেষ্টা`}
-          icon={Award}
-          tone="neutral"
-        />
-        <StatisticsCard
-          label="Beneficiary Stories"
-          value={toBengaliDigits(stories.length)}
-          sublabel={`${toBengaliDigits(stories.filter((s) => s.isPublished).length)} টি প্রকাশিত গল্প`}
-          icon={BookOpen}
-          tone="green"
+        <StatCard
+          label="বাতিলকৃত অনুদান"
+          value={toBengaliDigits(totalRejected)}
+          sublabel="REJECTED অনুদান"
+          icon={<XCircle className="h-5 w-5" />}
+          tone="burgundy"
         />
       </div>
 
-      {/* 4 Interactive Recharts Visualizations */}
-      <OverviewCharts
-        monthlyTrends={MOCK_MONTHLY_DONATION_TRENDS}
-        statusDistribution={statusDistribution}
-        fundPerformance={fundPerformance}
-      />
-
-      {/* Recent Donations Table */}
-      <section className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-lg font-extrabold text-[#202923]">Recent Donations</h2>
-            <p className="text-xs text-[#68746C]">
-              সাম্প্রতিক অনুদান দাখিলসমূহ — বিস্তারিত যাচাইয়ের জন্য সবগুলো দেখুন
-            </p>
-          </div>
-          <Button asChild variant="outlineGreen" size="sm">
-            <Link href="/dashboard/donations">
-              <span>View All</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </Button>
-        </div>
-
-        <DataTable
-          data={recentDonations}
-          columns={recentColumns}
-          keyExtractor={(row) => row.id}
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard
+          label="অনুদান তহবিল"
+          value={toBengaliDigits(summary?.totalDonationFunds ?? 0)}
+          icon={<HeartHandshake className="h-5 w-5" />}
         />
-      </section>
+        <StatCard
+          label="কার্যক্রম"
+          value={toBengaliDigits(summary?.totalActivities ?? 0)}
+          icon={<Activity className="h-5 w-5" />}
+        />
+        <StatCard
+          label="উপকারভোগীর গল্প"
+          value={toBengaliDigits(summary?.totalBeneficiaryStories ?? 0)}
+          icon={<BookOpen className="h-5 w-5" />}
+        />
+        <StatCard
+          label="উপদেষ্টা মণ্ডলী"
+          value={toBengaliDigits(summary?.totalAdvisors ?? 0)}
+          icon={<Award className="h-5 w-5" />}
+        />
+      </div>
 
-      {/* Recent Activities */}
-      <section className="rounded-xl border border-[#DCE5DF] bg-white p-5 shadow-2xs">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-lg font-extrabold text-[#202923]">Recent Activities</h2>
-            <p className="text-xs text-[#68746C]">
-              সম্প্রতি যুক্ত বা হালনাগাদ করা ফাউন্ডেশনের মানবিক কার্যক্রম
-            </p>
-          </div>
+      <div className="mt-6 rounded-xl border border-[#DCE5DF] bg-white p-5">
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-base font-extrabold text-[#202923]">সাম্প্রতিক অনুদানসমূহ</h2>
           <Link
-            href="/dashboard/activities"
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#078747] hover:underline"
+            href="/dashboard/donations"
+            className="text-xs font-bold text-[#078747] hover:underline"
           >
-            <span>সব কার্যক্রম ব্যবস্থাপনা</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            সব অনুদান দেখুন →
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {recentActivities.map((act) => (
-            <div
-              key={act.id}
-              className="flex flex-col justify-between gap-3 rounded-lg border border-[#DCE5DF] bg-[#F8FAF8] p-4 sm:flex-row sm:items-center"
-            >
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <StatusBadge status={act.activityStatus} />
-                  <span className="text-xs text-[#68746C]">
-                    শুরু: {formatBengaliDate(act.startDate) ?? act.startDate}
-                  </span>
-                </div>
-                <h3 className="mt-1.5 truncate text-sm font-bold text-[#202923]">
-                  {act.titleBn}
-                </h3>
-                {act.location ? (
-                  <p className="mt-0.5 text-xs text-[#68746C]">{act.location}</p>
-                ) : null}
-              </div>
+        {recentDonations.length === 0 ? (
+          <p className="py-8 text-center text-sm text-[#68746C]">কোনো অনুদান পাওয়া যায়নি।</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-[#DCE5DF] text-xs text-[#68746C]">
+                  <th className="py-2.5 pr-4 font-bold">দাতা</th>
+                  <th className="py-2.5 pr-4 font-bold">তহবিল</th>
+                  <th className="py-2.5 pr-4 font-bold">পরিমাণ</th>
+                  <th className="py-2.5 pr-4 font-bold">TrxID</th>
+                  <th className="py-2.5 pr-4 font-bold">অবস্থা</th>
+                  <th className="py-2.5 font-bold">তারিখ</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#DCE5DF]/60">
+                {recentDonations.map((item) => (
+                  <tr key={item.id}>
+                    <td className="py-3 pr-4 font-semibold text-[#202923]">
+                      <div>{item.donorName || "নাম প্রকাশে অনিচ্ছুক"}</div>
+                      <div className="text-xs text-[#68746C]">{item.donorMobile}</div>
+                    </td>
+                    <td className="py-3 pr-4 text-xs text-[#35453C]">
+                      {item.fundTitle || "সাধারণ তহবিল"}
+                    </td>
+                    <td className="py-3 pr-4 font-bold text-[#078747]">
+                      {formatBdt(Number(item.amount))}
+                    </td>
+                    <td className="py-3 pr-4 font-mono text-xs text-[#35453C]">
+                      {item.transactionId}
+                    </td>
+                    <td className="py-3 pr-4">
+                      {item.status === "APPROVED" ? (
+                        <StatusBadge label="অনুমোদিত" variant="success" />
+                      ) : item.status === "REJECTED" ? (
+                        <StatusBadge label="বাতিল" variant="danger" />
+                      ) : (
+                        <StatusBadge label="অপেক্ষমাণ" variant="warning" />
+                      )}
+                    </td>
+                    <td className="py-3 text-xs text-[#68746C]">
+                      {formatBengaliDate(item.createdAt)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
 
-              <Button asChild variant="outline" size="sm" className="shrink-0 bg-white">
-                <Link href="/dashboard/activities">সম্পাদনা</Link>
-              </Button>
-            </div>
-          ))}
-        </div>
-      </section>
+      <div className="mt-4 flex items-center gap-2 text-xs text-[#68746C]">
+        <CheckCircle2 className="h-4 w-4 text-[#078747]" />
+        <span>RTK Query দ্বারা ডেটা স্বয়ংক্রিয়ভাবে ক্যাশ ও সিঙ্ক করা হচ্ছে।</span>
+      </div>
     </div>
   );
 }
