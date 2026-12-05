@@ -1,29 +1,37 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DEMO_FINANCIAL_METRICS } from "@/data/financial.mock";
 import { getFinancialLedger, getFinancialSummary } from "@/lib/data";
-import { formatBdt } from "@/lib/utils/format";
+import {
+  calculateFinancialTotals,
+  calculateFinancialTotalsByFund,
+} from "@/lib/financial-calculations";
+import { formatBdt, toBengaliDigits } from "@/lib/utils/format";
 import { InternalPageHeader } from "@/components/shared/InternalPageHeader";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { FinancialLedgerClient } from "@/components/financial/FinancialLedgerClient";
-import { CTASection } from "@/components/sections/CTASection";
 
 export const metadata: Metadata = {
   title: "আর্থিক স্বচ্ছতা ও জবাবদিহিতা",
   description:
-    "কর্জে হাসানা ফাউন্ডেশন রৌমারীর স্বচ্ছ আয়-ব্যয়ের হিসাব, ফান্ড ক ও ফান্ড খ পৃথক খতিয়ান এবং নিরীক্ষিত প্রতিবেদন।",
+    "নমুনা খতিয়ানের মোট আয়, ব্যয়, নিট পরিবর্তন ও তহবিলভিত্তিক হিসাবের স্বয়ংক্রিয় সারাংশ।",
   alternates: { canonical: "/financial-reports" },
 };
 
 export default function FinancialReportsPage() {
   const summary = getFinancialSummary();
   const ledger = getFinancialLedger();
-
-  const metrics = DEMO_FINANCIAL_METRICS.map((item) => ({
-    label: item.label,
-    value: formatBdt(item.amountBdt),
-    tone: item.tone === "primary" ? "text-[#780107]" : "text-[#028D47]",
-  }));
+  const totals = calculateFinancialTotals(ledger);
+  const fundTotals = calculateFinancialTotalsByFund(ledger);
+  const netBalance = totals.income - totals.expense;
+  const adminExpenses = ledger.reduce(
+    (amount, item) =>
+      item.type === "expense" && item.category === "প্রাতিষ্ঠানিক ও মাঠ সমন্বয় ব্যয়"
+        ? amount + item.amount
+        : amount,
+    0,
+  );
+  const adminExpenseRate =
+    totals.expense > 0 ? (adminExpenses / totals.expense) * 100 : 0;
 
   return (
     <div className="bg-white text-[#1F1F1F]">
@@ -31,88 +39,112 @@ export default function FinancialReportsPage() {
         breadcrumbs={[{ label: "আর্থিক স্বচ্ছতা ও জবাবদিহিতা" }]}
         eyebrow="FINANCIAL TRANSPARENCY"
         title="আর্থিক স্বচ্ছতা ও জবাবদিহিতা"
-        description={`নমুনা হিসাবকাল: ${summary.period}। প্রতিটি অনুদান ও আবর্তনশীল কর্জে হাসানা তহবিলের পৃথক হিসাব সর্বসাধারণের জন্য উন্মুক্ত।`}
+        description={`নমুনা হিসাবকাল: ${summary.period}। নিচের আয়-ব্যয় ও তহবিলভিত্তিক সারাংশ প্রদর্শিত খতিয়ান থেকে স্বয়ংক্রিয়ভাবে গণনা করা হয়েছে।`}
         action={
           <Link
             href="/donate"
-            className="inline-flex min-h-[44px] items-center rounded-[10px] bg-[#780107] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5D0105]"
+            className="inline-flex min-h-[42px] items-center rounded-[10px] border border-[#E7EBE7] bg-transparent px-4 py-2 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F9F7]"
           >
             অনুদান প্রদান করুন
           </Link>
         }
       />
 
-      {/* Financial Summary + Separate Fund A / Fund B */}
-      <section className="border-b border-[#E7EBE7] bg-white py-10 sm:py-14">
-        <div className="mx-auto max-w-[1240px] space-y-10 px-5 sm:px-6 lg:px-8">
-          {/* 4-Column Horizontal Metrics */}
-          <div className="grid grid-cols-2 border-y border-[#E7EBE7] lg:grid-cols-4">
-            {metrics.map((metric, idx) => (
-              <div
-                key={metric.label}
-                className={`px-3 py-6 sm:px-6 ${
-                  idx % 2 === 0 ? "border-r border-[#E7EBE7]" : "lg:border-r lg:last:border-r-0"
-                } ${idx >= 2 ? "border-t border-[#E7EBE7] lg:border-t-0" : ""}`}
+      <section className="border-b border-[#E7EBE7] bg-white py-8 sm:py-10">
+        <div className="mx-auto max-w-[1240px] space-y-8 px-5 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 divide-y divide-[#E7EBE7] border-y border-[#E7EBE7] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+            <div className="py-4 sm:px-5">
+              <p className="text-xs font-semibold text-[#647067]">নমুনা খতিয়ানের মোট আয়</p>
+              <p className="mt-1.5 text-xl font-semibold tabular-nums text-[#028D47]">
+                {formatBdt(totals.income)}
+              </p>
+              <p className="mt-1 text-xs text-[#647067]">
+                {toBengaliDigits(totals.incomeCount)}টি আয় লেনদেন
+              </p>
+            </div>
+            <div className="py-4 sm:px-5">
+              <p className="text-xs font-semibold text-[#647067]">নমুনা খতিয়ানের মোট ব্যয়</p>
+              <p className="mt-1.5 text-xl font-semibold tabular-nums text-[#780107]">
+                {formatBdt(totals.expense)}
+              </p>
+              <p className="mt-1 text-xs text-[#647067]">
+                {toBengaliDigits(totals.expenseCount)}টি ব্যয় লেনদেন
+              </p>
+            </div>
+            <div className="py-4 sm:px-5">
+              <p className="text-xs font-semibold text-[#647067]">নিট পরিবর্তন (আয় − ব্যয়)</p>
+              <p
+                className={`mt-1.5 text-xl font-semibold tabular-nums ${
+                  netBalance >= 0 ? "text-[#028D47]" : "text-[#780107]"
+                }`}
               >
-                <p className="text-xs font-semibold text-[#333333]">{metric.label}</p>
-                <p
-                  className={`mt-2.5 text-[22px] font-semibold tracking-tight tabular-nums sm:text-[28px] ${metric.tone}`}
-                >
-                  {metric.value}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Fund A vs Fund B Separate Accounting */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="rounded-[12px] border border-[#E7EBE7] bg-white p-6">
-              <p className="font-en text-xs font-semibold uppercase tracking-[0.12em] text-[#780107]">
-                FUND A — PERMANENT HUMANITARIAN DONATIONS
+                {netBalance >= 0 ? "+" : "−"} {formatBdt(Math.abs(netBalance))}
               </p>
-              <h2 className="mt-1.5 text-[19px] font-semibold text-[#1F1F1F]">
-                ফান্ড ক: স্থায়ী মানবিক ও ত্রাণ তহবিল
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#333333]">
-                খাদ্য, চিকিৎসা, শীতবস্ত্র, শিক্ষা বৃত্তি ও জরুরি ত্রাণ খাতের প্রাপ্ত অনুদান ও সরাসরি ব্যয় এই পৃথক খতিয়ানে হিসাব করা হয়।
-              </p>
+              <p className="mt-1 text-xs text-[#647067]">প্রদর্শিত লেনদেন অনুযায়ী</p>
             </div>
-
-            <div className="rounded-[12px] border border-[#E7EBE7] bg-white p-6">
-              <p className="font-en text-xs font-semibold uppercase tracking-[0.12em] text-[#028D47]">
-                FUND B — REVOLVING QARD HASANAH CAPITAL
+            <div className="py-4 sm:px-5">
+              <p className="text-xs font-semibold text-[#647067]">পরিচালন ব্যয়ের হার</p>
+              <p className="mt-1.5 text-xl font-semibold tabular-nums text-[#1F1F1F]">
+                {toBengaliDigits(adminExpenseRate.toFixed(1))}%
               </p>
-              <h2 className="mt-1.5 text-[19px] font-semibold text-[#1F1F1F]">
-                ফান্ড খ: আবর্তনশীল কর্জে হাসানা মূলধন
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#333333]">
-                ক্ষুদ্র উদ্যোক্তা ও কর্মসংস্থানের জন্য প্রদত্ত ০% সুদমুক্ত পুঁজি এবং কিস্তি ফেরত অর্থ সম্পূর্ণ আলাদা খতিয়ানে সংরক্ষণ করা হয়।
-              </p>
+              <p className="mt-1 text-xs text-[#647067]">মোট ব্যয়ের তুলনায়</p>
             </div>
           </div>
 
-          {/* Financial Ledger */}
           <div>
             <SectionHeader
-              label="ACCOUNTING LEDGER (SAMPLE)"
-              heading="আয়-ব্যয়ের বিস্তারিত খতিয়ান"
-              subtitle="তহবিল ও ভাউচার রেফারেন্স অনুযায়ী প্রদর্শিত নমুনা লেনদেন।"
+              label="FUND CALCULATIONS"
+              heading="তহবিলভিত্তিক আয়-ব্যয়"
+              subtitle="প্রতিটি তহবিলের মোট আয়, ব্যয় ও খতিয়ানের নিট পরিবর্তন একই লেনদেন থেকে হিসাব করা হয়েছে।"
             />
-            <div className="mt-6">
-              <FinancialLedgerClient items={ledger} />
+            <div className="mt-4 divide-y divide-[#E7EBE7] border-y border-[#E7EBE7]">
+              {fundTotals.map((fund) => {
+                const fundNet = fund.income - fund.expense;
+                return (
+                  <div
+                    key={fund.fundName}
+                    className="grid grid-cols-2 gap-x-4 gap-y-3 py-4 sm:grid-cols-4 sm:items-center"
+                  >
+                    <h3 className="col-span-2 text-sm font-semibold text-[#1F1F1F] sm:col-span-1">
+                      {fund.fundName}
+                    </h3>
+                    <div>
+                      <p className="text-[11px] text-[#647067]">আয়</p>
+                      <p className="mt-0.5 text-sm font-semibold tabular-nums text-[#028D47]">
+                        {formatBdt(fund.income)}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[11px] text-[#647067]">ব্যয়</p>
+                      <p className="mt-0.5 text-sm font-semibold tabular-nums text-[#780107]">
+                        {formatBdt(fund.expense)}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[11px] text-[#647067]">নিট পরিবর্তন</p>
+                      <p
+                        className={`mt-0.5 text-sm font-semibold tabular-nums ${
+                          fundNet >= 0 ? "text-[#028D47]" : "text-[#780107]"
+                        }`}
+                      >
+                        {fundNet >= 0 ? "+" : "−"} {formatBdt(Math.abs(fundNet))}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
-          <div className="border-t border-[#E7EBE7] pt-5 text-xs leading-relaxed text-[#333333] sm:text-sm">
-            <span className="font-semibold text-[#1F1F1F]">
-              নিরীক্ষা ও স্বচ্ছতা মন্তব্য:
-            </span>{" "}
-            {summary.auditorNote} (এখানে প্রদর্শিত সংখ্যাগুলো ডেমোনস্ট্রেশন/নমুনা হিসেবে উপস্থাপিত।)
+          <FinancialLedgerClient items={ledger} />
+
+          <div className="border-t border-[#E7EBE7] pt-4 text-xs leading-relaxed text-[#333333] sm:text-sm">
+            <span className="font-semibold text-[#1F1F1F]">তথ্য-নোট:</span>{" "}
+            প্রদর্শিত লেনদেন ও হিসাবগুলো নমুনা; এগুলো বাস্তব নিরীক্ষিত হিসাব বা বর্তমান তহবিলের স্থিতি নয়।
+            কর্জে হাসানা কিস্তি আদায়ের হার দেখানো হয়নি, কারণ বকেয়া/প্রাপ্য কিস্তির তথ্য এই খতিয়ানে নেই।
           </div>
         </div>
       </section>
-
-      <CTASection />
     </div>
   );
 }
