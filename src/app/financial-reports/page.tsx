@@ -40,6 +40,7 @@ export default function FinancialReportsPage() {
         eyebrow="FINANCIAL TRANSPARENCY"
         title="আর্থিক স্বচ্ছতা ও জবাবদিহিতা"
         description={`নমুনা হিসাবকাল: ${summary.period}। নিচের আয়-ব্যয় ও তহবিলভিত্তিক সারাংশ প্রদর্শিত খতিয়ান থেকে স্বয়ংক্রিয়ভাবে গণনা করা হয়েছে।`}
+        compactMobile
         action={
           <Link
             href="/donate"
@@ -50,44 +51,44 @@ export default function FinancialReportsPage() {
         }
       />
 
-      <section className="border-b border-[#E7EBE7] bg-white py-8 sm:py-10">
-        <div className="mx-auto max-w-[1240px] space-y-8 px-5 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 divide-y divide-[#E7EBE7] border-y border-[#E7EBE7] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-            <div className="py-4 sm:px-5">
+      <section className="border-b border-[#E7EBE7] bg-white py-6 sm:py-10">
+        <div className="mx-auto max-w-[1240px] space-y-5 px-4 sm:space-y-8 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-2 border-y border-[#E7EBE7] py-1 lg:grid-cols-4">
+            <div className="min-w-0 py-3 sm:px-2 sm:py-4">
               <p className="text-xs font-semibold text-[#647067]">নমুনা খতিয়ানের মোট আয়</p>
-              <p className="mt-1.5 text-xl font-semibold tabular-nums text-[#028D47]">
+              <p className="mt-1 text-lg font-semibold tabular-nums text-[#028D47] sm:text-xl">
                 {formatBdt(totals.income)}
               </p>
-              <p className="mt-1 text-xs text-[#647067]">
+              <p className="mt-0.5 text-[11px] text-[#647067] sm:text-xs">
                 {toBengaliDigits(totals.incomeCount)}টি আয় লেনদেন
               </p>
             </div>
-            <div className="py-4 sm:px-5">
+            <div className="min-w-0 py-3 sm:px-2 sm:py-4">
               <p className="text-xs font-semibold text-[#647067]">নমুনা খতিয়ানের মোট ব্যয়</p>
-              <p className="mt-1.5 text-xl font-semibold tabular-nums text-[#780107]">
+              <p className="mt-1 text-lg font-semibold tabular-nums text-[#780107] sm:text-xl">
                 {formatBdt(totals.expense)}
               </p>
-              <p className="mt-1 text-xs text-[#647067]">
+              <p className="mt-0.5 text-[11px] text-[#647067] sm:text-xs">
                 {toBengaliDigits(totals.expenseCount)}টি ব্যয় লেনদেন
               </p>
             </div>
-            <div className="py-4 sm:px-5">
+            <div className="min-w-0 py-3 sm:px-2 sm:py-4">
               <p className="text-xs font-semibold text-[#647067]">নিট পরিবর্তন (আয় − ব্যয়)</p>
               <p
-                className={`mt-1.5 text-xl font-semibold tabular-nums ${
+                className={`mt-1 text-lg font-semibold tabular-nums sm:text-xl ${
                   netBalance >= 0 ? "text-[#028D47]" : "text-[#780107]"
                 }`}
               >
                 {netBalance >= 0 ? "+" : "−"} {formatBdt(Math.abs(netBalance))}
               </p>
-              <p className="mt-1 text-xs text-[#647067]">প্রদর্শিত লেনদেন অনুযায়ী</p>
+              <p className="mt-0.5 text-[11px] text-[#647067] sm:text-xs">প্রদর্শিত লেনদেন অনুযায়ী</p>
             </div>
-            <div className="py-4 sm:px-5">
+            <div className="min-w-0 py-3 sm:px-2 sm:py-4">
               <p className="text-xs font-semibold text-[#647067]">পরিচালন ব্যয়ের হার</p>
-              <p className="mt-1.5 text-xl font-semibold tabular-nums text-[#1F1F1F]">
+              <p className="mt-1 text-lg font-semibold tabular-nums text-[#1F1F1F] sm:text-xl">
                 {toBengaliDigits(adminExpenseRate.toFixed(1))}%
               </p>
-              <p className="mt-1 text-xs text-[#647067]">মোট ব্যয়ের তুলনায়</p>
+              <p className="mt-0.5 text-[11px] text-[#647067] sm:text-xs">মোট ব্যয়ের তুলনায়</p>
             </div>
           </div>
 
@@ -97,15 +98,15 @@ export default function FinancialReportsPage() {
               heading="তহবিলভিত্তিক আয়-ব্যয়"
               subtitle="প্রতিটি তহবিলের মোট আয়, ব্যয় ও খতিয়ানের নিট পরিবর্তন একই লেনদেন থেকে হিসাব করা হয়েছে।"
             />
-            <div className="mt-4 divide-y divide-[#E7EBE7] border-y border-[#E7EBE7]">
+            <div className="mt-3 divide-y divide-[#E7EBE7] border-y border-[#E7EBE7] sm:mt-4">
               {fundTotals.map((fund) => {
                 const fundNet = fund.income - fund.expense;
                 return (
                   <div
                     key={fund.fundName}
-                    className="grid grid-cols-2 gap-x-4 gap-y-3 py-4 sm:grid-cols-4 sm:items-center"
+                    className="grid grid-cols-2 gap-x-3 gap-y-2 py-3 sm:grid-cols-4 sm:items-center sm:gap-4 sm:py-4"
                   >
-                    <h3 className="col-span-2 text-sm font-semibold text-[#1F1F1F] sm:col-span-1">
+                    <h3 className="col-span-2 min-w-0 text-sm font-semibold text-[#1F1F1F] sm:col-span-1">
                       {fund.fundName}
                     </h3>
                     <div>
@@ -120,10 +121,10 @@ export default function FinancialReportsPage() {
                         {formatBdt(fund.expense)}
                       </p>
                     </div>
-                    <div>
+                    <div className="col-span-2 sm:col-span-1">
                       <p className="text-[11px] text-[#647067]">নিট পরিবর্তন</p>
                       <p
-                        className={`mt-0.5 text-sm font-semibold tabular-nums ${
+                        className={`mt-0.5 text-sm font-semibold tabular-nums sm:whitespace-nowrap ${
                           fundNet >= 0 ? "text-[#028D47]" : "text-[#780107]"
                         }`}
                       >

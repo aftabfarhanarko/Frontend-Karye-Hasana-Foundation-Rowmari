@@ -5,7 +5,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, HeartHandshake, LogIn } from "lucide-react";
-import { MORE_NAV_ITEMS, PRIMARY_NAV_ITEMS, SITE_BRAND } from "@/constants/site";
+import {
+  KARJE_HASANA_CONTRIBUTORS_PATH,
+  MORE_NAV_ITEMS,
+  PRIMARY_NAV_ITEMS,
+  SITE_BRAND,
+  getActiveNavigationHref,
+} from "@/constants/site";
 import { useUiStore } from "@/store/use-ui-store";
 import { Button } from "@/components/ui/Button";
 import { SafeImage } from "@/components/ui/SafeImage";
@@ -21,10 +27,12 @@ export function MainHeader() {
   const [moreOpen, setMoreOpen] = useState(false);
   const { admin } = useOptionalAdminSession();
   const avatarSrc = getAdminAvatarUrl(admin);
+  const activeHref = getActiveNavigationHref(pathname, [
+    ...PRIMARY_NAV_ITEMS,
+    ...MORE_NAV_ITEMS,
+  ]);
 
-  const isMoreActive = MORE_NAV_ITEMS.some(
-    (item) => pathname === item.href || pathname.startsWith(`${item.href}/`),
-  );
+  const isMoreActive = MORE_NAV_ITEMS.some((item) => item.href === activeHref);
 
   return (
     <header
@@ -63,10 +71,7 @@ export function MainHeader() {
         <nav aria-label="প্রধান নেভিগেশন" className="hidden lg:block">
           <ul className="flex items-center gap-0.5">
             {PRIMARY_NAV_ITEMS.map((item) => {
-              const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const isActive = item.href === activeHref;
               return (
                 <li key={item.href}>
                   <Link
@@ -138,8 +143,7 @@ export function MainHeader() {
               >
                 <div className="overflow-hidden rounded-xl border border-[#E8EAE5] bg-white p-1.5 shadow-xl">
                   {MORE_NAV_ITEMS.map((subItem) => {
-                    const isSubActive =
-                      pathname === subItem.href || pathname.startsWith(`${subItem.href}/`);
+                    const isSubActive = subItem.href === activeHref;
                     return (
                       <Link
                         key={subItem.href}
@@ -205,6 +209,16 @@ export function MainHeader() {
           )}
           {/* Mobile Quick Action Buttons matching compact mobile header */}
           <div className="flex items-center gap-1.5 lg:hidden">
+            <Link
+              href={KARJE_HASANA_CONTRIBUTORS_PATH}
+              aria-label="কর্জে হাসানা তহবিলে অনুদানকারী"
+              aria-current={
+                pathname === KARJE_HASANA_CONTRIBUTORS_PATH ? "page" : undefined
+              }
+              className="inline-flex min-h-[32px] items-center justify-center rounded-[6px] bg-[#5D0105] px-2.5 py-1.5 text-[11px] font-semibold leading-none whitespace-nowrap text-white transition-colors hover:bg-[#780107] active:scale-[0.98]"
+            >
+              অনুদানকারী
+            </Link>
             <Link
               href="/committee"
               className="inline-flex min-h-[32px] items-center justify-center rounded-[6px] bg-[#5D0105] px-2.5 py-1.5 text-[11px] font-semibold leading-none whitespace-nowrap text-white transition-colors hover:bg-[#780107] active:scale-[0.98]"

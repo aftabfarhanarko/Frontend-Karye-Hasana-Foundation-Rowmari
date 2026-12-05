@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { PageBreadcrumb, type BreadcrumbItem } from "@/components/ui/PageBreadcrumb";
+import { cn } from "@/lib/utils/cn";
 
 interface InternalPageHeaderProps {
   breadcrumbs: BreadcrumbItem[];
@@ -8,6 +9,7 @@ interface InternalPageHeaderProps {
   description?: string;
   action?: ReactNode;
   meta?: ReactNode;
+  compactMobile?: boolean;
 }
 
 /**
@@ -21,13 +23,24 @@ export function InternalPageHeader({
   description,
   action,
   meta,
+  compactMobile = false,
 }: InternalPageHeaderProps) {
   return (
-    <section className="border-b border-[#E7EBE7] bg-white py-8 sm:py-11 lg:py-12">
+    <section
+      className={cn(
+        "border-b border-[#E7EBE7] bg-white",
+        compactMobile ? "py-6 sm:py-11 lg:py-12" : "py-8 sm:py-11 lg:py-12",
+      )}
+    >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-6 lg:px-8">
         <PageBreadcrumb items={breadcrumbs} />
 
-        <div className="mt-5 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div
+          className={cn(
+            "mt-5 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between",
+            compactMobile && "mt-3 gap-3 sm:mt-5 sm:gap-5",
+          )}
+        >
           <div className="max-w-3xl space-y-2.5">
             <p className="font-en text-xs font-semibold uppercase tracking-[0.14em] text-[#780107]">
               {eyebrow}

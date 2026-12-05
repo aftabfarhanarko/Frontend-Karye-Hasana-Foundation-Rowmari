@@ -8,6 +8,26 @@ export interface NavItem {
   href: string;
 }
 
+export function getActiveNavigationHref(
+  pathname: string,
+  items: readonly { href: string }[],
+): string | null {
+  let activeHref: string | null = null;
+
+  for (const item of items) {
+    const matches =
+      item.href === "/"
+        ? pathname === "/"
+        : pathname === item.href || pathname.startsWith(`${item.href}/`);
+
+    if (matches && (!activeHref || item.href.length > activeHref.length)) {
+      activeHref = item.href;
+    }
+  }
+
+  return activeHref;
+}
+
 export type SidebarIconKey =
   | "home"
   | "users"

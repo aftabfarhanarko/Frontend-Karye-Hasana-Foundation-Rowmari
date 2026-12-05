@@ -20,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import {
+  getActiveNavigationHref,
   MOBILE_SIDEBAR_ITEMS,
   SITE_BRAND,
   type SidebarIconKey,
@@ -73,6 +74,7 @@ export function MobileNavigation({ open, onOpenChange, admin = null }: MobileNav
   const [logoutAdmin] = useLogoutAdminMutation();
   const isEnglish = locale === "en";
   const avatarSrc = getAdminAvatarUrl(admin);
+  const activeHref = getActiveNavigationHref(pathname, MOBILE_SIDEBAR_ITEMS);
 
   const handleLogout = async () => {
     try {
@@ -164,10 +166,7 @@ export function MobileNavigation({ open, onOpenChange, admin = null }: MobileNav
           <nav aria-label="মোবাইল নেভিগেশন" className="flex-1 overflow-y-auto px-3 py-2.5">
             <ul>
               {MOBILE_SIDEBAR_ITEMS.map((item) => {
-                const isActive =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                const isActive = item.href === activeHref;
                 const mainLabel = isEnglish ? item.labelEn : item.labelBn;
                 const subLabel = isEnglish ? item.subLabelEn : item.subLabelBn;
 
