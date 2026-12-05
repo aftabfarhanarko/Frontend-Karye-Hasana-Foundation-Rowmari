@@ -12,15 +12,6 @@ export interface EditorialDonorMock {
   location: string;
 }
 
-export const DEMO_DONORS_HEADER = {
-  eyebrow: "OUR SUPPORTERS",
-  title: "সম্মানিত দাতা সদস্য ও পৃষ্ঠপোষকবৃন্দ",
-  subtitle:
-    "যাঁদের নিয়মিত অবদান ও আন্তরিক সহযোগিতায় মানবিক কার্যক্রম এগিয়ে চলছে (নমুনা তালিকা)।",
-  ctaLabel: "দাতা সদস্য তালিকায় যোগ দিন",
-  ctaHref: "/donors",
-} as const;
-
 export const DEMO_DONOR_RECOGNITION: EditorialDonorMock[] = [
   {
     id: "demo-donor-1",

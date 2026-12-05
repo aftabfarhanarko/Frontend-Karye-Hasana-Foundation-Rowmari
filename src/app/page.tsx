@@ -7,13 +7,10 @@ import { FinancialTransparency } from "@/components/sections/FinancialTransparen
 import { KarjeHasanaContributors } from "@/components/sections/KarjeHasanaContributors";
 import { OngoingActivities } from "@/components/sections/OngoingActivities";
 import { DonationFunds } from "@/components/sections/DonationFunds";
-import { ActiveCampaigns } from "@/components/sections/ActiveCampaigns";
 import { MissionVisionValues } from "@/components/sections/MissionVisionValues";
-import { DonorsRecognition } from "@/components/sections/DonorsRecognition";
 import { ExecutiveCommittee } from "@/components/sections/ExecutiveCommittee";
 import { AdvisoryBoard } from "@/components/sections/AdvisoryBoard";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { NewsUpdates } from "@/components/sections/NewsUpdates";
 import { PartnerOrganizations } from "@/components/sections/PartnerOrganizations";
 import { CommunityCTA } from "@/components/sections/CommunityCTA";
 
@@ -49,14 +46,8 @@ export default function HomePage() {
       {/* 04. Ongoing Activities */}
       <OngoingActivities />
 
-      {/* 05. Active Campaigns */}
-      <ActiveCampaigns />
-
       {/* 07. Mission, Vision & Values */}
       <MissionVisionValues />
-
-      {/* 08. Donors & Recognition */}
-      <DonorsRecognition />
 
       {/* 09. Executive Committee */}
       <ExecutiveCommittee />
@@ -66,9 +57,6 @@ export default function HomePage() {
 
       {/* 11. Testimonials */}
       <Testimonials />
-
-      {/* 12. News & Updates */}
-      <NewsUpdates />
 
       {/* 13. Partner Organizations */}
       <PartnerOrganizations />

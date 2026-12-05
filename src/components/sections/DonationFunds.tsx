@@ -6,7 +6,6 @@ import { ArrowRight } from "lucide-react";
 import { DEMO_DONATION_FUNDS, DEMO_FUNDS_HEADER } from "@/data/funds.mock";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { SafeImage } from "@/components/ui/SafeImage";
-import { cn } from "@/lib/utils/cn";
 
 const AUTO_SLIDE_MS = 5000;
 
@@ -145,7 +144,7 @@ export function DonationFunds() {
                   style={{ width: `${100 / total}%` }}
                   className="shrink-0 px-1 sm:px-2.5"
                 >
-                  <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E8ECE8] bg-white shadow-[0_6px_24px_rgba(32,41,35,0.06)] transition-all duration-200 hover:border-[#028D47]/40 hover:shadow-[0_12px_30px_rgba(32,41,35,0.09)]">
+                  <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E8ECE8] bg-white transition-colors duration-200 hover:border-[#028D47]/45">
                     <div>
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8F9F7]">
                         <SafeImage
@@ -203,26 +202,6 @@ export function DonationFunds() {
               <path d="M9 18l6-6-6-6" />
             </svg>
           </button>
-
-          {/* Subtle Slide Indicators */}
-          {maxIndex > 0 ? (
-            <div className="mt-4 flex items-center justify-center gap-1.5">
-              {Array.from({ length: maxIndex + 1 }).map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setCurrentIndex(idx)}
-                  aria-label={`স্লাইড ${idx + 1}`}
-                  className={cn(
-                    "h-1.5 cursor-pointer rounded-full transition-all",
-                    safeIndex === idx
-                      ? "w-6 bg-[#028D47]"
-                      : "w-1.5 bg-[#D5DDD5] hover:bg-[#929A94]",
-                  )}
-                />
-              ))}
-            </div>
-          ) : null}
         </div>
       </div>
     </section>
