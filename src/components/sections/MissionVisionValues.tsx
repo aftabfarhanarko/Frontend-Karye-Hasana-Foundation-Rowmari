@@ -25,7 +25,7 @@ export function MissionVisionValues() {
   return (
     <section
       aria-labelledby="mission-vision-values-heading"
-      className="border-b border-[#E8ECE8] bg-white py-10 sm:py-14 lg:py-16"
+      className="border-b border-[#E8ECE8] bg-white py-6 sm:py-10 lg:py-12"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-6 lg:px-8">
         <h2

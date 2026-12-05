@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/donate`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${SITE_URL}/qard-hasana`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/qard-hasana/contributors`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/financial-reports`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/committee`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/activities`, changeFrequency: "weekly", priority: 0.9 },

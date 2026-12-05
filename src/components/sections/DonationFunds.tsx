@@ -78,12 +78,12 @@ export function DonationFunds() {
   return (
     <section
       aria-label={DEMO_FUNDS_HEADER.title}
-      className="border-b border-[#E8ECE8] bg-white py-10 sm:py-14 lg:py-16"
+      className="border-b border-[#E8ECE8] bg-white py-6 sm:py-10 lg:py-12"
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         <div
           data-aos="fade-up"
-          className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left"
+          className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
         >
           <SectionHeader
             label={DEMO_FUNDS_HEADER.eyebrow}
@@ -92,13 +92,6 @@ export function DonationFunds() {
             align="center"
             className="sm:mx-0 sm:text-left"
           />
-          <Link
-            href={DEMO_FUNDS_HEADER.allFundsHref}
-            className="inline-flex min-h-[42px] w-fit shrink-0 items-center gap-2 rounded-[10px] border border-transparent bg-transparent px-4 py-2 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F8F6]"
-          >
-            <span>সকল তহবিল দেখুন</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
         </div>
 
         {/* Scrollbar-free Auto-Sliding Carousel (5s interval) */}
@@ -115,7 +108,7 @@ export function DonationFunds() {
             type="button"
             onClick={goPrev}
             aria-label="পূর্ববর্তী তহবিল"
-            className="absolute top-[38%] left-2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-transparent bg-transparent text-[#028D47] transition-colors hover:border-[#028D47] hover:bg-[#F8F8F6] sm:-left-4 sm:h-10 sm:w-10"
+            className="absolute top-[38%] left-2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#E8ECE8] bg-white/95 text-[#028D47] shadow-md backdrop-blur-xs transition-colors hover:border-[#028D47] hover:bg-white sm:-left-4 sm:h-10 sm:w-10"
           >
             <svg
               width="20"
@@ -172,7 +165,7 @@ export function DonationFunds() {
                     <div className="px-4 pb-4 sm:px-5 sm:pb-5">
                       <Link
                         href={fund.donateHref}
-                        className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[10px] border border-transparent bg-transparent px-5 py-2.5 text-sm font-semibold text-[#028D47] transition-colors hover:border-[#028D47] hover:bg-[#F2FBF6]"
+                        className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[10px] bg-[#028D47] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#027239]"
                       >
                         দান করুন
                       </Link>
@@ -188,7 +181,7 @@ export function DonationFunds() {
             type="button"
             onClick={goNext}
             aria-label="পরবর্তী তহবিল"
-            className="absolute top-[38%] right-2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-transparent bg-transparent text-[#028D47] transition-colors hover:border-[#028D47] hover:bg-[#F8F8F6] sm:-right-4 sm:h-10 sm:w-10"
+            className="absolute top-[38%] right-2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#E8ECE8] bg-white/95 text-[#028D47] shadow-md backdrop-blur-xs transition-colors hover:border-[#028D47] hover:bg-white sm:-right-4 sm:h-10 sm:w-10"
           >
             <svg
               width="20"
@@ -204,6 +197,16 @@ export function DonationFunds() {
               <path d="M9 18l6-6-6-6" />
             </svg>
           </button>
+        </div>
+
+        <div className="mt-7 flex justify-center">
+          <Link
+            href={DEMO_FUNDS_HEADER.allFundsHref}
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-[10px] border border-[#E8ECE8] bg-transparent px-4 py-2 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F8F6]"
+          >
+            <span>সকল তহবিল দেখুন</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

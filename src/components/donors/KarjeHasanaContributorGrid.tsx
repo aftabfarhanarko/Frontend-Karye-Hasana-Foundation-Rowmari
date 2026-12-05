@@ -1,0 +1,128 @@
+import { DEMO_KARJE_HASANA_CONTRIBUTORS } from "@/data/donors.mock";
+import { SafeImage } from "@/components/ui/SafeImage";
+import { formatBdt } from "@/lib/utils/format";
+import { cn } from "@/lib/utils/cn";
+
+interface KarjeHasanaContributorGridProps {
+  contributors: typeof DEMO_KARJE_HASANA_CONTRIBUTORS;
+  className?: string;
+}
+
+export function KarjeHasanaContributorGrid({
+  contributors,
+  className,
+}: KarjeHasanaContributorGridProps) {
+  return (
+    <div
+      id="karje-hasana-contributors"
+      className={cn(
+        "grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-5 sm:gap-y-6 lg:grid-cols-4",
+        className,
+      )}
+    >
+      {contributors.map((contributor, idx) => {
+        const isEmerald = idx % 2 === 1;
+
+        return (
+          <div
+            key={contributor.id}
+            data-aos="fade-up"
+            data-aos-delay={String(idx * 45)}
+            className="pt-8 sm:pt-10"
+          >
+            <article
+              className={cn(
+                "group relative flex h-full flex-col items-center overflow-visible rounded-2xl border-2 px-3 pb-4 text-center transition-all duration-300 hover:-translate-y-1 sm:px-4 sm:pb-5",
+                isEmerald
+                  ? "border-[#028D47]/45 bg-gradient-to-b from-[#D9F1E3] via-[#EAF8F0] to-white shadow-[0_10px_30px_rgba(2,141,71,0.14)] hover:border-[#028D47] hover:shadow-[0_16px_38px_rgba(2,141,71,0.24)]"
+                  : "border-[#780107]/40 bg-gradient-to-b from-[#F6D9DA] via-[#FBEAEA] to-white shadow-[0_10px_30px_rgba(120,1,7,0.13)] hover:border-[#780107] hover:shadow-[0_16px_38px_rgba(120,1,7,0.24)]",
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none absolute inset-x-6 top-0 h-1 rounded-b-full",
+                  isEmerald ? "bg-[#028D47]" : "bg-[#780107]",
+                )}
+              />
+
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 100 100"
+                className={cn(
+                  "pointer-events-none absolute -bottom-4 -right-4 h-28 w-28 opacity-[0.07] transition-opacity duration-300 group-hover:opacity-[0.12]",
+                  isEmerald ? "text-[#028D47]" : "text-[#780107]",
+                )}
+                fill="currentColor"
+              >
+                <path d="M62 8a42 42 0 1 0 30 70A34 34 0 0 1 62 8Z" />
+                <path d="m78 22 3.6 7.8 8.4 1-6.2 5.8 1.7 8.4-7.5-4.2-7.5 4.2 1.7-8.4-6.2-5.8 8.4-1Z" />
+              </svg>
+
+              <div
+                className={cn(
+                  "relative z-10 -mt-8 mb-3 h-16 w-16 shrink-0 overflow-hidden rounded-full border-[3px] bg-white ring-4 ring-white transition-transform duration-300 group-hover:scale-105 sm:-mt-10 sm:mb-3.5 sm:h-[76px] sm:w-[76px]",
+                  isEmerald
+                    ? "border-[#028D47] shadow-[0_6px_18px_rgba(2,141,71,0.35)]"
+                    : "border-[#780107] shadow-[0_6px_18px_rgba(120,1,7,0.35)]",
+                )}
+              >
+                <SafeImage
+                  src={contributor.imageUrl}
+                  fallbackSrc="/images/avatar-placeholder.svg"
+                  alt={contributor.name}
+                  fill
+                  sizes="80px"
+                  className="object-cover object-top"
+                />
+              </div>
+
+              <h3 className="relative z-10 line-clamp-1 text-[13.5px] font-bold leading-snug text-[#1F1F1F] sm:text-[15.5px]">
+                {contributor.name}
+              </h3>
+
+              <span
+                className={cn(
+                  "relative z-10 mt-2 inline-flex items-center rounded-full px-3.5 py-1 text-[14px] font-extrabold tracking-tight text-white shadow-sm sm:px-4 sm:py-1 sm:text-[17px]",
+                  isEmerald ? "bg-[#028D47]" : "bg-[#780107]",
+                )}
+              >
+                {formatBdt(contributor.amountBdt)}
+              </span>
+
+              <div
+                className={cn(
+                  "relative z-10 mt-3.5 grid w-full grid-cols-2 divide-x rounded-xl border bg-white/95 px-1 py-2 text-[10px] shadow-sm backdrop-blur-sm sm:grid-cols-3 sm:py-2.5 sm:text-[11px]",
+                  isEmerald
+                    ? "divide-[#028D47]/25 border-[#028D47]/25"
+                    : "divide-[#780107]/25 border-[#780107]/25",
+                )}
+              >
+                <div className="px-1">
+                  <p className="text-[#69736D]">পেমেন্ট মাধ্যম:</p>
+                  <p className="mt-0.5 font-semibold text-[#1F1F1F]">
+                    {contributor.paymentMethod}
+                  </p>
+                </div>
+
+                <div className="hidden px-1 sm:block">
+                  <p className="text-[#69736D]">ট্রানজেকশন:</p>
+                  <p className="font-en mt-0.5 truncate font-semibold text-[#1F1F1F]">
+                    {contributor.transactionId}
+                  </p>
+                </div>
+
+                <div className="px-1">
+                  <p className="text-[#69736D]">তারিখ:</p>
+                  <p className="mt-0.5 truncate font-semibold text-[#1F1F1F]">
+                    {contributor.contributedAt}
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        );
+      })}
+    </div>
+  );
+}

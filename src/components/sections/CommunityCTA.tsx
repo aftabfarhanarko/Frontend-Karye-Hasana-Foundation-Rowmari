@@ -5,7 +5,7 @@ export function CommunityCTA() {
   return (
     <section
       aria-label="মানবতার কল্যাণে অংশগ্রহণ"
-      className="bg-white py-12 sm:py-16 lg:py-20"
+      className="bg-white py-6 sm:py-10 lg:py-12"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-6 lg:px-8">
         <div
@@ -26,7 +26,7 @@ export function CommunityCTA() {
           <div className="mt-7 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
             <Link
               href="/donate"
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] border border-transparent bg-transparent px-6 py-3 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F8F6] sm:w-auto sm:text-base"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#780107] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#5D0105] sm:w-auto sm:text-base"
             >
               <HeartHandshake className="h-4 w-4" aria-hidden="true" />
               <span>অনুদান প্রদান করুন</span>
@@ -34,7 +34,7 @@ export function CommunityCTA() {
 
             <Link
               href="/contact"
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] border border-transparent bg-transparent px-6 py-3 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F8F6] sm:w-auto sm:text-base"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] border border-[#E8ECE8] bg-white px-6 py-3 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F8F6] sm:w-auto sm:text-base"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               <span>যোগাযোগ করুন</span>

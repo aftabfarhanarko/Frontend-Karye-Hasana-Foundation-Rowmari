@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { DEMO_ADVISORY_BOARD } from "@/data/advisors.mock";
 import { getAllAdvisors } from "@/lib/data";
 import { InternalPageHeader } from "@/components/shared/InternalPageHeader";
-import { AdvisorCard } from "@/components/advisors/AdvisorCard";
+import { AdvisoryMemberCards } from "@/components/advisors/AdvisoryMemberCards";
 import { CTASection } from "@/components/sections/CTASection";
 
 export const metadata: Metadata = {
@@ -15,14 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function AdvisorsPage() {
-  const existing = getAllAdvisors();
-  const advisors = existing.map((item, idx) => {
-    const sample = DEMO_ADVISORY_BOARD[idx];
-    return {
-      ...item,
-      profileImageUrl: sample?.portraitUrl ?? "/images/avatar-placeholder.svg",
-    };
-  });
+  const advisors = getAllAdvisors();
 
   return (
     <div className="bg-white text-[#1F1F1F]">
@@ -44,11 +36,7 @@ export default function AdvisorsPage() {
 
       <section className="border-b border-[#E7EBE7] bg-white py-10 sm:py-14">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {advisors.map((advisor) => (
-              <AdvisorCard key={advisor.id} advisor={advisor} />
-            ))}
-          </div>
+          <AdvisoryMemberCards advisors={advisors} />
         </div>
       </section>
 

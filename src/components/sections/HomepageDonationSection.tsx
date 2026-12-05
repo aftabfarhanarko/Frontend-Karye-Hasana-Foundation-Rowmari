@@ -11,7 +11,7 @@ export function HomepageDonationSection({ initialFunds }: HomepageDonationSectio
     <section
       id="quick-donate"
       aria-label="যেকোনো অনুদান প্রদান করুন"
-      className="relative z-20 -mt-8 bg-transparent pb-6 pt-0 sm:-mt-12 sm:pb-12 lg:-mt-20 lg:pb-14"
+      className="relative z-20 -mt-8 bg-transparent pb-4 pt-0 sm:-mt-12 sm:pb-8 lg:-mt-20 lg:pb-10"
     >
       <div className="mx-auto max-w-5xl px-3 sm:px-6 lg:px-8">
         <MotionReveal>

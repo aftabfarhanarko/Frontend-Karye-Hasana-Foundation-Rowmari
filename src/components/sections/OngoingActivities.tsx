@@ -81,13 +81,10 @@ export function OngoingActivities() {
   return (
     <section
       aria-label={DEMO_ACTIVITIES_HEADER.title}
-      className="border-b border-[#E8ECE8] bg-white py-10 sm:py-14 lg:py-16"
+      className="border-b border-[#E8ECE8] bg-white py-6 sm:py-10 lg:py-12"
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-        <div
-          data-aos="fade-up"
-          className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left"
-        >
+        <div data-aos="fade-up">
           <SectionHeader
             label={DEMO_ACTIVITIES_HEADER.eyebrow}
             heading={DEMO_ACTIVITIES_HEADER.title}
@@ -95,13 +92,6 @@ export function OngoingActivities() {
             align="center"
             className="sm:mx-0 sm:text-left"
           />
-          <Link
-            href={DEMO_ACTIVITIES_HEADER.ctaHref}
-            className="inline-flex min-h-[42px] w-fit shrink-0 items-center gap-2 rounded-[10px] border border-transparent bg-transparent px-4 py-2 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F8F6]"
-          >
-            <span>{DEMO_ACTIVITIES_HEADER.ctaLabel}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
         </div>
 
         {/* Auto-sliding Carousel: 4 on desktop/laptop, 2 on tablet, 1 on mobile */}
@@ -118,7 +108,7 @@ export function OngoingActivities() {
             type="button"
             onClick={goPrev}
             aria-label="পূর্ববর্তী কার্যক্রম"
-            className="absolute top-[40%] left-2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-transparent bg-transparent text-[#028D47] transition-colors hover:border-[#028D47] hover:bg-[#F8F8F6] sm:-left-4 sm:h-10 sm:w-10"
+            className="absolute top-[40%] left-2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#E8ECE8] bg-white/95 text-[#028D47] shadow-md backdrop-blur-xs transition-colors hover:border-[#028D47] hover:bg-white sm:-left-4 sm:h-10 sm:w-10"
           >
             <svg
               width="20"
@@ -166,7 +156,7 @@ export function OngoingActivities() {
                           </div>
                         </Link>
 
-                        <div className="px-4 pt-4 pb-3 text-center sm:px-5 sm:text-left">
+                        <div className="px-4 pt-4 pb-3 sm:px-5">
                           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C88A1E]">
                             <Rocket className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>{activity.category}</span>
@@ -185,7 +175,7 @@ export function OngoingActivities() {
                       <div className="px-4 pt-1 pb-4 sm:px-5 sm:pb-5">
                         <Link
                           href={detailHref}
-                          className="inline-flex min-h-[42px] w-full items-center justify-center rounded-[10px] border border-transparent bg-transparent px-4 py-2 text-sm font-semibold text-[#028D47] transition-colors hover:border-[#028D47] hover:bg-[#F2FBF6]"
+                          className="inline-flex min-h-[42px] w-full items-center justify-center rounded-[10px] border border-[#028D47]/45 bg-[#F2FBF6] px-4 py-2 text-sm font-semibold text-[#028D47] transition-colors hover:border-[#028D47] hover:bg-[#028D47] hover:text-white"
                         >
                           বিস্তারিত দেখুন
                         </Link>
@@ -202,7 +192,7 @@ export function OngoingActivities() {
             type="button"
             onClick={goNext}
             aria-label="পরবর্তী কার্যক্রম"
-            className="absolute top-[40%] right-2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-transparent bg-transparent text-[#028D47] transition-colors hover:border-[#028D47] hover:bg-[#F8F8F6] sm:-right-4 sm:h-10 sm:w-10"
+            className="absolute top-[40%] right-2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#E8ECE8] bg-white/95 text-[#028D47] shadow-md backdrop-blur-xs transition-colors hover:border-[#028D47] hover:bg-white sm:-right-4 sm:h-10 sm:w-10"
           >
             <svg
               width="20"
@@ -218,6 +208,16 @@ export function OngoingActivities() {
               <path d="M9 18l6-6-6-6" />
             </svg>
           </button>
+        </div>
+
+        <div className="mt-7 flex justify-center">
+          <Link
+            href={DEMO_ACTIVITIES_HEADER.ctaHref}
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-[10px] border border-[#E8ECE8] bg-transparent px-4 py-2 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F8F6]"
+          >
+            <span>{DEMO_ACTIVITIES_HEADER.ctaLabel}</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

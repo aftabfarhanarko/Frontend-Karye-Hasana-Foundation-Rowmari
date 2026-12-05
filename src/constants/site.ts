@@ -41,6 +41,8 @@ export const SITE_BRAND = {
   copyrightBn: "কর্জে হাসানা ফাউন্ডেশন রৌমারী। সর্বস্বত্ব সংরক্ষিত।",
 } as const;
 
+export const KARJE_HASANA_CONTRIBUTORS_PATH = "/qard-hasana/contributors";
+
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { label: "হোম", href: "/" },
   { label: "আমাদের সম্পর্কে", href: "/about" },
@@ -50,6 +52,7 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
 ];
 
 export const MORE_NAV_ITEMS: NavItem[] = [
+  { label: "কর্জে হাসানা তহবিলে অনুদানকারী", href: KARJE_HASANA_CONTRIBUTORS_PATH },
   { label: "আর্থিক প্রতিবেদন", href: "/financial-reports" },
   { label: "কার্যনির্বাহী কমিটি", href: "/committee" },
   { label: "সম্মানিত উপদেষ্টামণ্ডলী", href: "/advisors" },
@@ -65,6 +68,12 @@ export const MOBILE_SIDEBAR_ITEMS: SidebarNavItem[] = [
     labelBn: "কর্জে হাসানার জন্য আবেদন",
     labelEn: "Apply for Qard Hasana",
     href: "/qard-hasana",
+    icon: "hand-coins",
+  },
+  {
+    labelBn: "কর্জে হাসানা তহবিলে অনুদানকারী",
+    labelEn: "Qard Hasana Contributors",
+    href: KARJE_HASANA_CONTRIBUTORS_PATH,
     icon: "hand-coins",
   },
   {
