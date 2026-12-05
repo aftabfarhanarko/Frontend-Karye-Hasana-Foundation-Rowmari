@@ -14,6 +14,7 @@ export function PartnerOrganizations() {
             label={DEMO_PARTNERS_HEADER.eyebrow}
             heading={DEMO_PARTNERS_HEADER.title}
             subtitle={DEMO_PARTNERS_HEADER.subtitle}
+            align="center"
           />
         </div>
 
@@ -24,7 +25,7 @@ export function PartnerOrganizations() {
               key={partner.id}
               data-aos="fade-up"
               data-aos-delay={String(idx * 65)}
-              className="group flex items-start gap-3.5 py-5 transition-colors sm:rounded-[12px] sm:border sm:border-[#E8ECE8] sm:bg-white sm:p-5 sm:hover:border-[#780107]/35"
+              className="group flex flex-col items-center gap-3.5 py-5 text-center transition-colors sm:flex-row sm:items-start sm:rounded-[12px] sm:border sm:border-[#E8ECE8] sm:bg-white sm:p-5 sm:text-left sm:hover:border-[#780107]/35"
             >
               <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-[10px]">
                 <Image

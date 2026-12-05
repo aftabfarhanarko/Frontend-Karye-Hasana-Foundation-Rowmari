@@ -10,7 +10,6 @@ import { DonationFunds } from "@/components/sections/DonationFunds";
 import { MissionVisionValues } from "@/components/sections/MissionVisionValues";
 import { ExecutiveCommittee } from "@/components/sections/ExecutiveCommittee";
 import { AdvisoryBoard } from "@/components/sections/AdvisoryBoard";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { PartnerOrganizations } from "@/components/sections/PartnerOrganizations";
 import { CommunityCTA } from "@/components/sections/CommunityCTA";
 
@@ -54,9 +53,6 @@ export default function HomePage() {
 
       {/* 10. Advisory Board */}
       <AdvisoryBoard />
-
-      {/* 11. Testimonials */}
-      <Testimonials />
 
       {/* 13. Partner Organizations */}
       <PartnerOrganizations />

@@ -12,11 +12,9 @@ export interface KarjeHasanaContributorMock {
 
 export const DEMO_KARJE_HASANA_CONTRIBUTORS_HEADER = {
   eyebrow: "KARJE HASANA FUND",
-  title: "কর্জে হাসানা তহবিলে অবদানকারীগণ",
+  title: "কর্জে হাসানা তহবিলে অনুদান কারী",
   subtitle:
     "যাঁদের আন্তরিক আর্থিক অবদানে সুদমুক্ত কর্জে হাসানা ও মানবিক সহায়তা কার্যক্রম পরিচালিত হচ্ছে।",
-  ctaLabel: "তহবিলের হিসাব দেখুন",
-  ctaHref: "/financial-reports",
 } as const;
 
 export const DEMO_KARJE_HASANA_CONTRIBUTORS: KarjeHasanaContributorMock[] = [

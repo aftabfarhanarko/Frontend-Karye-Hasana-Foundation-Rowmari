@@ -1,5 +1,7 @@
-import Link from "next/link";
+"use client";
+
 import { ArrowRight } from "lucide-react";
+import { useState } from "react";
 import {
   DEMO_KARJE_HASANA_CONTRIBUTORS,
   DEMO_KARJE_HASANA_CONTRIBUTORS_HEADER,
@@ -9,34 +11,39 @@ import { SafeImage } from "@/components/ui/SafeImage";
 import { formatBdt } from "@/lib/utils/format";
 import { cn } from "@/lib/utils/cn";
 
+const INITIAL_VISIBLE_CONTRIBUTORS = 4;
+
 export function KarjeHasanaContributors() {
+  const [showAll, setShowAll] = useState(false);
+  const contributors = showAll
+    ? DEMO_KARJE_HASANA_CONTRIBUTORS
+    : DEMO_KARJE_HASANA_CONTRIBUTORS.slice(0, INITIAL_VISIBLE_CONTRIBUTORS);
+
   return (
     <section
       aria-label={DEMO_KARJE_HASANA_CONTRIBUTORS_HEADER.title}
       className="border-b border-[#E8ECE8] bg-white py-10 sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-        <div
-          data-aos="fade-up"
-          className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
-        >
+        <div data-aos="fade-up">
           <SectionHeader
             label={DEMO_KARJE_HASANA_CONTRIBUTORS_HEADER.eyebrow}
             heading={DEMO_KARJE_HASANA_CONTRIBUTORS_HEADER.title}
             subtitle={DEMO_KARJE_HASANA_CONTRIBUTORS_HEADER.subtitle}
+            align="center"
           />
-          <Link
-            href={DEMO_KARJE_HASANA_CONTRIBUTORS_HEADER.ctaHref}
-            className="inline-flex min-h-[42px] w-fit shrink-0 items-center gap-2 rounded-[10px] border border-[#E8ECE8] bg-white px-4 py-2 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F8F6]"
-          >
-            <span>{DEMO_KARJE_HASANA_CONTRIBUTORS_HEADER.ctaLabel}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
         </div>
 
+        <p className="mt-6 text-center text-sm font-medium text-[#647067] sm:mt-8">
+          মোট {DEMO_KARJE_HASANA_CONTRIBUTORS.length.toLocaleString("bn-BD")} জন অবদানকারী
+        </p>
+
         {/* 2 columns on mobile, 4 columns on desktop */}
-        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-4 sm:mt-8 sm:gap-x-5 sm:gap-y-6 lg:grid-cols-4">
-          {DEMO_KARJE_HASANA_CONTRIBUTORS.map((contributor, idx) => {
+        <div
+          id="karje-hasana-contributors"
+          className="mt-3 grid grid-cols-2 gap-x-3 gap-y-4 sm:mt-4 sm:gap-x-5 sm:gap-y-6 lg:grid-cols-4"
+        >
+          {contributors.map((contributor, idx) => {
             const isEmerald = idx % 2 === 1;
 
             return (
@@ -145,6 +152,24 @@ export function KarjeHasanaContributors() {
             );
           })}
         </div>
+
+        {DEMO_KARJE_HASANA_CONTRIBUTORS.length > INITIAL_VISIBLE_CONTRIBUTORS ? (
+          <div className="mt-7 flex justify-center">
+            <button
+              type="button"
+              aria-expanded={showAll}
+              aria-controls="karje-hasana-contributors"
+              onClick={() => setShowAll((previous) => !previous)}
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-[10px] border border-[#E8ECE8] bg-transparent px-4 py-2 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F8F6]"
+            >
+              <span>{showAll ? "কম দেখুন" : "সব দেখুন"}</span>
+              <ArrowRight
+                className={cn("h-4 w-4 transition-transform", showAll && "rotate-[-90deg]")}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+        ) : null}
       </div>
     </section>
   );

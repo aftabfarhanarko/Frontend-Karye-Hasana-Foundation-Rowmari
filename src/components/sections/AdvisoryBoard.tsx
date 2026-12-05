@@ -16,16 +16,18 @@ export function AdvisoryBoard() {
       <div className="mx-auto max-w-[1240px] px-5 sm:px-6 lg:px-8">
         <div
           data-aos="fade-up"
-          className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
+          className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left"
         >
           <SectionHeader
             label={DEMO_ADVISORS_HEADER.eyebrow}
             heading={DEMO_ADVISORS_HEADER.title}
             subtitle={DEMO_ADVISORS_HEADER.subtitle}
+            align="center"
+            className="sm:mx-0 sm:text-left"
           />
           <Link
             href={DEMO_ADVISORS_HEADER.viewAllHref}
-            className="inline-flex min-h-[44px] w-fit shrink-0 items-center gap-2 rounded-[10px] border border-[#E8ECE8] bg-white px-4 py-2 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F8F6]"
+            className="inline-flex min-h-[44px] w-fit shrink-0 items-center gap-2 rounded-[10px] border border-transparent bg-transparent px-4 py-2 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F8F6]"
           >
             <span>{DEMO_ADVISORS_HEADER.viewAllLabel}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -58,7 +60,7 @@ export function AdvisoryBoard() {
                 </span>
               </div>
 
-              <div className="flex flex-1 flex-col p-5">
+              <div className="flex flex-1 flex-col p-5 text-center sm:text-left">
                 <p className="text-xs font-semibold leading-relaxed text-[#780107]">
                   {advisor.designation}
                 </p>
@@ -74,7 +76,7 @@ export function AdvisoryBoard() {
 
                 <Link
                   href={`/advisors/${advisor.slug}`}
-                  className="mt-4 inline-flex min-h-10 items-center justify-between gap-2 border-t border-[#E8ECE8] pt-3 text-sm font-semibold text-[#780107] transition-colors hover:text-[#028D47]"
+                  className="mt-4 inline-flex min-h-10 items-center justify-center gap-2 border-t border-[#E8ECE8] pt-3 text-sm font-semibold text-[#780107] transition-colors hover:text-[#028D47] sm:justify-between"
                 >
                   <span>পরিচিতি দেখুন</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />

@@ -39,16 +39,18 @@ export function FinancialTransparency() {
       <div className="mx-auto max-w-[1240px] px-5 sm:px-6 lg:px-8">
         <div
           data-aos="fade-up"
-          className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
+          className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left"
         >
           <SectionHeader
             label={DEMO_FINANCIAL_HEADER.eyebrow}
             heading={DEMO_FINANCIAL_HEADER.title}
             subtitle={DEMO_FINANCIAL_HEADER.subtitle}
+            align="center"
+            className="sm:mx-0 sm:text-left"
           />
           <Link
             href={DEMO_FINANCIAL_HEADER.ctaHref}
-            className="inline-flex min-h-[44px] w-fit shrink-0 items-center gap-2 rounded-[10px] border border-[#E8ECE8] bg-white px-4 py-2 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F8F6]"
+            className="inline-flex min-h-[44px] w-fit shrink-0 items-center gap-2 self-center rounded-[10px] border border-transparent bg-transparent px-4 py-2 text-sm font-semibold text-[#780107] transition-colors hover:border-[#780107] hover:bg-[#F8F8F6] sm:self-auto"
           >
             <span>{DEMO_FINANCIAL_HEADER.ctaLabel}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -72,7 +74,7 @@ export function FinancialTransparency() {
                   aria-hidden="true"
                   className={`absolute inset-x-0 top-0 h-1 ${tone.accent}`}
                 />
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-center gap-3 sm:justify-between">
                   <span
                     className={`flex h-11 w-11 items-center justify-center rounded-xl ${tone.icon}`}
                   >
@@ -83,16 +85,16 @@ export function FinancialTransparency() {
                   </span>
                 </div>
                 <div className="mt-5 flex flex-1 flex-col">
-                  <h3 className="min-h-12 text-[16px] font-semibold leading-[1.55] text-[#263238] sm:text-[17px]">
+                  <h3 className="min-h-12 text-center text-[16px] font-semibold leading-[1.55] text-[#263238] sm:text-left sm:text-[17px]">
                     {metric.label}
                   </h3>
-                  <p className={cn("mt-3 text-[25px] font-bold tracking-tight tabular-nums sm:text-[28px]", tone.amount)}>
+                  <p className={cn("mt-3 text-center text-[25px] font-bold tracking-tight tabular-nums sm:text-left sm:text-[28px]", tone.amount)}>
                     <CountUpNumber
                       value={Math.abs(metric.amountBdt)}
                       prefix={metric.prefix ?? "৳ "}
                     />
                   </p>
-                  <p className="mt-auto border-t border-[#EEF1F4] pt-3 text-[13px] leading-[1.65] text-[#647067]">
+                  <p className="mt-auto border-t border-[#EEF1F4] pt-3 text-center text-[13px] leading-[1.65] text-[#647067] sm:text-left">
                     {metric.supportingText}
                   </p>
                 </div>
