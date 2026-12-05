@@ -14,7 +14,6 @@ export type SidebarIconKey =
   | "layers"
   | "hand-coins"
   | "bar-chart"
-  | "donor-users"
   | "committee"
   | "megaphone"
   | "image"
@@ -52,10 +51,8 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
 
 export const MORE_NAV_ITEMS: NavItem[] = [
   { label: "আর্থিক প্রতিবেদন", href: "/financial-reports" },
-  { label: "দানকারী সদস্য", href: "/donors" },
   { label: "কার্যনির্বাহী কমিটি", href: "/committee" },
   { label: "সম্মানিত উপদেষ্টামণ্ডলী", href: "/advisors" },
-  { label: "উপকারভোগীর গল্প", href: "/beneficiary-stories" },
   { label: "নোটিশ ও বিজ্ঞপ্তি", href: "/notices" },
   { label: "কার্যক্রমের গ্যালারি", href: "/gallery" },
 ];
@@ -78,7 +75,6 @@ export const MOBILE_SIDEBAR_ITEMS: SidebarNavItem[] = [
     href: "/financial-reports",
     icon: "bar-chart",
   },
-  { labelBn: "দানকারী সদস্য", labelEn: "Donor Members", href: "/donors", icon: "donor-users" },
   {
     labelBn: "কার্যনির্বাহী কমিটি",
     labelEn: "Executive Committee",
@@ -90,12 +86,6 @@ export const MOBILE_SIDEBAR_ITEMS: SidebarNavItem[] = [
     labelEn: "Advisory Board",
     href: "/advisors",
     icon: "users",
-  },
-  {
-    labelBn: "উপকারভোগীর গল্প",
-    labelEn: "Beneficiary Stories",
-    href: "/beneficiary-stories",
-    icon: "layers",
   },
   { labelBn: "নোটিশ", labelEn: "Notices", href: "/notices", icon: "megaphone" },
   { labelBn: "কার্যক্রমের ছবি", labelEn: "Activity Gallery", href: "/gallery", icon: "image" },
@@ -117,7 +107,6 @@ export const FOOTER_QUICK_LINKS: NavItem[] = [
 
 export const FOOTER_SUPPORT_LINKS: NavItem[] = [
   { label: "অনুদান প্রদান করুন", href: "/donate" },
-  { label: "দাতা সদস্য ও স্বীকৃতি", href: "/donors" },
   { label: "নোটিশ ও বিজ্ঞপ্তি", href: "/notices" },
   { label: "কার্যক্রমের ছবি", href: "/gallery" },
   { label: "যোগাযোগ ও সহায়তা", href: "/contact" },

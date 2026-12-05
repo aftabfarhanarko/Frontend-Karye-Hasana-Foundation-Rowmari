@@ -7,7 +7,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Zustand, React H
 ```text
 src/
 ├── app/                          # Next.js App Router Routes
-│   ├── (public routes)           # /, /about, /activities, /qard-hasana, /financial-reports, /donors, /committee, /notices, /gallery, /advisors, /beneficiary-stories, /contact, /donate, /account
+│   ├── (public routes)           # /, /about, /activities, /qard-hasana, /financial-reports, /committee, /notices, /gallery, /advisors, /contact, /donate, /account
 │   └── dashboard/                # বিচ্ছিন্ন Super Admin Workspace (/dashboard/*)
 │       ├── _components/
 │       │   ├── charts/           # Recharts ভিজ্যুয়ালাইজেশন (OverviewCharts)

@@ -2,11 +2,9 @@ import type {
   Activity,
   ActivityGalleryItem,
   Advisor,
-  BeneficiaryStory,
   CommitteeMember,
   CommunityTestimonial,
   DonationFund,
-  DonorContributor,
   FinancialAuditSummary,
   FinancialLedgerItem,
   FundraisingCampaign,
@@ -203,7 +201,7 @@ export const SHOWCASE_IMPACT_STATS: ImpactStatisticsResponse = {
   subtitle:
     "আপনার প্রতিটি অনুদান ও কর্জে হাসানা সহায়তা মাঠ পর্যায়ে যাচাইকৃত মানুষের জীবনে বাস্তব পরিবর্তন এনে দিচ্ছে।",
   ctaLabel: "বিস্তারিত দেখুন",
-  ctaHref: "/beneficiary-stories",
+  ctaHref: "/about",
   items: [
     {
       id: "stat-beneficiaries",
@@ -235,85 +233,6 @@ export const SHOWCASE_IMPACT_STATS: ImpactStatisticsResponse = {
     },
   ],
 };
-
-export const SHOWCASE_BENEFICIARY_STORIES: BeneficiaryStory[] = [
-  {
-    id: "story-1",
-    slug: "rohmot-ali-self-reliance-livestock",
-    title: "সুদমুক্ত কর্জে হাসানা ও সেলাই মেশিনে স্বনির্ভর রাবেয়া খাতুন",
-    shortDescription:
-      "স্বামী হারানোর পর দুই সন্তান নিয়ে চরম অনিশ্চয়তায় ছিলেন রাবেয়া খাতুন। ফাউন্ডেশনের স্বনির্ভরতা তহবিল থেকে সহায়তা পেয়ে তিনি এখন নিয়মিত উপার্জন করছেন।",
-    fullStory:
-      "রৌমারী সদর ইউনিয়নের বাসিন্দা রাবেয়া খাতুন বন্যায় ঘরবাড়ি ও আয়ের একমাত্র পথ হারিয়ে বিপাকে পড়েন। স্থানীয় স্বেচ্ছাসেবকদের যাচাই শেষে তাঁকে কর্জে হাসানা ফাউন্ডেশন রৌমারীর স্বনির্ভরতা তহবিল থেকে একটি আধুনিক সেলাই মেশিন এবং প্রাথমিক কাপড়ের পুঁজি প্রদান করা হয়।\n\nবর্তমানে তিনি নিজ বাড়িতে বসেই প্রতিবেশীদের পোশাক সেলাই করে মাসে সন্তোষজনক আয় করছেন এবং তাঁর দুই সন্তান নিয়মিত বিদ্যালয়ে যাচ্ছে।",
-    imageUrl: "/images/about-community.jpg",
-    beneficiaryName: "রাবেয়া খাতুন",
-    beneficiaryAvatarUrl: "/images/about-community.jpg",
-    assistanceAmount: 18500,
-    assistanceLabel: "স্বনির্ভরতা সহায়তা",
-    category: "কর্জে হাসানা ও জীবিকায়ন",
-    location: "রৌমারী সদর, কুড়িগ্রাম",
-    completedAt: "2026-08-18",
-    isFeatured: true,
-    fundTitle: "কর্জে হাসানা (সুদমুক্ত ক্ষুদ্র ব্যবসা ও স্বনির্ভরতা) তহবিল",
-  },
-  {
-    id: "story-2",
-    slug: "mehedi-hasan-education-scholarship",
-    title: "মেধাবী শিক্ষার্থী মেহেদী হাসানের পড়াশোনা চালিয়ে যাওয়ার নতুন আশা",
-    shortDescription:
-      "আর্থিক সংকটে এসএসসি পরীক্ষার প্রস্তুতি থমকে যাওয়ার উপক্রম হয়েছিল মেহেদীর। ফাউন্ডেশনের শিক্ষা বৃত্তি তহবিল থেকে বই ও মাসিক বৃত্তি নিশ্চিত করা হয়েছে।",
-    fullStory:
-      "চরাঞ্চলের দিনমজুর পরিবারের সন্তান মেহেদী হাসান ছোটবেলা থেকেই পড়াশোনায় অত্যন্ত মনোযোগী। কিন্তু পরিবারের উপার্জন অনিয়মিত হওয়ায় মাধ্যমিক পর্যায়ে তাঁর পড়াশোনা বন্ধ হওয়ার ঝুঁকি তৈরি হয়।\n\nকর্জে হাসানা ফাউন্ডেশন রৌমারীর শিক্ষা সহায়তা টিম সরেজমিনে যাচাই করে মেহেদীকে বার্ষিক শিক্ষা বৃত্তির আওতায় আনে।",
-    imageUrl: "/images/about-community.jpg",
-    beneficiaryName: "মেহেদী হাসান",
-    beneficiaryAvatarUrl: "/images/hero-foundation.jpg",
-    assistanceAmount: 12000,
-    assistanceLabel: "শিক্ষা বৃত্তি সহায়তা",
-    category: "শিক্ষা সহায়তা",
-    location: "শৌলমারী চর, রৌমারী",
-    completedAt: "2026-09-05",
-    isFeatured: true,
-    fundTitle: "মেধাবী ও দরিদ্র শিক্ষার্থী শিক্ষা বৃত্তি তহবিল",
-  },
-  {
-    id: "story-3",
-    slug: "char-clean-water-tubewell-installation",
-    title: "চর বাঘমারায় বিশুদ্ধ পানির নলকূপ স্থাপন ও স্বাস্থ্য সুরক্ষা",
-    shortDescription:
-      "বর্ষায় দূষিত পানি পান করে পানিবাহিত রোগে ভুগছিলেন ৪০টিরও বেশি পরিবার। যৌথ অনুদানে উঁচু প্ল্যাটফর্মসহ গভীর নলকূপ স্থাপন করা হয়েছে।",
-    fullStory:
-      "নদীভাঙনকবলিত চর বাঘমারা এলাকায় নিরাপদ পানীয় জলের তীব্র সংকট ছিল। বন্যা পরবর্তী সময়ে পানিবাহিত রোগ প্রতিরোধে কর্জে হাসানা ফাউন্ডেশন রৌমারীর স্বাস্থ্য ও পানি সুরক্ষা কর্মসূচির আওতায় উঁচু কংক্রিট বেসসহ একটি গভীর নলকূপ স্থাপন করা হয়।",
-    imageUrl: "/images/story-growth-fund.jpg",
-    beneficiaryName: "চর বাঘমারা গ্রামবাসী",
-    beneficiaryAvatarUrl: "/images/story-growth-fund.jpg",
-    assistanceAmount: 34000,
-    assistanceLabel: "নলকূপ স্থাপন ব্যয়",
-    category: "বিশুদ্ধ পানি ও স্বাস্থ্য",
-    location: "চর বাঘমারা, রৌমারী",
-    completedAt: "2026-09-24",
-    isFeatured: true,
-    fundTitle: "সাধারণ জনকল্যাণ ও চিকিৎসা সহায়তা তহবিল",
-  },
-  {
-    id: "story-4",
-    slug: "abdul-karim-medical-support",
-    title: "জরুরি চোখের চিকিৎসা ও ছানি অপারেশনে আলো ফিরে পেলেন আব্দুল করিম",
-    shortDescription:
-      "দৃষ্টিশক্তি হারিয়ে কর্মক্ষমতা হারিয়েছিলেন প্রবীণ আব্দুল করিম। ফাউন্ডেশনের চিকিৎসা তহবিলের সহায়তায় সফল অপারেশনের পর তিনি সুস্থ হয়ে ফিরেছেন।",
-    fullStory:
-      "বয়সজনিত ছানি রোগে দীর্ঘ দুই বছর ধরে দৃষ্টিশক্তি প্রায় হারিয়ে ফেলেছিলেন ৬৫ বছর বয়সী আব্দুল করিম। ফাউন্ডেশনের চিকিৎসা সহায়তা তহবিলের মাধ্যমে রংপুরে বিশেষজ্ঞ চক্ষু হাসপাতালে তাঁর অপারেশন ও ওষুধের ব্যবস্থা করা হয়।",
-    imageUrl: "/images/hero-foundation.jpg",
-    beneficiaryName: "আব্দুল করিম",
-    beneficiaryAvatarUrl: "/images/hero-foundation.jpg",
-    assistanceAmount: 15000,
-    assistanceLabel: "চিকিৎসা সহায়তা",
-    category: "স্বাস্থ্য ও চিকিৎসা",
-    location: "দাঁতভাঙ্গা, রৌমারী",
-    completedAt: "2026-10-12",
-    isFeatured: true,
-    fundTitle: "সাধারণ জনকল্যাণ ও চিকিৎসা সহায়তা তহবিল",
-  },
-];
 
 export const SHOWCASE_ACTIVITIES: Activity[] = [
   {
@@ -363,41 +282,6 @@ export const SHOWCASE_ACTIVITIES: Activity[] = [
     startDate: "2026-11-10",
     beneficiaryCount: 600,
     fundId: "fund-disaster-relief",
-  },
-];
-
-export const SHOWCASE_DONORS: DonorContributor[] = [
-  {
-    id: "donor-1",
-    name: "হাজী মো. আব্দুর রহমান",
-    tier: "আজীবন দাতা সদস্য",
-    contributionType: "কর্জে হাসানা তহবিল",
-    location: "রৌমারী, কুড়িগ্রাম",
-    sinceYear: "২০২২",
-  },
-  {
-    id: "donor-2",
-    name: "ডা. সাইফুল ইসলাম",
-    tier: "প্রধান পৃষ্ঠপোষক",
-    contributionType: "চিকিৎসা ও চক্ষু শিবির",
-    location: "ঢাকা",
-    sinceYear: "২০২৩",
-  },
-  {
-    id: "donor-3",
-    name: "মিসেস শামীমা আক্তার",
-    tier: "নিয়মিত দাতা সদস্য",
-    contributionType: "শিক্ষা বৃত্তি তহবিল",
-    location: "রংপুর",
-    sinceYear: "২০২৩",
-  },
-  {
-    id: "donor-4",
-    name: "ইঞ্জিনিয়ার মো. রাশেদুল হক",
-    tier: "পৃষ্ঠপোষক সদস্য",
-    contributionType: "নলকূপ ও ত্রাণ তহবিল",
-    location: "বগুড়া",
-    sinceYear: "২০২৪",
   },
 ];
 

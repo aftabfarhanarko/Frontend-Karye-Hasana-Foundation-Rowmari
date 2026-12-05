@@ -6,14 +6,12 @@ const MENU_LINKS = [
   { label: "হোম", href: "/" },
   { label: "আমাদের সম্পর্কে", href: "/about" },
   { label: "কার্যক্রমসমূহ", href: "/activities" },
-  { label: "উপকারভোগীর গল্প", href: "/beneficiary-stories" },
   { label: "কার্যক্রমের গ্যালারি", href: "/gallery" },
 ] as const;
 
 const JOIN_LINKS = [
   { label: "অনুদান প্রদান করুন", href: "/donate" },
   { label: "কর্জে হাসানার আবেদন", href: "/qard-hasana" },
-  { label: "দানকারী সদস্য", href: "/donors" },
   { label: "কার্যনির্বাহী কমিটি", href: "/committee" },
   { label: "সম্মানিত উপদেষ্টামণ্ডলী", href: "/advisors" },
 ] as const;

@@ -16,15 +16,25 @@ const ICON_MAP = {
   "disaster-relief": Umbrella,
 } as const;
 
-function getToneText(tone: FinancialMetricMock["tone"]) {
-  return tone === "primary" ? "text-[#780107]" : "text-[#028D47]";
+function getToneStyles(tone: FinancialMetricMock["tone"]) {
+  return tone === "primary"
+    ? {
+        accent: "bg-[#780107]",
+        icon: "bg-[#780107]/[0.07] text-[#780107]",
+        amount: "text-[#780107]",
+      }
+    : {
+        accent: "bg-[#028D47]",
+        icon: "bg-[#028D47]/[0.08] text-[#028D47]",
+        amount: "text-[#028D47]",
+      };
 }
 
 export function FinancialTransparency() {
   return (
     <section
       aria-label={DEMO_FINANCIAL_HEADER.title}
-      className="border-b border-[#E8ECE8] bg-white py-10 sm:py-14 lg:py-16"
+      className="border-b border-[#E8ECE8]  py-10 sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-6 lg:px-8">
         <div
@@ -45,42 +55,44 @@ export function FinancialTransparency() {
           </Link>
         </div>
 
-        {/* Open 4-column editorial layout matching the pillars divider design (no boxed cards) */}
         <div
           data-aos="fade-up"
           data-aos-delay="120"
-          className="mt-10 grid grid-cols-1 divide-y divide-[#E8ECE8] border-t border-[#E8ECE8] pt-2 lg:mt-12 lg:grid-cols-4 lg:divide-x lg:divide-y-0 lg:pt-0"
+          className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4 lg:gap-5"
         >
-          {DEMO_FINANCIAL_METRICS.map((metric, idx) => {
+          {DEMO_FINANCIAL_METRICS.map((metric) => {
             const Icon = ICON_MAP[metric.id];
-            const indexLabel = `0${idx + 1}`;
+            const tone = getToneStyles(metric.tone);
             return (
               <div
                 key={metric.id}
-                className="flex items-start gap-4 py-6 lg:px-6 lg:first:pl-0 lg:last:pr-0 lg:pt-8 lg:pb-2"
+                className="group relative flex min-h-[245px] flex-col overflow-hidden rounded-2xl border border-[#E5EAF0] bg-white p-5 shadow-[0_8px_24px_-18px_rgba(15,23,42,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-[#CDD6E0] hover:shadow-[0_18px_36px_-22px_rgba(15,23,42,0.35)] sm:p-6"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[#E8ECE8] bg-[#F8F8F6] text-[#780107]">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <p className="font-en text-xs font-semibold text-[#028D47]">
-                    {indexLabel}
-                  </p>
-                  <h3 className="mt-0.5 text-[16px] font-semibold leading-snug text-[#1F1F1F]">
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 top-0 h-1 ${tone.accent}`}
+                />
+                <div className="flex items-center justify-between">
+                  <span
+                    className={`flex h-11 w-11 items-center justify-center rounded-xl ${tone.icon}`}
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="rounded-full bg-[#F4F6F8] px-3 py-1 font-en text-[11px] font-semibold tracking-wide text-[#647067]">
+                    {metric.numberBadge}
+                  </span>
+                </div>
+                <div className="mt-5 flex flex-1 flex-col">
+                  <h3 className="min-h-12 text-[16px] font-semibold leading-[1.55] text-[#263238] sm:text-[17px]">
                     {metric.label}
                   </h3>
-                  <p
-                    className={cn(
-                      "mt-2 text-[22px] font-semibold tracking-tight tabular-nums sm:text-[24px]",
-                      getToneText(metric.tone),
-                    )}
-                  >
+                  <p className={cn("mt-3 text-[25px] font-bold tracking-tight tabular-nums sm:text-[28px]", tone.amount)}>
                     <CountUpNumber
                       value={Math.abs(metric.amountBdt)}
                       prefix={metric.prefix ?? "৳ "}
                     />
                   </p>
-                  <p className="mt-1 text-[13.5px] leading-[1.6] text-[#333333]">
+                  <p className="mt-auto border-t border-[#EEF1F4] pt-3 text-[13px] leading-[1.65] text-[#647067]">
                     {metric.supportingText}
                   </p>
                 </div>

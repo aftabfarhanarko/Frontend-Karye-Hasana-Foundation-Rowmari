@@ -135,15 +135,6 @@ export interface CommitteeMember {
   tenure?: string;
 }
 
-export interface DonorContributor {
-  id: string;
-  name: string;
-  tier: string;
-  contributionType: string;
-  location: string;
-  sinceYear: string;
-}
-
 export interface CommunityTestimonial {
   id: string;
   quote: string;

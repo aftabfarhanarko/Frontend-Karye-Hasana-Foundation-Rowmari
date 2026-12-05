@@ -17,7 +17,6 @@ import {
   Megaphone,
   Network,
   Users,
-  UsersRound,
   X,
 } from "lucide-react";
 import {
@@ -56,8 +55,6 @@ function SidebarIcon({
       return <HandCoins className={className} aria-hidden="true" />;
     case "bar-chart":
       return <BarChart3 className={className} aria-hidden="true" />;
-    case "donor-users":
-      return <UsersRound className={className} aria-hidden="true" />;
     case "committee":
       return <Network className={className} aria-hidden="true" />;
     case "megaphone":

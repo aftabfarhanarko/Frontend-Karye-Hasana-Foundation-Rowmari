@@ -5,6 +5,7 @@
 
 export interface FinancialMetricMock {
   id: "permanent-balance" | "qard-capital" | "humanitarian-disbursed" | "disaster-relief";
+  group: FinancialGroup;
   numberBadge: string;
   label: string;
   amountBdt: number;
@@ -12,6 +13,13 @@ export interface FinancialMetricMock {
   supportingText: string;
   tone: "primary" | "accent";
 }
+
+export type FinancialGroup = "held" | "given";
+
+export const DEMO_FINANCIAL_GROUPS: Record<FinancialGroup, string> = {
+  held: "তহবিলে আছে",
+  given: "সহায়তায় ব্যয় হয়েছে",
+};
 
 export const DEMO_FINANCIAL_HEADER = {
   eyebrow: "FINANCIAL TRANSPARENCY",
@@ -25,38 +33,42 @@ export const DEMO_FINANCIAL_HEADER = {
 export const DEMO_FINANCIAL_METRICS: FinancialMetricMock[] = [
   {
     id: "permanent-balance",
+    group: "held",
     numberBadge: "০১",
-    label: "বর্তমান অবশিষ্ট অর্থ (স্থায়ী তহবিল)",
+    label: "স্থায়ী তহবিলে অবশিষ্ট",
     amountBdt: 535000,
     prefix: "৳ ",
-    supportingText: "স্থায়ী তহবিলের বর্তমান নিট স্থিতি",
+    supportingText: "এখন স্থায়ী তহবিলে আছে",
     tone: "primary",
   },
   {
     id: "qard-capital",
+    group: "held",
     numberBadge: "০২",
-    label: "মোট জমাকৃত মূলধন (কর্জে হাসানা তহবিলে অবদান)",
+    label: "কর্জে হাসানা তহবিলে জমা",
     amountBdt: 1245000,
     prefix: "৳ ",
-    supportingText: "কর্জে হাসানা আবর্তনশীল তহবিল",
+    supportingText: "সুদমুক্ত ঋণের জন্য জমা মূলধন",
     tone: "accent",
   },
   {
     id: "humanitarian-disbursed",
+    group: "given",
     numberBadge: "০৩",
-    label: "মোট বিতরণকৃত অর্থ (সাধারণ মানবিক সহায়তা)",
+    label: "মানবিক সহায়তায় বিতরণ",
     amountBdt: 865000,
     prefix: "৳ ",
-    supportingText: "শিক্ষা, চিকিৎসা ও জীবনমান উন্নয়ন ব্যয়",
+    supportingText: "শিক্ষা, চিকিৎসা ও সাধারণ সহায়তায়",
     tone: "primary",
   },
   {
     id: "disaster-relief",
+    group: "given",
     numberBadge: "০৪",
-    label: "মোট দুর্যোগ সহায়তা",
+    label: "দুর্যোগ সহায়তায় বিতরণ",
     amountBdt: 420000,
     prefix: "৳ ",
-    supportingText: "বন্যা, শীতবস্ত্র ও জরুরি ত্রাণ সহায়তা",
+    supportingText: "বন্যা, শীত ও জরুরি ত্রাণে",
     tone: "accent",
   },
 ];

@@ -1,11 +1,9 @@
 import {
   SHOWCASE_ACTIVITIES,
   SHOWCASE_ADVISORS,
-  SHOWCASE_BENEFICIARY_STORIES,
   SHOWCASE_CAMPAIGNS,
   SHOWCASE_COMMITTEE,
   SHOWCASE_DONATION_FUNDS,
-  SHOWCASE_DONORS,
   SHOWCASE_FINANCIAL_LEDGER,
   SHOWCASE_FINANCIAL_SUMMARY,
   SHOWCASE_GALLERY,
@@ -21,11 +19,9 @@ import type {
   Activity,
   ActivityGalleryItem,
   Advisor,
-  BeneficiaryStory,
   CommitteeMember,
   CommunityTestimonial,
   DonationFund,
-  DonorContributor,
   FinancialAuditSummary,
   FinancialLedgerItem,
   FundraisingCampaign,
@@ -59,18 +55,6 @@ export function getImpactStatistics(): ImpactStatisticsResponse {
   return SHOWCASE_IMPACT_STATS;
 }
 
-export function getFeaturedStories(limit = 4): BeneficiaryStory[] {
-  return SHOWCASE_BENEFICIARY_STORIES.slice(0, limit);
-}
-
-export function getAllStories(): BeneficiaryStory[] {
-  return SHOWCASE_BENEFICIARY_STORIES;
-}
-
-export function getStoryBySlug(slug: string): BeneficiaryStory | null {
-  return SHOWCASE_BENEFICIARY_STORIES.find((item) => item.slug === slug) ?? null;
-}
-
 export function getOngoingActivities(): Activity[] {
   return SHOWCASE_ACTIVITIES.filter((item) => item.status === "ongoing");
 }
@@ -81,10 +65,6 @@ export function getAllActivities(): Activity[] {
 
 export function getActivityBySlug(slug: string): Activity | null {
   return SHOWCASE_ACTIVITIES.find((item) => item.slug === slug) ?? null;
-}
-
-export function getDonorContributors(): DonorContributor[] {
-  return SHOWCASE_DONORS;
 }
 
 export function getCommitteeMembers(): CommitteeMember[] {

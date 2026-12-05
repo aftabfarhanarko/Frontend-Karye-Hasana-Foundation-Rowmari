@@ -6,7 +6,7 @@ import { CTASection } from "@/components/sections/CTASection";
 export const metadata: Metadata = {
   title: "আমার অ্যাকাউন্ট ও ট্র্যাকিং",
   description:
-    "দাতা সদস্য তথ্য, অনুদান রশিদ যাচাই এবং কর্জে হাসানা আবেদনের অবস্থা পর্যবেক্ষণ পাতা।",
+    "অনুদান রশিদ যাচাই এবং কর্জে হাসানা আবেদনের অবস্থা পর্যবেক্ষণ পাতা।",
   alternates: { canonical: "/account" },
 };
 

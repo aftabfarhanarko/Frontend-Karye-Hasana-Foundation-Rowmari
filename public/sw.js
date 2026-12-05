@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1";
+const CACHE_VERSION = "v3";
 const STATIC_CACHE = `kjfr-static-${CACHE_VERSION}`;
 const PAGES_CACHE = `kjfr-pages-${CACHE_VERSION}`;
 
@@ -23,10 +23,8 @@ const PUBLIC_NAV_ALLOWLIST = [
   "/about",
   "/activities",
   "/advisors",
-  "/beneficiary-stories",
   "/committee",
   "/contact",
-  "/donors",
   "/financial-reports",
   "/gallery",
   "/notices",

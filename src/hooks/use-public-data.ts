@@ -3,10 +3,8 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import {
   getAllAdvisors,
-  getAllStories,
   getDonationFunds,
   getFeaturedAdvisors,
-  getFeaturedStories,
   getHeroData,
   getImpactStatistics,
   getOngoingActivities,
@@ -36,13 +34,6 @@ export function useDonationFunds() {
   });
 }
 
-export function useFeaturedStories(limit = 4) {
-  return useQuery({
-    queryKey: ["public", "beneficiary-stories", "featured", limit],
-    queryFn: () => getFeaturedStories(limit),
-  });
-}
-
 export function useOngoingActivities() {
   return useQuery({
     queryKey: ["public", "activities", "ongoing"],
@@ -54,13 +45,6 @@ export function useFeaturedAdvisors(limit = 4) {
   return useQuery({
     queryKey: ["public", "advisors", "featured", limit],
     queryFn: () => getFeaturedAdvisors(limit),
-  });
-}
-
-export function useAllStories() {
-  return useQuery({
-    queryKey: ["public", "beneficiary-stories", "all"],
-    queryFn: () => getAllStories(),
   });
 }
 
