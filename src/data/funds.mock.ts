@@ -9,13 +9,14 @@ export interface EditorialFundMock {
   shortDescription: string;
   statusLabel: string;
   icon: "hand-coins" | "graduation-cap" | "heart-pulse" | "umbrella";
+  imageUrl: string;
   donateHref: string;
 }
 
 export const DEMO_FUNDS_HEADER = {
   eyebrow: "SUPPORT OUR CAUSES",
-  title: "আপনার অনুদান পৌঁছে দিন প্রয়োজনের জায়গায়",
-  subtitle: "নির্দিষ্ট মানবিক খাতে সরাসরি ও স্বচ্ছভাবে অনুদান প্রদানের জন্য আমাদের সক্রিয় তহবিলসমূহ।",
+  title: "অনুদান তহবিলসমূহ",
+  subtitle: "চলুন একসাথে পরিবর্তন আনি",
   allFundsHref: "/donate",
 } as const;
 
@@ -28,6 +29,7 @@ export const DEMO_DONATION_FUNDS: EditorialFundMock[] = [
       "অসহায় ও পরিশ্রমী পরিবারকে সুদমুক্ত পুঁজি, সেলাই মেশিন ও ক্ষুদ্র কর্মসংস্থানের উপকরণ সহায়তা।",
     statusLabel: "সক্রিয় তহবিল",
     icon: "hand-coins",
+    imageUrl: "/images/story-growth-fund.jpg",
     donateHref: "/donate?fund=fund-karye-hasana",
   },
   {
@@ -38,6 +40,7 @@ export const DEMO_DONATION_FUNDS: EditorialFundMock[] = [
       "চরাঞ্চলের অসচ্ছল ও এতিম শিক্ষার্থীদের পাঠ্যবই, স্কুল ড্রেস এবং নিয়মিত শিক্ষা বৃত্তি প্রদান।",
     statusLabel: "সক্রিয় তহবিল",
     icon: "graduation-cap",
+    imageUrl: "/images/about-community.jpg",
     donateHref: "/donate?fund=fund-education",
   },
   {
@@ -48,6 +51,7 @@ export const DEMO_DONATION_FUNDS: EditorialFundMock[] = [
       "নদীভাঙন, বন্যা ও শীতের প্রকোপে ক্ষতিগ্রস্ত মানুষের জন্য শুকনো খাবার, বিশুদ্ধ পানি ও শীতবস্ত্র।",
     statusLabel: "জরুরি তহবিল",
     icon: "umbrella",
+    imageUrl: "/images/hero-foundation.jpg",
     donateHref: "/donate?fund=fund-disaster-relief",
   },
   {
@@ -58,6 +62,7 @@ export const DEMO_DONATION_FUNDS: EditorialFundMock[] = [
       "অসুস্থ ও অসহায় রোগীদের জরুরি চিকিৎসা, চক্ষু অপারেশন ও সাধারণ মানবিক সহায়তা কার্যক্রম।",
     statusLabel: "সক্রিয় তহবিল",
     icon: "heart-pulse",
+    imageUrl: "/images/hero-bg.jpg",
     donateHref: "/donate?fund=fund-general",
   },
 ];

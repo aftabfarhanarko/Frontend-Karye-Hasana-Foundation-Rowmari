@@ -4,8 +4,7 @@ import { SITE_BRAND } from "@/constants/site";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { HomepageDonationSection } from "@/components/sections/HomepageDonationSection";
 import { FinancialTransparency } from "@/components/sections/FinancialTransparency";
-import { ImpactStories } from "@/components/sections/ImpactStories";
-import { OrganizationOverview } from "@/components/sections/OrganizationOverview";
+import { KarjeHasanaContributors } from "@/components/sections/KarjeHasanaContributors";
 import { OngoingActivities } from "@/components/sections/OngoingActivities";
 import { DonationFunds } from "@/components/sections/DonationFunds";
 import { ActiveCampaigns } from "@/components/sections/ActiveCampaigns";
@@ -41,19 +40,16 @@ export default function HomePage() {
       {/* 01. Financial Transparency */}
       <FinancialTransparency />
 
-      {/* 02. Real Impact Stories */}
-      <ImpactStories />
+      {/* 02. Karje Hasana Fund Contributors */}
+      <KarjeHasanaContributors />
 
-      {/* 03. Organization Overview & Core Focus Areas */}
-      <OrganizationOverview />
+      {/* 03. Donation Funds Slider */}
+      <DonationFunds />
 
       {/* 04. Ongoing Activities */}
       <OngoingActivities />
 
-      {/* 05. Donation Funds Directory */}
-      <DonationFunds />
-
-      {/* 06. Active Campaigns */}
+      {/* 05. Active Campaigns */}
       <ActiveCampaigns />
 
       {/* 07. Mission, Vision & Values */}

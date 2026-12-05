@@ -1,29 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Hind_Siliguri, Noto_Sans_Bengali, Plus_Jakarta_Sans } from "next/font/google";
+import { Ubuntu_Sans } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { SiteShellWrapper } from "@/components/layout/SiteShellWrapper";
 import { PwaManager } from "@/components/pwa/PwaManager";
 import { SITE_BRAND, SITE_URL } from "@/constants/site";
 
-const hindSiliguri = Hind_Siliguri({
-  subsets: ["bengali"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-hind",
-  display: "swap",
-});
-
-const notoSansBengali = Noto_Sans_Bengali({
-  subsets: ["bengali"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-bengali",
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
+const ubuntuSans = Ubuntu_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-ubuntu-sans",
   display: "swap",
 });
 
@@ -101,7 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="bn"
-      className={`${hindSiliguri.variable} ${notoSansBengali.variable} ${plusJakartaSans.variable} h-full antialiased`}
+      className={`${ubuntuSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#334155]">
         <a

@@ -54,7 +54,7 @@ export function MainHeader() {
             alt={SITE_BRAND.fullNameBn}
             width={666}
             height={375}
-            className="h-14 w-auto sm:h-[66px] lg:h-[72px]"
+            className="h-11 w-auto sm:h-[60px] lg:h-[72px]"
             loading="eager"
           />
         </Link>
@@ -203,18 +203,34 @@ export function MainHeader() {
               </Link>
             </Button>
           )}
+          {/* Mobile Quick Action Buttons matching compact mobile header */}
+          <div className="flex items-center gap-1.5 lg:hidden">
+            <Link
+              href="/donors"
+              className="inline-flex min-h-[32px] items-center justify-center rounded-[6px] bg-[#5D0105] px-2.5 py-1.5 text-[11px] font-semibold leading-none whitespace-nowrap text-white transition-colors hover:bg-[#780107] active:scale-[0.98]"
+            >
+              দানকারী সদস্য
+            </Link>
+            <Link
+              href="/committee"
+              className="inline-flex min-h-[32px] items-center justify-center rounded-[6px] bg-[#5D0105] px-2.5 py-1.5 text-[11px] font-semibold leading-none whitespace-nowrap text-white transition-colors hover:bg-[#780107] active:scale-[0.98]"
+            >
+              কমিটি
+            </Link>
+          </div>
+
           <Button
             asChild
             variant="outlineSecondary"
             size="sm"
-            className="hidden sm:inline-flex"
+            className="hidden lg:inline-flex"
           >
             <Link href="/donors">
               <UserPlus className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>দাতা সদস্য</span>
             </Link>
           </Button>
-          <Button asChild variant="primary" size="sm" className="px-3.5 sm:px-5">
+          <Button asChild variant="primary" size="sm" className="hidden px-5 lg:inline-flex">
             <Link href="/donate">
               <HeartHandshake className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>অনুদান দিন</span>

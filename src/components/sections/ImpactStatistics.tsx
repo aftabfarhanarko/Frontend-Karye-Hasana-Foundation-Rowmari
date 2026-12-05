@@ -23,8 +23,8 @@ interface FinancialSnapshotProps {
 }
 
 export function FinancialSnapshot({
-  title = "সার্বিক সমন্বিত হিসাব",
-  subtitle = "সার্বিক ব্যালেন্স শিট ও মূল ক্যাশ — পূর্ণ স্বচ্ছতা ও জবাবদিহিতার সাথে পরিচালিত",
+  title = "আমাদের আর্থিক স্বচ্ছতা ও মানবিক কার্যক্রম",
+  subtitle = "কর্জে হাসানা ফাউন্ডেশন রৌমারীর তহবিলের বর্তমান স্থিতি, মানবিক সহায়তা, দুর্যোগকালীন সহযোগিতা ও সুদমুক্ত ঋণ কার্যক্রমের আর্থিক হিসাব। স্বচ্ছতা, জবাবদিহিতা ও আমানতদারিতার সঙ্গে প্রতিটি অর্থের সঠিক ব্যবস্থাপনায় আমরা অঙ্গীকারবদ্ধ।",
   cashIn = 63500,
   installmentCollected = 51998,
   expenseAndDisbursed = 88996,
@@ -68,7 +68,7 @@ export function FinancialSnapshot({
   ];
 
   return (
-    <section aria-label="সার্বিক সমন্বিত হিসাব" className="bg-[#FAFAF7] py-8 sm:py-11">
+    <section aria-label={title} className="bg-[#FAFAF7] py-8 sm:py-11">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Premium Burgundy Banner with subtle geometric texture */}
         <div

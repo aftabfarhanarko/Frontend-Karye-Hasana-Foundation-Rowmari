@@ -85,9 +85,21 @@ export function PwaManager() {
   const [isInstalling, setIsInstalling] = useState(false);
   const interactionTriggeredRef = useRef(false);
 
-  // Register production service worker cleanly without update loops
+  // Register production service worker cleanly without interfering with next dev HMR
   useEffect(() => {
     if (typeof window === "undefined" || !("serviceWorker" in navigator)) {
+      return;
+    }
+
+    if (process.env.NODE_ENV !== "production") {
+      navigator.serviceWorker
+        .getRegistrations()
+        .then((registrations) => {
+          for (const reg of registrations) {
+            void reg.unregister();
+          }
+        })
+        .catch(() => {});
       return;
     }
 
@@ -103,9 +115,9 @@ export function PwaManager() {
     navigator.serviceWorker
       .register("/sw.js", { scope: "/" })
       .then((registration) => {
-        registration.update().catch(() => { });
+        registration.update().catch(() => {});
       })
-      .catch(() => { });
+      .catch(() => {});
   }, []);
 
   // Detect standalone/installed state & listen for install events

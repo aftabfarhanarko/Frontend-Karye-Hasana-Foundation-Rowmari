@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Bornomala";
+  src: url("/fonts/bornomala/bornomala-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bornomala";
+  src: url("/fonts/bornomala/bornomala-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --brand-primary: #a50016;
   --brand-primary-hover: #8a0012;
@@ -36,8 +52,8 @@
   --color-secondary-hover: var(--brand-secondary-hover);
   --color-muted-text: var(--brand-muted);
   --color-surface-border: var(--brand-border);
-  --font-sans: var(--font-hind), var(--font-bengali), var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-hind), var(--font-bengali), var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-sans: var(--font-ubuntu-sans), "UbuntuSans", "Bornomala", sans-serif;
+  --font-display: var(--font-ubuntu-sans), "UbuntuSans", "Bornomala", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -78,7 +94,7 @@ html {
 body {
   background-color: var(--brand-white);
   color: var(--brand-text);
-  font-family: var(--font-hind), var(--font-bengali), var(--font-plus-jakarta), system-ui, sans-serif;
+  font-family: var(--font-ubuntu-sans), "UbuntuSans", "Bornomala", sans-serif;
   line-height: 1.7;
   overflow-x: clip;
   padding-top: env(safe-area-inset-top);
@@ -87,7 +103,7 @@ body {
 }
 
 .font-en {
-  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  font-family: var(--font-ubuntu-sans), "UbuntuSans", "Bornomala", sans-serif;
 }
 
 .visually-hidden:where(:not(:focus-within, :active)) {
